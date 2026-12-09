@@ -2,15 +2,30 @@
   <img src="./docs/assets/readme-banner.png" width="100%" alt="蝦皮消費紀錄匯出 Shopee Expense Exporter，搭配橘色購物袋、發票及匯出箭頭">
 </p>
 
-# 蝦皮消費紀錄匯出小工具
+<h1 align="center">蝦皮消費紀錄匯出小工具</h1>
 
-![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github)
-![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
-![Manifest V3](https://img.shields.io/badge/Manifest-V3-EE4D2D?style=flat-square)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![IndexedDB](https://img.shields.io/badge/Storage-IndexedDB-4B5563?style=flat-square)
+<p align="center">
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
+  <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
+  <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension">
+  <img src="https://img.shields.io/badge/Manifest-V3-EE4D2D?style=flat-square" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Storage-IndexedDB-4B5563?style=flat-square" alt="IndexedDB">
+</p>
 
 把蝦皮台灣買家端的購買紀錄整理成可搜尋的本機帳本，方便日常記帳及核對信用卡帳單、銀行扣款。管理後台提供消費趨勢、訂單明細、試算表對帳 CSV，以及可匯入還原的訂單備份 JSON。
+
+<p align="center">
+  <b>官網</b>：
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">繁體中文</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">English</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">Bahasa Indonesia</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">Tiếng Việt</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">ภาษาไทย</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">日本語</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">한국어</a> ｜
+  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">简体中文</a>
+</p>
 
 ## 安裝
 
@@ -52,9 +67,14 @@
 | [browser-extension/](./browser-extension/) | Chrome 擴充功能的 Manifest、程式碼與資產。 |
 | `browser-extension/dist/` | 本機測試用的建置副本。 |
 | [browser-extension/release/](./browser-extension/release/) | Chrome 線上應用程式商店的 ZIP 封裝放在這裡，ZIP 由 Git 忽略。 |
-| [docs/](./docs/) | 開發架構、資料契約與產品概念筆記。 |
+| [docs/](./docs/) | 開發架構、資料契約、產品概念筆記、行銷文案及 README 用圖。 |
 | [scripts/](./scripts/) | 供開發時檢查採集資料的離線 Python 工具。 |
+| [index.html](./index.html) 及各語系資料夾 | 官網輸出頁：繁體中文在根目錄，其他語系在 `en/`、`id/`、`vi/`、`th/`、`ja/`、`ko/`、`zh-hans/`。由 `scripts/build_site.py` 產生，GitHub Pages 從根目錄發布。 |
+| [site/](./site/) | 官網版型與 8 種語系文案（`site/src/`），以及共用的 CSS、JS、圖示與圖片（`site/assets/`）。 |
+| `robots.txt`、`sitemap.xml`、`llms.txt`、`.nojekyll` | 搜尋引擎與 AI 引擎的索引設定，以及 GitHub Pages 設定。 |
 
 - [開發架構與串接規格](./docs/開發架構與串接規格.md)整理檔案樹、資料流、函式及備份格式。
 - [消費紀錄採集概念筆記](./docs/消費紀錄採集概念筆記.md)記錄產品目的、對帳原則與操作驗收問題。
+- [行銷文案](./docs/行銷文案.md)整理商店描述與宣傳圖文案。
+- [官網說明](./site/README.md)整理官網的檔案結構、拆分原則、新增語系與本機預覽方式。
 - 若此專案已在 GitHub 啟用 Issues，可在儲存庫的 **Issues** 回報問題，附上 Chrome 版本、操作步驟和畫面訊息。請先遮蔽訂單編號、地址、電話、取件碼等個人資料。

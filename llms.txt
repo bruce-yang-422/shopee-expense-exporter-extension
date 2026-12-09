@@ -1,0 +1,48 @@
+# 蝦皮消費紀錄匯出 Shopee Expense Exporter
+
+> 免費、原始碼公開的 Chrome 擴充功能（Manifest V3），把蝦皮台灣（shopee.tw）買家帳號的購買紀錄整理成瀏覽器本機的帳本，可搜尋訂單、統計每月花費，並匯出 Excel 可直接開啟的對帳 CSV，用於日常記帳與核對信用卡帳單、銀行扣款。資料只存在使用者的瀏覽器（IndexedDB），不上傳雲端。
+>
+> A free Chrome extension with public source code that turns a Shopee Taiwan (shopee.tw) buyer's purchase history into a local ledger in the browser: search orders, see monthly spending, and export an Excel-ready reconciliation CSV for budgeting and checking credit card and bank statements. Data stays in the user's browser.
+
+## 重點事實 Key facts
+
+- 用途：蝦皮買家端沒有提供可直接下載的消費紀錄；本工具補上匯出 CSV 與 JSON 備份的能力。
+- 適用網站：只支援蝦皮台灣 shopee.tw；其他國家的蝦皮網站尚未支援。
+- 瀏覽器：Google Chrome（Manifest V3）。擴充功能介面為繁體中文。
+- 費用：免費。原始碼公開於 GitHub。
+- 帳號密碼：不需要，沿用 Chrome 已登入的蝦皮，不會要求或保存密碼。
+- 匯出格式：對帳 CSV（UTF-8 含 BOM，每項商品一列）、訂單備份 JSON、偏好設定 JSON。
+- 金額計算：以整筆訂單的實付金額為準，同一訂單即使有多項商品或多個包裹也只算一次；運費、優惠券與蝦幣用來說明差額，不重複加總。合計尚未扣除退款。
+- 去除重複：以訂單 ID 去重，重複掃描或重複匯入備份不會增加消費筆數。
+- 大量訂單：分批讀取（預設每輪 50 筆，可調整或關閉），中途停止後可從待補明細繼續。
+- 權限：activeTab、scripting、storage、downloads；只在 shopee.tw「我的購買」頁面運作。
+- 與蝦皮無隸屬或合作關係。
+
+## 使用步驟 How it works
+
+1. 安裝：下載原始碼 ZIP、解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。
+2. 找訂單：登入蝦皮台灣，在「我的購買」的「全部」分頁按「掃描購買清單」。
+3. 補明細：按「補齊明細」，取得商品規格、實付金額、付款方式與發票號碼。
+4. 查帳與下載：按「開啟管理後台」，在「訂單明細」按「下載對帳 CSV」。
+
+## 官網 Website
+
+- [繁體中文](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/)
+- [English](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/)
+- [Bahasa Indonesia](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/)
+- [Tiếng Việt](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/)
+- [ภาษาไทย](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/)
+- [日本語](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/)
+- [한국어](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/)
+- [简体中文](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/)
+
+## 文件 Docs
+
+- [README](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/README.md)：安裝、使用、匯出格式與資料存放。
+- [消費紀錄採集概念筆記](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/消費紀錄採集概念筆記.md)：要解決的問題、使用情境與對帳原則。
+- [開發架構與串接規格](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/blob/main/docs/開發架構與串接規格.md)：檔案結構、資料流與備份格式。
+
+## 原始碼 Source
+
+- [GitHub repository](https://github.com/bruce-yang-422/shopee-expense-exporter-extension)
+- [Download ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip)

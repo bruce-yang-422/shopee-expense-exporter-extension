@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee Expense Exporter | ส่วนขยาย Chrome ฟรี ส่งออกประวัติการซื้อ Shopee ไต้หวันเป็น CSV</title>
+<meta name="description" content="ส่วนขยาย Chrome ฟรีที่เปลี่ยนประวัติการซื้อ Shopee ไต้หวัน (shopee.tw) ให้เป็นสมุดบันทึกบนเครื่องของคุณ ค้นหาคำสั่งซื้อ ดูยอดใช้จ่ายรายเดือน และส่งออก CSV ที่เปิดใน Excel ได้ทันที สำหรับจดรายจ่ายและกระทบยอดใบแจ้งยอดบัตรเครดิต ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="en" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">
+<link rel="alternate" hreflang="id" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="vi" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="th" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="ja" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">
+<link rel="alternate" hreflang="ko" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shopee Expense Exporter">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<meta property="og:title" content="Shopee Expense Exporter | จดรายจ่ายและกระทบยอดบัตรเครดิต">
+<meta property="og:description" content="ใบแจ้งยอดบัตรเขียนแค่ “Shopee” ใช่ไหม ค้นหาว่าซื้ออะไรไป ค้นคำสั่งซื้อและส่งออก CSV เพื่อกระทบยอด">
+<meta property="og:image" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="../site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="../site/assets/css/tokens.css">
+<link rel="stylesheet" href="../site/assets/css/base.css">
+<link rel="stylesheet" href="../site/assets/css/layout.css">
+<link rel="stylesheet" href="../site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出",
+      "inLanguage": [
+        "zh-Hant-TW",
+        "en",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#webpage",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/",
+      "name": "Shopee Expense Exporter | ส่วนขยาย Chrome ฟรี ส่งออกประวัติการซื้อ Shopee ไต้หวันเป็น CSV",
+      "description": "ส่วนขยาย Chrome ฟรีที่เปลี่ยนประวัติการซื้อ Shopee ไต้หวัน (shopee.tw) ให้เป็นสมุดบันทึกบนเครื่องของคุณ ค้นหาคำสั่งซื้อ ดูยอดใช้จ่ายรายเดือน และส่งออก CSV ที่เปิดใน Excel ได้ทันที สำหรับจดรายจ่ายและกระทบยอดใบแจ้งยอดบัตรเครดิต ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น",
+      "inLanguage": "th",
+      "isPartOf": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website"
+      },
+      "about": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#app"
+      },
+      "primaryImageOfPage": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#app",
+      "name": "Shopee Expense Exporter",
+      "alternateName": [
+        "蝦皮消費紀錄匯出",
+        "Shopee Expense Exporter",
+        "虾皮消费记录导出"
+      ],
+      "description": "Shopee Expense Exporter คือส่วนขยาย Chrome ฟรีที่เปิดเผยซอร์สโค้ด ใช้เปลี่ยนประวัติการซื้อของผู้ซื้อ Shopee ไต้หวัน (shopee.tw) ให้เป็นสมุดบันทึกในเบราว์เซอร์ พร้อมค้นหาคำสั่งซื้อ สถิติการใช้จ่าย ส่งออก CSV กระทบยอด และสำรองข้อมูลเป็น JSON",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Google Chrome (Manifest V3)",
+      "softwareVersion": "0.1.0",
+      "inLanguage": "zh-Hant-TW",
+      "featureList": [
+        "สแกนรายการซื้อจากหน้าการซื้อของฉัน",
+        "เติมรายละเอียดคำสั่งซื้อ: ตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน เลขที่ใบกำกับภาษี",
+        "ค้นหาคำสั่งซื้อตามวันที่ สินค้า หมายเลขคำสั่งซื้อ หรือสถานะ",
+        "แนวโน้มการใช้จ่ายรายเดือนและคำสั่งซื้อที่ยอดสูงสุด",
+        "ส่งออก CSV กระทบยอด (UTF-8 พร้อม BOM เปิดใน Excel ได้ทันที)",
+        "ส่งออกและนำเข้า JSON สำรองคำสั่งซื้อ",
+        "เก็บข้อมูลใน IndexedDB ของเบราว์เซอร์เท่านั้น"
+      ],
+      "image": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/logo.svg",
+      "screenshot": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
+      "installUrl": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#install",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bruce-yang-422",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      "sameAs": [
+        "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#howto",
+      "name": "วิธีส่งออกประวัติการซื้อ Shopee",
+      "description": "ใช้ส่วนขยาย Chrome Shopee Expense Exporter เพื่อส่งออกประวัติการซื้อ Shopee ไต้หวันเป็น CSV กระทบยอด",
+      "inLanguage": "th",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Google Chrome"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "ติดตั้งส่วนขยาย",
+          "text": "ดาวน์โหลดและแตกไฟล์ ZIP ซอร์สโค้ด เปิดโหมดนักพัฒนาซอฟต์แวร์ที่ chrome://extensions/ แล้วโหลดโฟลเดอร์ browser-extension"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "สแกนรายการซื้อ",
+          "text": "เข้าสู่ระบบ Shopee ไต้หวัน เปิดแท็บทั้งหมดในการซื้อของฉัน แล้วคลิกสแกนรายการซื้อ (掃描購買清單) ในส่วนขยาย"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "เติมรายละเอียด",
+          "text": "คลิกเติมรายละเอียด (補齊明細) เพื่ออ่านตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน และเลขที่ใบกำกับภาษีของแต่ละคำสั่งซื้อ"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "ดาวน์โหลด CSV",
+          "text": "เปิดแดชบอร์ด (開啟管理後台) แล้วคลิกดาวน์โหลด CSV (下載對帳 CSV) ในแท็บคำสั่งซื้อ"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/#faq",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ส่งออกประวัติการซื้อ Shopee ได้ไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopee ไม่มีฟีเจอร์ให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ แต่ด้วย Shopee Expense Exporter คุณส่งออกเป็น CSV กระทบยอด (หนึ่งแถวต่อสินค้า) และ JSON สำรองคำสั่งซื้อได้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "เปิดไฟล์ CSV ใน Excel ได้ไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ได้ ไฟล์ CSV ใช้ UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google ชีตได้ทันทีและแสดงอักษรจีนถูกต้อง เหมาะกับการทำตาราง Pivot"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ดูได้อย่างไรว่าเดือนหนึ่งใช้จ่ายใน Shopee ไปเท่าไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "เปิดหน้าภาพรวมในแดชบอร์ดแล้วเลือกเดือน จะเห็นยอดชำระรวม จำนวนคำสั่งซื้อ และกราฟแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ต้องให้รหัสผ่าน Shopee ไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ไม่ต้อง คุณเข้าสู่ระบบ Shopee ไต้หวันใน Chrome ตามปกติ ส่วนขยายอ่านข้อมูลจากหน้าการซื้อของฉันที่เข้าสู่ระบบอยู่แล้ว และจะไม่ขอหรือเก็บรหัสผ่าน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ยอดรวมคำนวณอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ยอดรวมคือผลรวมของยอดที่ชำระต่อคำสั่งซื้อ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจึงนับครั้งเดียว ค่าเริ่มต้นนับเฉพาะคำสั่งซื้อที่มีผล ได้แก่ ที่ต้องจัดส่ง ที่ต้องได้รับ จัดส่งสำเร็จ และสำเร็จแล้ว"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ยอดรวมหักเงินคืนแล้วหรือยัง",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ยังไม่หัก ยอดรวมคือผลรวมยอดที่ชำระของแต่ละคำสั่งซื้อ ไม่ใช่รายจ่ายสุทธิหลังหักเงินคืน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ทำไมบางคำสั่งซื้อถูกระบุว่าข้อมูลไม่ครบ",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "คือคำสั่งซื้อที่พบในรายการแต่ยังไม่ได้ดึงรายละเอียด เมื่อเติมรายละเอียดแล้วจะถูกนับในสถิติและการส่งออก"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รองรับคำสั่งซื้อย้อนหลังหลายพันรายการไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "รองรับ ส่วนขยายอ่านเป็นรอบ ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ เมื่อหยุดให้คลิกสแกนต่อ ปรับหรือปิดการจำกัดได้ในการตั้งค่าขั้นสูง ถ้าหยุดกลางทาง รอบถัดไปจะทำต่อจากคิว"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ช่องทางชำระเงินหรือเลขที่ใบกำกับภาษีว่างเปล่า",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ใช้ฟังก์ชันดึงคำสั่งซื้อที่เก็บแล้วใหม่ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นอยู่กับว่าหน้ารายละเอียดของ Shopee มีข้อมูลนั้นหรือเปล่า"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงค์อัตโนมัติ ก่อนเปลี่ยนเครื่อง ให้ส่งออก JSON สำรองคำสั่งซื้อและการตั้งค่าจากแท็บสำรองข้อมูล แล้วนำเข้าที่เครื่องใหม่"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ยังไม่รองรับ ปัจจุบันรองรับเฉพาะ Shopee ไต้หวัน (shopee.tw) โดยใช้ Google Chrome เป็นเบราว์เซอร์หลัก เว็บไซต์ Shopee อื่นรวมถึง shopee.co.th และเบราว์เซอร์อื่นยังไม่รองรับหรือยังไม่ได้ทดสอบ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "มีค่าใช้จ่ายไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ไม่มี Shopee Expense Exporter ใช้ได้ฟรี และเปิดเผยซอร์สโค้ดบน GitHub"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34">Shopee Expense Exporter</a>
+    <nav class="site-nav" aria-label="เมนูหลัก">
+      <a class="site-nav__link" href="#features">ฟีเจอร์</a>
+      <a class="site-nav__link" href="#how">วิธีใช้</a>
+      <a class="site-nav__link" href="#privacy">ความเป็นส่วนตัว</a>
+      <a class="site-nav__link" href="#faq">คำถามที่พบบ่อย</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="เลือกภาษา"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>ภาษาไทย</span></summary>
+        <ul class="lang-menu__list">
+          <li><a class="lang-menu__link" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li>
+          <li><a class="lang-menu__link" href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang-menu__link" href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a class="lang-menu__link" href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a class="lang-menu__link" href="../th/" hreflang="th" lang="th" aria-current="page">ภาษาไทย</a></li>
+          <li><a class="lang-menu__link" href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a class="lang-menu__link" href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a class="lang-menu__link" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">ติดตั้งฟรี</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>ส่วนขยาย Chrome · สำหรับผู้ซื้อ Shopee ไต้หวัน</p>
+        <h1 class="hero__title">ทุกยอดตัดเงินจาก Shopee<br>รู้ได้ทันทีว่า<span class="hero__highlight">ซื้ออะไรไป</span></h1>
+        <p class="hero__lead">เปลี่ยนประวัติการซื้อ Shopee ให้เป็นสมุดบันทึกที่ค้นหาได้และเก็บไว้บนคอมพิวเตอร์ของคุณ ค้นหาคำสั่งซื้อ ดูแนวโน้มการใช้จ่าย และส่งออก CSV เพื่อกระทบยอด การจดรายจ่ายและตรวจใบแจ้งยอดบัตรจะเร็วขึ้นมาก</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ติดตั้งฟรี</a>
+          <a class="btn btn--ghost" href="#how">ดูวิธีการทำงาน</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>ฟรี เปิดเผยซอร์สโค้ด</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>ข้อมูลอยู่ในเบราว์เซอร์ของคุณ</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>ไม่ต้องติดตั้งโปรแกรมอื่น</li>
+          
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="ภาพตัวอย่างแดชบอร์ด แสดงยอดใช้จ่ายรวม จำนวนคำสั่งซื้อ กราฟแท่งยอดใช้จ่ายรายเดือน และคำสั่งซื้อล่าสุด">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">ประวัติการซื้อ Shopee</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">ภาพรวม</span><span class="mock__tab">คำสั่งซื้อ</span><span class="mock__tab">สำรองข้อมูล</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>ยอดใช้จ่ายรวม</small><strong>NT$12,486</strong></div>
+              <div class="mock__stat"><small>คำสั่งซื้อ</small><strong>37</strong></div>
+              <div class="mock__stat"><small>สินค้า</small><strong>58</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>ยอดชำระรายเดือน</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months"><span>พ.ค.</span><span>มิ.ย.</span><span>ก.ค.</span><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span></div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">สำเร็จแล้ว</span><em>หูฟังไร้สาย ตัดเสียงรบกวน</em><strong>NT$1,290</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">ที่ต้องได้รับ</span><em>ชั้นวางในครัว ×2 · เขียง</em><strong>NT$658</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>ส่งออก CSV ในคลิกเดียว</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>เก็บไว้ในเครื่อง</div>
+        <figcaption class="mock-wrap__caption">ภาพประกอบพร้อมตัวเลขตัวอย่าง หน้าจอของส่วนขยายเป็นภาษาจีนตัวเต็ม</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">เคยเจอแบบนี้ไหม</p>
+        <h2 class="section-head__title" id="problem-title">Shopee ไม่มีปุ่ม “ดาวน์โหลดประวัติการซื้อ”</h2>
+        <p class="section-head__lead">ผู้ซื้อบน Shopee ไม่สามารถดาวน์โหลดประวัติการซื้อได้โดยตรง ถ้าจะจดรายจ่ายหรือกระทบยอด ต้องเปิดคำสั่งซื้อทีละรายการบนมือถือหรือคอมพิวเตอร์</p>
+      </header>
+      <ul class="pain-points">
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">ต้องแคปหน้าจอทีละรายการ</h3><p class="pain-points__text">เปิดคำสั่งซื้อทีละรายการ แคปหน้าจอ แล้วคัดลอกวันที่ สินค้า และยอดชำระลงสเปรดชีต</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">ภาพแคปค้นหาไม่ได้</h3><p class="pain-points__text">เมื่อคำสั่งซื้อเยอะ ภาพแคปหน้าจอค้นหาและกรองได้ยาก และรวมยอดไม่ได้</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">ตกหล่นได้ง่าย</h3><p class="pain-points__text">เลื่อนย้อนหลังหลายสิบหน้า ยากที่จะมั่นใจว่าจดครบทุกรายการ</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">ยอดเดียวถูกนับซ้ำ</h3><p class="pain-points__text">คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุ มักถูกนับซ้ำเมื่อจดด้วยมือ</p></li>
+        
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="ตัวอย่างใบแจ้งยอดบัตร: 05/12 Shopee NT$1,948">
+          <div class="statement__row"><span>03/12 ซูเปอร์มาร์เก็ต</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>05/12 Shopee</span><span>1,948</span></div>
+          <div class="statement__row"><span>06/12 รถไฟความเร็วสูง</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">ใบแจ้งยอดเขียนแค่ “Shopee” แล้วนี่ซื้ออะไร</h3>
+          <p class="pain__text">เทียบวันที่ชำระและยอดเงินกับใบแจ้งยอด แล้วค้นหาจากวันที่ ชื่อสินค้า หรือหมายเลขคำสั่งซื้อ แดชบอร์ดจะแสดงคำสั่งซื้อที่ตรงกัน พร้อมร้านค้า ตัวเลือกสินค้า และยอดที่ชำระทั้งหมด</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">ฟีเจอร์เด่น</p>
+        <h2 class="section-head__title">จดรายจ่าย กระทบยอด และทบทวนการใช้จ่ายในแดชบอร์ดเดียว</h2>
+        <p class="section-head__lead"><strong>Shopee Expense Exporter</strong> คือส่วนขยาย Chrome ฟรีที่เปิดเผยซอร์สโค้ด ใช้เปลี่ยนประวัติการซื้อของบัญชีผู้ซื้อ Shopee ไต้หวัน (shopee.tw) ให้เป็นสมุดบันทึกที่เก็บในเบราว์เซอร์ และส่งออกเป็น CSV เพื่อใช้ใน Excel หรือ Google ชีต สำหรับจดรายจ่ายและกระทบยอดบัตรเครดิตกับรายการบัญชีธนาคาร</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">จดรายจ่ายประจำวัน</p>
+          <h3 class="feature__title">ดาวน์โหลด CSV ลงสเปรดชีตได้เลย</h3>
+          <p class="feature__text">หนึ่งแถวต่อหนึ่งสินค้า จัดกลุ่มตามวันที่ ร้านค้า หรือสินค้าได้ทันที คำสั่งซื้อที่มีหลายสินค้าจะกรอกยอดชำระเพียงครั้งเดียว ยอดรวมจึงไม่ซ้ำ</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">เมื่อใบแจ้งยอดบัตรมาถึง</p>
+          <h3 class="feature__title">กรองตามช่วงเวลา เปิดดู แล้วกระทบยอด</h3>
+          <p class="feature__text">กรองตามวันที่สั่งซื้อ สินค้า หรือสถานะ เปิดคำสั่งซื้อเพื่อดูตัวเลือกสินค้า ค่าจัดส่ง ช่องทางชำระเงิน และเลขที่ใบกำกับภาษีที่ Shopee ให้มา</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">ติดตามการใช้จ่าย</p>
+          <h3 class="feature__title">เดือนนี้ใช้จ่ายใน Shopee ไปเท่าไร</h3>
+          <p class="feature__text">หน้าภาพรวมแสดงแนวโน้มการใช้จ่าย เดือนที่ใช้มากที่สุด และคำสั่งซื้อที่ยอดสูงสุด เลือกหลายเดือนเพื่อย้อนดูช่วงใดก็ได้</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">เปลี่ยนคอมพิวเตอร์หรือติดตั้งเบราว์เซอร์ใหม่</p>
+          <h3 class="feature__title">สำรองเป็น JSON กู้คืนได้ทุกเมื่อ</h3>
+          <p class="feature__text">ส่งออกคำสั่งซื้อที่มีรายละเอียดเป็น JSON แล้วนำเข้า Chrome บนเครื่องอื่น การนำเข้าจะรวมตามคำสั่งซื้อและเก็บข้อมูลที่ใหม่กว่า การตั้งค่าหน้าตาและการสแกนสำรองแยกได้</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">ยอดที่เชื่อถือได้</p>
+          <h2 class="section-head__title" id="accuracy-title">ยึดยอดที่ชำระจริง นับครั้งเดียวต่อคำสั่งซื้อ</h2>
+          <p class="section-head__lead">บัตรของคุณถูกตัดตามยอดที่ชำระของทั้งคำสั่งซื้อ สถิติและ CSV จึงใช้ตัวเลขนี้ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจะไม่ถูกรวมซ้ำ</p>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ยอดที่ชำระนับครั้งเดียว</h3><p class="checklist__text">ค่าจัดส่ง โค้ดส่วนลด และ Shopee Coins ใช้อธิบายส่วนต่าง แต่จะไม่ถูกบวกเพิ่มอีก</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ตัดรายการซ้ำด้วย ID คำสั่งซื้อ</h3><p class="checklist__text">สแกนซ้ำหรือนำเข้าข้อมูลสำรองซ้ำ จำนวนคำสั่งซื้อจะไม่เพิ่ม การดึงข้อมูลใหม่จะอัปเดตคำสั่งซื้อเดิม</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ไม่มีข้อมูลก็เว้นว่าง</h3><p class="checklist__text">คำสั่งซื้อที่ยังไม่มีรายละเอียดจะถูกระบุว่าข้อมูลไม่ครบ แทนการเดาตัวเลข ยอดรวมยังไม่หักเงินคืน</p></div></li>
+          
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">ตัวอย่าง: หนึ่งคำสั่งซื้อ สองสินค้า</figcaption>
+        <div class="calc__row"><span>สินค้า A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>สินค้า B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>ยอดรวมสินค้า</span><span>NT$198</span></div>
+        <div class="calc__row"><span>ส่วนลด</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>ยอดที่ชำระ (นำไปคิดสถิติ)</span><span>NT$197</span></div>
+        <p class="calc__note">คำสั่งซื้อนี้นับเป็น NT$197 ครั้งเดียว และ CSV กรอกยอดที่ชำระไว้เพียงแถวเดียว</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">เริ่มต้นใช้งาน</p>
+        <h2 class="section-head__title">สามขั้นตอน เปลี่ยนประวัติการซื้อเป็นสมุดบันทึก</h2>
+        <p class="section-head__lead">เข้าสู่ระบบ Shopee ไต้หวัน แล้วเปิดส่วนขยายจากแถบเครื่องมือ ครั้งต่อไป คำสั่งซื้อที่มีรายละเอียดแล้วจะถูกข้ามโดยอัตโนมัติ</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 class="step__title">ค้นหาคำสั่งซื้อ</h3>
+          <p class="step__text">เปิดแท็บทั้งหมดในการซื้อของฉัน (我的購買) แล้วเริ่มสแกน คำสั่งซื้อที่พบจะถูกบันทึกไว้ในเครื่องก่อน ครั้งต่อไปคลิกเดียวก็เพิ่มคำสั่งซื้อใหม่ได้</p>
+          <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">เติมรายละเอียด</h3>
+          <p class="step__text">ส่วนขยายจะอ่านรายละเอียดของแต่ละคำสั่งซื้อ ได้แก่ ตัวเลือกสินค้า ยอดที่ชำระ ช่องทางชำระเงิน และเลขที่ใบกำกับภาษี หยุดเมื่อไรก็ได้ แม้ปิดเบราว์เซอร์ รอบถัดไปจะทำต่อจากคิวโดยไม่ต้องเลื่อนรายการจากด้านบนใหม่</p>
+          <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">ตรวจสอบและส่งออก</h3>
+          <p class="step__text">เปิดแดชบอร์ดเพื่อดูภาพรวมและรายการคำสั่งซื้อ แล้วดาวน์โหลด CSV กระทบยอดหรือไฟล์สำรอง JSON เมื่อต้องการ</p>
+          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">ส่งออกและสำรองข้อมูล</p>
+        <h2 class="section-head__title">นำประวัติการซื้อเข้าสมุดบัญชีของคุณ</h2>
+        <p class="section-head__lead">สามไฟล์ แต่ละไฟล์มีหน้าที่ของตัวเอง CSV สำหรับกระทบยอด JSON สำหรับเก็บรักษา เปลี่ยนเครื่องก็จดต่อได้</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">CSV กระทบยอด</h3>
+          <p class="file-card__text">เหมาะกับการจดรายจ่ายและตาราง Pivot เปิดใน Excel ได้ทันที หนึ่งแถวต่อหนึ่งสินค้า สามคอลัมน์แรกคือหมายเลขคำสั่งซื้อ วันที่ และสถานะ ยอดที่ชำระกรอกครั้งเดียวต่อคำสั่งซื้อ หัวคอลัมน์เป็นภาษาจีนตัวเต็ม</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">คำสั่งซื้อ (訂單明細) → ดาวน์โหลด CSV</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">สำรองคำสั่งซื้อ</h3>
+          <p class="file-card__text">เก็บคำสั่งซื้อ สินค้า รหัสอ้างอิง รหัสสถานะ และค่าจัดส่ง การนำเข้าจะรวมตาม ID คำสั่งซื้อและเก็บข้อมูลที่ใหม่กว่า ไม่ต้องกังวลเรื่องรายการซ้ำ</p>
+          <p class="file-card__where">สำรองข้อมูล (備份與還原) → ส่งออก / นำเข้าข้อมูลสำรองคำสั่งซื้อ</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">การตั้งค่า</h3>
+          <p class="file-card__text">เก็บธีม การจำกัดการสแกน และจำนวนต่อรอบ ย้ายเฉพาะการตั้งค่า หรือกู้คืนเฉพาะคำสั่งซื้อก็ได้</p>
+          <p class="file-card__where">สำรองข้อมูล (備份與還原) → ส่งออก / นำเข้าการตั้งค่า</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">ประวัติการซื้อของคุณอยู่บนเครื่องของคุณเท่านั้น</h3>
+        <p class="privacy__text">ไม่ต้องสมัครบัญชี ไม่ซิงค์ขึ้นคลาวด์ ไม่มีเซิร์ฟเวอร์ภายนอก คำสั่งซื้อถูกเก็บใน IndexedDB ของโปรไฟล์เบราว์เซอร์ที่ใช้อยู่</p>
+        <div class="privacy__perms" aria-label="สิทธิ์ที่ส่วนขยายใช้">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">ความเป็นส่วนตัวและความปลอดภัย</p>
+          <h2 class="section-head__title">สี่เหตุผลที่ใช้งานได้อย่างสบายใจ</h2>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ทำงานเฉพาะหน้าการซื้อของ Shopee</h3><p class="checklist__text">ส่วนขยายอ่านเฉพาะข้อมูลที่คุณมองเห็นอยู่แล้วในหน้าการซื้อของฉันบน shopee.tw ขณะเข้าสู่ระบบ</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">เก็บไว้ในเครื่อง</h3><p class="checklist__text">คำสั่งซื้ออยู่ใน IndexedDB ส่วนการตั้งค่าใช้พื้นที่จัดเก็บในเครื่องของส่วนขยาย Chrome</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">ไฟล์ส่งออกอยู่กับคุณ</h3><p class="checklist__text">ไฟล์ CSV และ JSON ดาวน์โหลดลงเครื่องของคุณ อาจมีรายละเอียดการซื้อและเลขที่ใบกำกับภาษี โปรดเก็บรักษาให้ดี</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">เปิดเผยซอร์สโค้ด</h3><p class="checklist__text">โค้ดอยู่บน GitHub ใคร ๆ ก็ตรวจสอบได้ว่าส่วนขยายทำอะไรบ้าง</p></div></li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">เริ่มใช้เลย</p>
+        <h2 class="section-head__title">ติดตั้งเสร็จในราวหนึ่งนาที</h2>
+        <p class="section-head__lead">โหลดเข้า Chrome ได้เลย ไม่ต้องใช้ Python ไม่ต้อง build</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          <li><div>ดาวน์โหลดไฟล์ ZIP ซอร์สโค้ดแล้วแตกไฟล์</div></li>
+          <li><div>ใน Chrome เปิด <code>chrome://extensions/</code> แล้วเปิดโหมดนักพัฒนาซอฟต์แวร์ที่มุมขวาบน</div></li>
+          <li><div>คลิกโหลดส่วนขยายที่แตกไฟล์แล้ว แล้วเลือกโฟลเดอร์ <code>browser-extension</code> ที่มี <code>manifest.json</code></div></li>
+          <li><div>เปิด “蝦皮消費紀錄採集” จากเมนูส่วนขยายในแถบเครื่องมือ แล้วเริ่มสแกน</div></li>
+          
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">ดาวน์โหลดฟรี</h3>
+          <p class="install__text">เปิดเผยซอร์สโค้ด ดาวน์โหลดแล้วโหลดใช้งานได้เลย เข้าไปที่ GitHub เพื่ออ่านโค้ด ติดตามอัปเดต หรือแจ้งปัญหา</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ดาวน์โหลด ZIP</a>
+            <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            <dt>เบราว์เซอร์</dt><dd>Google Chrome (Manifest V3)</dd>
+            <dt>เว็บไซต์ที่รองรับ</dt><dd>บัญชีผู้ซื้อ Shopee ไต้หวัน (shopee.tw)</dd>
+            <dt>หน้าจอ</dt><dd>ภาษาจีนตัวเต็ม</dd>
+            <dt>เวอร์ชัน</dt><dd>v0.1.0</dd>
+            
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">วิธีที่ง่ายกว่า</p>
+        <h2 class="section-head__title" id="compare-title">เลิกแคปหน้าจอและคัดลอกด้วยมือ</h2>
+        <p class="section-head__lead">หน้าการซื้อของฉันเหมาะกับการดูคำสั่งซื้อทีละรายการ แต่เมื่อต้องจดรายจ่ายหรือกระทบยอด ส่วนขยายช่วยประหยัดเวลาเลื่อนหาและคัดลอก</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">เปรียบเทียบการจดคำสั่งซื้อ Shopee ด้วยมือกับ Shopee Expense Exporter</caption>
+          <thead>
+            <tr><th scope="col">สิ่งที่ต้องทำ</th><th scope="col">แคปหน้าจอเอง</th><th scope="col" class="compare__ours">Shopee Expense Exporter</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">หาว่ายอดตัดเงินนี้ซื้ออะไร</th><td>เลื่อนทีละหน้า เปิดทีละคำสั่งซื้อ</td><td class="compare__ours">ค้นจากวันที่ สินค้า หรือหมายเลขคำสั่งซื้อ</td></tr>
+            <tr><th scope="row">ยอดใช้จ่าย Shopee รายเดือน</th><td>รวมเอง เสี่ยงนับซ้ำหรือตกหล่น</td><td class="compare__ours">คำนวณอัตโนมัติ นับครั้งเดียวต่อคำสั่งซื้อ</td></tr>
+            <tr><th scope="row">นำเข้า Excel</th><td>คัดลอกจากภาพแคปด้วยมือ</td><td class="compare__ours">CSV ในคลิกเดียว หนึ่งแถวต่อสินค้า</td></tr>
+            <tr><th scope="row">ช่องทางชำระเงิน เลขที่ใบกำกับภาษี</th><td>เปิดรายละเอียดทีละคำสั่งซื้อ</td><td class="compare__ours">รวมไว้ในตารางเดียว</td></tr>
+            <tr><th scope="row">เก็บข้อมูลเมื่อเปลี่ยนเครื่อง</th><td>โฟลเดอร์ที่เต็มไปด้วยภาพแคป</td><td class="compare__ours">สำรองเป็น JSON แล้วนำเข้าเครื่องใหม่</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">ยังมีข้อสงสัย?</p>
+        <h2 class="section-head__title">คำถามที่พบบ่อย</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__q">ส่งออกประวัติการซื้อ Shopee ได้ไหม</summary>
+          <p class="faq__a">Shopee ไม่มีฟีเจอร์ให้ผู้ซื้อดาวน์โหลดประวัติการซื้อ แต่ด้วย Shopee Expense Exporter คุณส่งออกเป็น CSV กระทบยอด (หนึ่งแถวต่อสินค้า) และ JSON สำรองคำสั่งซื้อได้</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">เปิดไฟล์ CSV ใน Excel ได้ไหม</summary>
+          <p class="faq__a">ได้ ไฟล์ CSV ใช้ UTF-8 พร้อม BOM จึงเปิดใน Excel และ Google ชีตได้ทันทีและแสดงอักษรจีนถูกต้อง เหมาะกับการทำตาราง Pivot</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ดูได้อย่างไรว่าเดือนหนึ่งใช้จ่ายใน Shopee ไปเท่าไร</summary>
+          <p class="faq__a">เปิดหน้าภาพรวมในแดชบอร์ดแล้วเลือกเดือน จะเห็นยอดชำระรวม จำนวนคำสั่งซื้อ และกราฟแนวโน้ม เลือกหลายเดือนเพื่อเปรียบเทียบได้</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ต้องให้รหัสผ่าน Shopee ไหม</summary>
+          <p class="faq__a">ไม่ต้อง คุณเข้าสู่ระบบ Shopee ไต้หวันใน Chrome ตามปกติ ส่วนขยายอ่านข้อมูลจากหน้าการซื้อของฉันที่เข้าสู่ระบบอยู่แล้ว และจะไม่ขอหรือเก็บรหัสผ่าน</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ยอดรวมคำนวณอย่างไร</summary>
+          <p class="faq__a">ยอดรวมคือผลรวมของยอดที่ชำระต่อคำสั่งซื้อ คำสั่งซื้อที่มีหลายสินค้าหรือหลายพัสดุจึงนับครั้งเดียว ค่าเริ่มต้นนับเฉพาะคำสั่งซื้อที่มีผล ได้แก่ ที่ต้องจัดส่ง ที่ต้องได้รับ จัดส่งสำเร็จ และสำเร็จแล้ว</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ยอดรวมหักเงินคืนแล้วหรือยัง</summary>
+          <p class="faq__a">ยังไม่หัก ยอดรวมคือผลรวมยอดที่ชำระของแต่ละคำสั่งซื้อ ไม่ใช่รายจ่ายสุทธิหลังหักเงินคืน</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ทำไมบางคำสั่งซื้อถูกระบุว่าข้อมูลไม่ครบ</summary>
+          <p class="faq__a">คือคำสั่งซื้อที่พบในรายการแต่ยังไม่ได้ดึงรายละเอียด เมื่อเติมรายละเอียดแล้วจะถูกนับในสถิติและการส่งออก</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">รองรับคำสั่งซื้อย้อนหลังหลายพันรายการไหม</summary>
+          <p class="faq__a">รองรับ ส่วนขยายอ่านเป็นรอบ ค่าเริ่มต้นสูงสุด 50 รายการต่อรอบ เมื่อหยุดให้คลิกสแกนต่อ ปรับหรือปิดการจำกัดได้ในการตั้งค่าขั้นสูง ถ้าหยุดกลางทาง รอบถัดไปจะทำต่อจากคิว</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">ช่องทางชำระเงินหรือเลขที่ใบกำกับภาษีว่างเปล่า</summary>
+          <p class="faq__a">ใช้ฟังก์ชันดึงคำสั่งซื้อที่เก็บแล้วใหม่ในการตั้งค่าขั้นสูง จะเติมได้หรือไม่ขึ้นอยู่กับว่าหน้ารายละเอียดของ Shopee มีข้อมูลนั้นหรือเปล่า</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">เปลี่ยนคอมพิวเตอร์แล้วข้อมูลยังอยู่ไหม</summary>
+          <p class="faq__a">ข้อมูลอยู่ในเบราว์เซอร์เดิมและไม่ซิงค์อัตโนมัติ ก่อนเปลี่ยนเครื่อง ให้ส่งออก JSON สำรองคำสั่งซื้อและการตั้งค่าจากแท็บสำรองข้อมูล แล้วนำเข้าที่เครื่องใหม่</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">รองรับ Shopee ประเทศไทยหรือเบราว์เซอร์อื่นไหม</summary>
+          <p class="faq__a">ยังไม่รองรับ ปัจจุบันรองรับเฉพาะ Shopee ไต้หวัน (shopee.tw) โดยใช้ Google Chrome เป็นเบราว์เซอร์หลัก เว็บไซต์ Shopee อื่นรวมถึง shopee.co.th และเบราว์เซอร์อื่นยังไม่รองรับหรือยังไม่ได้ทดสอบ</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">มีค่าใช้จ่ายไหม</summary>
+          <p class="faq__a">ไม่มี Shopee Expense Exporter ใช้ได้ฟรี และเปิดเผยซอร์สโค้ดบน GitHub</p>
+        </details>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="../site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">จัดการบัญชีให้เรียบร้อยก่อนใบแจ้งยอดถัดไปจะมาถึง</h2>
+        <p class="cta__text">ฟรี เปิดเผยซอร์สโค้ด และข้อมูลไม่ออกจากเบราว์เซอร์ของคุณ</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>ติดตั้งฟรี</a>
+          <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>ดูซอร์สโค้ด</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Shopee Expense Exporter</a>
+      <nav class="site-footer__nav" aria-label="เมนูท้ายหน้า">
+        <a href="#features">ฟีเจอร์</a>
+        <a href="#how">วิธีใช้</a>
+        <a href="#privacy">ความเป็นส่วนตัว</a>
+        <a href="#faq">คำถามที่พบบ่อย</a>
+        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">แจ้งปัญหา</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th" aria-current="page">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    <p class="site-footer__legal">โปรเจกต์อิสระที่เปิดเผยซอร์สโค้ด ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก Shopee “Shopee” และ “蝦皮” เป็นเครื่องหมายการค้าของเจ้าของแต่ละราย เมื่อแจ้งปัญหา โปรดปิดบังหมายเลขคำสั่งซื้อ ที่อยู่ เบอร์โทรศัพท์ และรหัสรับสินค้าก่อน</p>
+    <p class="site-footer__updated">อัปเดตล่าสุด: <time datetime="2026-12-09">9 ธันวาคม 2569</time> · v0.1.0</p>
+  </div>
+</footer>
+</body>
+</html>

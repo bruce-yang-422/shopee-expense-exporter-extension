@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "lang": "id",
+    "hreflang": "id",
+    "og_locale": "id_ID",
+    "path": "id/",
+    "native_name": "Bahasa Indonesia",
+    "title": "Shopee Expense Exporter | Ekstensi Chrome gratis untuk ekspor riwayat belanja Shopee Taiwan ke CSV",
+    "description": "Ekstensi Chrome gratis yang mengubah riwayat belanja Shopee Taiwan (shopee.tw) menjadi buku catatan di komputer Anda: cari pesanan, lihat pengeluaran bulanan, dan ekspor CSV siap Excel untuk pencatatan keuangan dan pencocokan tagihan kartu kredit. Data tetap di browser Anda.",
+    "og_title": "Shopee Expense Exporter | Catat pengeluaran dan cocokkan tagihan kartu",
+    "og_description": "Di tagihan kartu hanya tertulis “Shopee”? Temukan apa yang Anda beli: cari pesanan dan ekspor CSV untuk rekonsiliasi.",
+    "skip": "Langsung ke konten"
+  },
+  "brand": {
+    "name": "Shopee Expense Exporter"
+  },
+  "nav": {
+    "label": "Navigasi utama",
+    "features": "Fitur",
+    "how": "Cara kerja",
+    "privacy": "Privasi",
+    "faq": "Tanya jawab",
+    "language": "Pilih bahasa",
+    "install": "Pasang gratis"
+  },
+  "hero": {
+    "eyebrow": "Ekstensi Chrome · Untuk pembeli Shopee Taiwan",
+    "title": "Setiap tagihan Shopee,<br>langsung ketahuan <span class=\"hero__highlight\">belanja apa</span>",
+    "lead": "Ubah riwayat belanja Shopee menjadi buku catatan yang bisa dicari dan tersimpan di komputer Anda. Cari pesanan, lihat tren pengeluaran, dan ekspor CSV untuk rekonsiliasi. Mencatat keuangan dan mencocokkan tagihan kartu kredit jadi jauh lebih cepat.",
+    "cta_primary": "Pasang gratis",
+    "cta_secondary": "Lihat cara kerjanya",
+    "notes": [
+      "Gratis, kode sumber terbuka untuk umum",
+      "Data tetap di browser Anda",
+      "Tidak perlu memasang program lain"
+    ]
+  },
+  "mock": {
+    "aria": "Ilustrasi dasbor: total pengeluaran, jumlah pesanan, grafik batang pengeluaran bulanan, dan pesanan terbaru",
+    "window": "Catatan belanja Shopee",
+    "tabs": [
+      "Ringkasan",
+      "Pesanan",
+      "Cadangan"
+    ],
+    "stats": [
+      {
+        "label": "Total belanja",
+        "value": "NT$12.486"
+      },
+      {
+        "label": "Pesanan",
+        "value": "37"
+      },
+      {
+        "label": "Barang",
+        "value": "58"
+      }
+    ],
+    "chart": "Jumlah dibayar per bulan",
+    "months": [
+      "Mei",
+      "Jun",
+      "Jul",
+      "Agu",
+      "Sep",
+      "Okt",
+      "Nov",
+      "Des"
+    ],
+    "rows": [
+      {
+        "status": "Selesai",
+        "item": "Earbud nirkabel peredam bising",
+        "amount": "NT$1.290"
+      },
+      {
+        "status": "Dikirim",
+        "item": "Rak dapur ×2 · Talenan",
+        "amount": "NT$658"
+      }
+    ],
+    "chip_csv": "Ekspor CSV sekali klik",
+    "chip_local": "Tersimpan lokal",
+    "caption": "Ilustrasi dengan angka contoh. Antarmuka ekstensi berbahasa Mandarin Tradisional."
+  },
+  "pain": {
+    "kicker": "Pernah mengalami ini?",
+    "heading": "Shopee tidak punya tombol “unduh riwayat belanja”",
+    "lead": "Pembeli Shopee tidak bisa mengunduh riwayat belanja secara langsung. Untuk mencatat atau mencocokkan tagihan, pesanan harus dibuka satu per satu di ponsel atau komputer.",
+    "points": [
+      {
+        "title": "Tangkapan layar satu per satu",
+        "text": "Buka setiap pesanan, ambil tangkapan layar, lalu salin tanggal, barang, dan jumlah dibayar ke spreadsheet."
+      },
+      {
+        "title": "Tangkapan layar tidak bisa dicari",
+        "text": "Kalau pesanannya banyak, tangkapan layar sulit dicari, disaring, apalagi dijumlahkan."
+      },
+      {
+        "title": "Pesanan mudah terlewat",
+        "text": "Menggulir puluhan halaman ke belakang, sulit memastikan semua pesanan sudah tercatat."
+      },
+      {
+        "title": "Satu tagihan terhitung dua kali",
+        "text": "Pesanan dengan beberapa barang atau paket mudah terhitung lebih dari sekali saat dicatat manual."
+      }
+    ],
+    "aria": "Contoh tagihan kartu: 05/12 Shopee NT$1.948",
+    "rows": [
+      "03/12 Supermarket",
+      "05/12 Shopee",
+      "06/12 Kereta cepat"
+    ],
+    "title": "Di tagihan hanya tertulis “Shopee”. Itu belanja apa?",
+    "text": "Cocokkan tanggal bayar dan jumlahnya dengan tagihan, lalu cari berdasarkan tanggal, nama produk, atau nomor pesanan. Dasbor menampilkan pesanan yang sesuai beserta toko, varian, dan total yang dibayar."
+  },
+  "features": {
+    "kicker": "Fitur unggulan",
+    "title": "Catat, cocokkan, dan tinjau pengeluaran dalam satu dasbor",
+    "lead": "<strong>Shopee Expense Exporter</strong> adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum. Ekstensi ini mengubah riwayat belanja akun pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser Anda, lalu mengekspornya ke CSV untuk dipakai di Excel atau Google Spreadsheet saat mencatat keuangan dan mencocokkan tagihan kartu kredit maupun mutasi rekening.",
+    "items": [
+      {
+        "when": "Pencatatan harian",
+        "title": "Unduh CSV langsung ke spreadsheet",
+        "text": "Satu baris per barang, siap dikelompokkan menurut tanggal, toko, atau produk. Jika satu pesanan berisi beberapa barang, kolom jumlah dibayar hanya diisi sekali sehingga total tidak dobel."
+      },
+      {
+        "when": "Saat tagihan kartu datang",
+        "title": "Saring per periode, buka pesanan, cocokkan",
+        "text": "Saring berdasarkan tanggal pesanan, produk, atau status. Buka pesanan untuk melihat varian, ongkos kirim, serta metode pembayaran dan nomor faktur dari Shopee."
+      },
+      {
+        "when": "Memantau pengeluaran",
+        "title": "Berapa belanja Shopee Anda bulan ini?",
+        "text": "Ringkasan menampilkan tren pengeluaran, bulan tertinggi, dan pesanan terbesar. Pilih beberapa bulan untuk meninjau periode mana pun."
+      },
+      {
+        "when": "Ganti komputer atau browser",
+        "title": "Cadangkan ke JSON, pulihkan kapan saja",
+        "text": "Ekspor pesanan lengkap ke JSON lalu impor di Chrome komputer lain. Impor digabung per pesanan dan menyimpan data yang lebih baru. Pengaturan tampilan dan pemindaian bisa dicadangkan terpisah."
+      }
+    ]
+  },
+  "accuracy": {
+    "kicker": "Total yang bisa dipercaya",
+    "title": "Berdasarkan jumlah dibayar, dihitung sekali per pesanan",
+    "lead": "Kartu Anda ditagih sebesar jumlah dibayar untuk seluruh pesanan, jadi statistik dan CSV memakai angka itu. Pesanan dengan beberapa barang atau paket tidak pernah dijumlahkan dua kali.",
+    "items": [
+      {
+        "title": "Jumlah dibayar dihitung sekali",
+        "text": "Ongkir, voucher, dan Koin Shopee menjelaskan selisihnya, tetapi tidak ditambahkan lagi."
+      },
+      {
+        "title": "Duplikat dihapus lewat ID pesanan",
+        "text": "Memindai ulang atau mengimpor cadangan lagi tidak menambah jumlah pesanan; pengambilan ulang memperbarui pesanan yang sama."
+      },
+      {
+        "title": "Yang belum diketahui dibiarkan kosong",
+        "text": "Pesanan tanpa detail ditandai belum lengkap, bukan diisi tebakan. Total belum dikurangi pengembalian dana."
+      }
+    ],
+    "calc": {
+      "title": "Contoh: satu pesanan, dua barang",
+      "item": "Barang",
+      "subtotal": "Subtotal produk",
+      "discount": "Potongan",
+      "total": "Jumlah dibayar (dihitung)",
+      "note": "Pesanan ini dihitung NT$197 satu kali, dan CSV hanya mengisi jumlah dibayar di satu baris."
+    }
+  },
+  "how": {
+    "kicker": "Mulai sekarang",
+    "title": "Tiga langkah dari riwayat belanja ke buku catatan",
+    "lead": "Masuk ke Shopee Taiwan lalu buka ekstensi dari toolbar. Berikutnya, pesanan yang detailnya sudah ada otomatis dilewati.",
+    "steps": [
+      {
+        "title": "Cari pesanan",
+        "text": "Buka tab Semua di Pesanan Saya (我的購買) lalu mulai pemindaian. Pesanan yang ditemukan disimpan di komputer dulu. Nanti, satu klik menambahkan pesanan baru.",
+        "button": "掃描購買清單"
+      },
+      {
+        "title": "Lengkapi detail",
+        "text": "Ekstensi membaca detail setiap pesanan: varian, jumlah dibayar, metode pembayaran, dan nomor faktur. Berhenti kapan saja, bahkan tutup browser, lalu lanjutkan dari antrean tanpa menggulir daftar dari awal.",
+        "button": "補齊明細"
+      },
+      {
+        "title": "Tinjau dan ekspor",
+        "text": "Buka dasbor untuk melihat ringkasan dan daftar pesanan, lalu unduh CSV rekonsiliasi atau cadangan JSON kapan pun diperlukan.",
+        "button": "開啟管理後台"
+      }
+    ]
+  },
+  "exports": {
+    "kicker": "Ekspor & cadangan",
+    "title": "Bawa riwayat belanja ke catatan keuangan Anda",
+    "lead": "Tiga file dengan tugas masing-masing: CSV untuk rekonsiliasi dan JSON untuk disimpan, jadi pencatatan tetap berlanjut setelah ganti komputer.",
+    "files": [
+      {
+        "title": "CSV rekonsiliasi",
+        "text": "Cocok untuk pencatatan dan tabel pivot, langsung terbuka di Excel. Satu baris per barang; tiga kolom pertama adalah nomor pesanan, tanggal, dan status; jumlah dibayar muncul sekali per pesanan. Judul kolom berbahasa Mandarin Tradisional.",
+        "where": "Pesanan (訂單明細) → Unduh CSV"
+      },
+      {
+        "title": "Cadangan pesanan",
+        "text": "Menyimpan pesanan, barang, ID, kode status, dan ongkos kirim. Impor digabung per ID pesanan dan menyimpan data yang lebih baru, jadi tidak ada duplikat.",
+        "where": "Cadangan (備份與還原) → Ekspor / impor cadangan pesanan"
+      },
+      {
+        "title": "Preferensi",
+        "text": "Menyimpan tema, batas pemindaian, dan jumlah per putaran. Pindahkan pengaturannya saja, atau pesanannya saja.",
+        "where": "Cadangan (備份與還原) → Ekspor / impor preferensi"
+      }
+    ]
+  },
+  "privacy": {
+    "panel_title": "Riwayat belanja Anda tetap di komputer Anda",
+    "panel_text": "Tanpa daftar akun, tanpa sinkronisasi cloud, tanpa server luar. Pesanan disimpan di IndexedDB pada profil browser Anda.",
+    "perms_label": "Izin yang digunakan ekstensi",
+    "kicker": "Privasi & keamanan",
+    "title": "Empat alasan untuk merasa tenang",
+    "items": [
+      {
+        "title": "Hanya berjalan di halaman pembelian Shopee",
+        "text": "Ekstensi hanya membaca apa yang sudah bisa Anda lihat di halaman Pesanan Saya shopee.tw saat login."
+      },
+      {
+        "title": "Tersimpan lokal",
+        "text": "Pesanan disimpan di IndexedDB; preferensi memakai penyimpanan lokal ekstensi Chrome."
+      },
+      {
+        "title": "File ekspor Anda yang simpan",
+        "text": "File CSV dan JSON diunduh ke komputer Anda dan bisa berisi detail belanja serta nomor faktur. Simpan dengan aman."
+      },
+      {
+        "title": "Kode sumber terbuka untuk umum",
+        "text": "Kodenya ada di GitHub, jadi siapa pun bisa memeriksa apa yang dilakukan ekstensi ini."
+      }
+    ]
+  },
+  "install": {
+    "kicker": "Mulai pakai",
+    "title": "Siap dalam sekitar satu menit",
+    "lead": "Muat langsung ke Chrome. Tanpa Python, tanpa proses build.",
+    "steps": [
+      "Unduh ZIP kode sumber lalu ekstrak.",
+      "Di Chrome, buka <code>chrome://extensions/</code> lalu aktifkan Mode developer di kanan atas.",
+      "Klik Muat yang belum dibuka, lalu pilih folder <code>browser-extension</code> yang berisi <code>manifest.json</code>.",
+      "Buka “蝦皮消費紀錄採集” dari menu ekstensi di toolbar, lalu mulai memindai."
+    ],
+    "card_title": "Unduh gratis",
+    "card_text": "Kode sumber terbuka untuk umum dan siap dimuat. Kunjungi GitHub untuk membaca kode, mengikuti pembaruan, atau melaporkan masalah.",
+    "download": "Unduh ZIP",
+    "meta": [
+      {
+        "term": "Browser",
+        "desc": "Google Chrome (Manifest V3)"
+      },
+      {
+        "term": "Situs",
+        "desc": "Akun pembeli Shopee Taiwan (shopee.tw)"
+      },
+      {
+        "term": "Antarmuka",
+        "desc": "Mandarin Tradisional"
+      },
+      {
+        "term": "Versi",
+        "desc": "v{version}"
+      }
+    ]
+  },
+  "compare": {
+    "kicker": "Cara yang lebih praktis",
+    "title": "Tak perlu lagi tangkapan layar dan salin manual",
+    "lead": "Pesanan Saya cocok untuk melihat satu pesanan. Untuk pencatatan dan rekonsiliasi, ekstensi menghemat waktu menggulir dan menyalin.",
+    "caption": "Perbandingan mencatat pesanan Shopee secara manual dengan Shopee Expense Exporter",
+    "head": [
+      "Kebutuhan",
+      "Tangkapan layar manual",
+      "Shopee Expense Exporter"
+    ],
+    "rows": [
+      {
+        "task": "Mencari tagihan itu untuk apa",
+        "manual": "Gulir halaman demi halaman, buka tiap pesanan",
+        "ours": "Cari menurut tanggal, produk, atau nomor pesanan"
+      },
+      {
+        "task": "Total belanja Shopee per bulan",
+        "manual": "Jumlahkan sendiri; mudah dobel atau terlewat",
+        "ours": "Dihitung otomatis, tiap pesanan sekali"
+      },
+      {
+        "task": "Masuk ke Excel",
+        "manual": "Salin manual dari tangkapan layar",
+        "ours": "CSV sekali klik, satu baris per barang"
+      },
+      {
+        "task": "Metode pembayaran, nomor faktur",
+        "manual": "Buka detail tiap pesanan",
+        "ours": "Terkumpul dalam satu tabel"
+      },
+      {
+        "task": "Menyimpan catatan di komputer baru",
+        "manual": "Folder penuh tangkapan layar",
+        "ours": "Cadangan JSON, impor di komputer baru"
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "Masih ada pertanyaan?",
+    "title": "Pertanyaan yang sering diajukan",
+    "items": [
+      {
+        "q": "Bisakah riwayat belanja Shopee diekspor?",
+        "a": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Shopee Expense Exporter, riwayat itu bisa diekspor menjadi CSV rekonsiliasi (satu baris per barang) dan JSON cadangan pesanan."
+      },
+      {
+        "q": "Apakah CSV-nya bisa dibuka di Excel?",
+        "a": "Bisa. CSV memakai UTF-8 dengan BOM, sehingga Excel dan Google Spreadsheet langsung membukanya dan menampilkan huruf Mandarin dengan benar. Cocok untuk tabel pivot."
+      },
+      {
+        "q": "Bagaimana melihat total belanja Shopee dalam sebulan?",
+        "a": "Buka Ringkasan di dasbor dan pilih bulan untuk melihat total jumlah dibayar, jumlah pesanan, dan grafik tren. Pilih beberapa bulan untuk membandingkan."
+      },
+      {
+        "q": "Apakah saya perlu memberikan kata sandi Shopee?",
+        "a": "Tidak. Anda tetap login ke Shopee Taiwan di Chrome seperti biasa, dan ekstensi membaca halaman Pesanan Saya yang sudah terbuka. Kata sandi tidak pernah diminta atau disimpan."
+      },
+      {
+        "q": "Bagaimana total dihitung?",
+        "a": "Total menjumlahkan jumlah dibayar per pesanan, jadi pesanan dengan beberapa barang atau paket dihitung sekali. Secara bawaan yang dihitung adalah pesanan aktif: dikemas, dikirim, terkirim, dan selesai."
+      },
+      {
+        "q": "Apakah total sudah dikurangi pengembalian dana?",
+        "a": "Belum. Total adalah jumlah dibayar per pesanan dan bukan pengeluaran bersih setelah pengembalian dana."
+      },
+      {
+        "q": "Kenapa ada pesanan bertanda belum lengkap?",
+        "a": "Pesanan yang baru ditemukan di daftar tetapi detailnya belum diambil diberi tanda ini. Setelah detail diambil, pesanan masuk ke total dan ekspor."
+      },
+      {
+        "q": "Bisakah menangani ribuan pesanan lama?",
+        "a": "Bisa. Ekstensi membaca per putaran, secara bawaan hingga 50 pesanan; saat berhenti, klik lanjutkan. Batasnya bisa diubah atau dimatikan di pengaturan lanjutan. Jika dihentikan di tengah jalan, putaran berikutnya melanjutkan dari antrean."
+      },
+      {
+        "q": "Metode pembayaran atau nomor faktur kosong?",
+        "a": "Gunakan ambil ulang pesanan di pengaturan lanjutan. Berhasil atau tidaknya tergantung apakah halaman detail Shopee menyediakan data itu."
+      },
+      {
+        "q": "Apakah data ikut pindah ke komputer baru?",
+        "a": "Data tetap di browser asal dan tidak tersinkron. Sebelum pindah, ekspor JSON cadangan pesanan dan preferensi dari tab Cadangan, lalu impor di komputer baru."
+      },
+      {
+        "q": "Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?",
+        "a": "Belum. Saat ini hanya Shopee Taiwan (shopee.tw) yang didukung, dengan Google Chrome sebagai browser resmi. Situs Shopee lain, termasuk shopee.co.id, dan browser lain belum didukung atau diuji."
+      },
+      {
+        "q": "Apakah berbayar?",
+        "a": "Tidak. Shopee Expense Exporter gratis, dan kode sumbernya terbuka untuk umum di GitHub."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Rapikan catatan sebelum tagihan berikutnya datang",
+    "text": "Gratis, kode sumber terbuka untuk umum, dan data tidak pernah keluar dari browser Anda.",
+    "source": "Lihat kode sumber"
+  },
+  "footer": {
+    "label": "Navigasi bawah",
+    "issues": "Laporkan masalah",
+    "legal": "Proyek independen dengan kode sumber terbuka untuk umum, tidak berafiliasi atau didukung oleh Shopee. “Shopee” dan “蝦皮” adalah merek dagang pemiliknya masing-masing. Saat melaporkan masalah, sembunyikan dulu nomor pesanan, alamat, nomor telepon, dan kode pengambilan.",
+    "updated": "Terakhir diperbarui: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
+  },
+  "app": {
+    "description": "Shopee Expense Exporter adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum yang mengubah riwayat belanja pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser, dengan pencarian pesanan, statistik pengeluaran, ekspor CSV rekonsiliasi, dan cadangan JSON.",
+    "features": [
+      "Memindai daftar pembelian dari Pesanan Saya",
+      "Melengkapi detail pesanan: varian, jumlah dibayar, metode pembayaran, nomor faktur",
+      "Mencari pesanan menurut tanggal, produk, nomor pesanan, atau status",
+      "Tren pengeluaran bulanan dan pesanan terbesar",
+      "Ekspor CSV rekonsiliasi (UTF-8 dengan BOM, langsung terbuka di Excel)",
+      "Ekspor dan impor JSON cadangan pesanan",
+      "Data hanya disimpan di IndexedDB browser"
+    ]
+  },
+  "howto": {
+    "name": "Cara mengekspor riwayat belanja Shopee",
+    "description": "Gunakan ekstensi Chrome Shopee Expense Exporter untuk mengekspor riwayat belanja Shopee Taiwan menjadi CSV rekonsiliasi.",
+    "steps": [
+      {
+        "name": "Pasang ekstensi",
+        "text": "Unduh dan ekstrak ZIP kode sumber, aktifkan Mode developer di chrome://extensions/, lalu muat folder browser-extension."
+      },
+      {
+        "name": "Pindai daftar pembelian",
+        "text": "Masuk ke Shopee Taiwan, buka tab Semua di Pesanan Saya, lalu klik Pindai daftar pembelian (掃描購買清單) di ekstensi."
+      },
+      {
+        "name": "Lengkapi detail",
+        "text": "Klik Lengkapi detail (補齊明細) untuk membaca varian, jumlah dibayar, metode pembayaran, dan nomor faktur setiap pesanan."
+      },
+      {
+        "name": "Unduh CSV",
+        "text": "Buka dasbor (開啟管理後台), lalu klik Unduh CSV (下載對帳 CSV) di tab Pesanan."
+      }
+    ]
+  }
+}

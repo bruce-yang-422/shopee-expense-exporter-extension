@@ -1,0 +1,59 @@
+/* 設計變數：色彩、圓角、陰影、版寬與字體。所有元件只引用這裡的變數。 */
+:root {
+  color-scheme: light;
+
+  /* 底色與文字 */
+  --bg: #fff8f3;
+  --bg-alt: #fff1e7;
+  --surface: #ffffff;
+  --surface-muted: #faf7f5;
+  --text: #211b2d;
+  --muted: #5c5668;
+  --line: #f0dfd4;
+
+  /* 品牌色（與擴充功能 Logo 一致） */
+  --brand: #ee4d2d;
+  --brand-hover: #d83d1f;
+  --brand-light: #ff7a45;
+  --brand-soft: #ffe3d1;
+  --brand-ink: #9c3015;
+  --indigo: #3b28a8;
+  --indigo-deep: #22166b;
+  --indigo-soft: #eeeaff;
+  --green: #2f9e6e;
+  --green-ink: #155c3d;
+  --green-soft: #ddf4e8;
+  --amber: #b8660b;
+  --amber-soft: #fff0d6;
+
+  /* 形狀與陰影 */
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --shadow: 0 10px 30px #7a14050f, 0 2px 6px #7a14050a;
+  --shadow-lift: 0 16px 36px #7a140518;
+
+  /* 版面 */
+  --max: 1120px;
+  --nav-h: 64px;
+
+  /* 字體：依語系由 :lang() 覆寫 */
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+:root:lang(en), :root:lang(id), :root:lang(vi) {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font-sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+:root:lang(ja) {
+  --font-sans: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", sans-serif;
+}
+:root:lang(ko) {
+  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+:root:lang(th) {
+  --font-sans: system-ui, -apple-system, "Leelawadee UI", Thonburi, "Noto Sans Thai", sans-serif;
+}

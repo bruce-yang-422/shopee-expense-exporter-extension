@@ -1,0 +1,20 @@
+# 搜尋引擎與生成式 AI 引擎皆可索引本站，方便在搜尋結果與 AI 回答中被引用。
+User-agent: *
+Allow: /
+
+# 生成式 AI 與 AI 搜尋爬蟲（明確允許）
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://bruce-yang-422.github.io/shopee-expense-exporter-extension/sitemap.xml

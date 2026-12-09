@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮消費紀錄匯出｜免費 Chrome 擴充功能：匯出蝦皮購買紀錄 CSV、記帳與信用卡對帳</title>
+<meta name="description" content="免費 Chrome 擴充功能，把蝦皮台灣（shopee.tw）購買紀錄整理成本機帳本：搜尋訂單、統計每月花費，並匯出 Excel 可直接開啟的對帳 CSV，方便記帳與核對信用卡帳單。資料只存在你的瀏覽器。">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="en" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">
+<link rel="alternate" hreflang="id" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="vi" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="th" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="ja" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">
+<link rel="alternate" hreflang="ko" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="蝦皮消費紀錄匯出">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<meta property="og:title" content="蝦皮消費紀錄匯出｜日常記帳・信用卡對帳">
+<meta property="og:description" content="帳單上只有一筆蝦皮扣款？把購買紀錄整理成本機帳本，搜尋訂單、匯出對帳 CSV。">
+<meta property="og:image" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="site/assets/css/tokens.css">
+<link rel="stylesheet" href="site/assets/css/base.css">
+<link rel="stylesheet" href="site/assets/css/layout.css">
+<link rel="stylesheet" href="site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出",
+      "inLanguage": [
+        "zh-Hant-TW",
+        "en",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#webpage",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出｜免費 Chrome 擴充功能：匯出蝦皮購買紀錄 CSV、記帳與信用卡對帳",
+      "description": "免費 Chrome 擴充功能，把蝦皮台灣（shopee.tw）購買紀錄整理成本機帳本：搜尋訂單、統計每月花費，並匯出 Excel 可直接開啟的對帳 CSV，方便記帳與核對信用卡帳單。資料只存在你的瀏覽器。",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website"
+      },
+      "about": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#app"
+      },
+      "primaryImageOfPage": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#app",
+      "name": "蝦皮消費紀錄匯出",
+      "alternateName": [
+        "Shopee Expense Exporter",
+        "虾皮消费记录导出"
+      ],
+      "description": "蝦皮消費紀錄匯出是一款免費、原始碼公開的 Chrome 擴充功能，可把蝦皮台灣（shopee.tw）買家帳號的購買紀錄整理成瀏覽器本機的帳本，提供訂單搜尋、消費統計，並匯出對帳 CSV 與 JSON 備份。",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Google Chrome (Manifest V3)",
+      "softwareVersion": "0.1.0",
+      "inLanguage": "zh-Hant-TW",
+      "featureList": [
+        "從「我的購買」掃描購買清單",
+        "補齊訂單明細：商品規格、實付金額、付款方式、發票號碼",
+        "依日期、商品、訂單編號或狀態搜尋訂單",
+        "每月實付金額趨勢與最高金額訂單",
+        "匯出對帳 CSV（UTF-8 含 BOM，Excel 可直接開啟）",
+        "訂單備份 JSON 匯出與匯入還原",
+        "資料只存在瀏覽器本機 IndexedDB"
+      ],
+      "image": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/logo.svg",
+      "screenshot": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
+      "installUrl": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#install",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bruce-yang-422",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      "sameAs": [
+        "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#howto",
+      "name": "如何匯出蝦皮消費紀錄",
+      "description": "用蝦皮消費紀錄匯出 Chrome 擴充功能，把蝦皮台灣購買紀錄匯出成對帳 CSV。",
+      "inLanguage": "zh-Hant-TW",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Google Chrome"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "安裝擴充功能",
+          "text": "下載原始碼 ZIP 並解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "掃描購買清單",
+          "text": "登入蝦皮台灣，開啟「我的購買」的「全部」分頁，從擴充功能按「掃描購買清單」。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "補齊明細",
+          "text": "按「補齊明細」，逐筆讀取訂單明細頁，取得商品規格、實付金額、付款方式與發票號碼。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "下載對帳 CSV",
+          "text": "按「開啟管理後台」，在「訂單明細」按「下載對帳 CSV」。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#faq",
+      "inLanguage": "zh-Hant-TW",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "蝦皮可以匯出購買紀錄或消費明細嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "蝦皮買家端沒有提供可直接下載的消費紀錄。安裝蝦皮消費紀錄匯出後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "匯出的 CSV 可以用 Excel 開啟嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。對帳 CSV 以 UTF-8（含 BOM）編碼，Excel 與 Google 試算表都能直接開啟並正確顯示中文，適合製作樞紐分析表。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼知道一個月在蝦皮花了多少錢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "開啟管理後台的「總覽統計」並選擇月份，就能看到該期間的實付金額合計、訂單數與趨勢圖；可多選月份比較不同期間。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要提供蝦皮帳號密碼嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。你在 Chrome 照常登入蝦皮台灣，擴充功能從已登入的「我的購買」頁面讀取資料，不會要求或保存任何帳號密碼。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "消費合計是怎麼計算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "以整筆訂單的實付金額加總，同一筆訂單即使有多件商品或多個包裹也只算一次。統計預設採用「有效訂單」，涵蓋待出貨、待收貨、已送達及訂單已完成。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "消費合計有扣除退款嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前沒有。合計是整單實付金額的加總，不代表已扣除退款後的淨支出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "為什麼有些訂單標示「資料不完整」？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只掃到清單、還沒補齊明細的訂單會有這個標示。按「補齊明細」後，這些訂單就會納入統計與匯出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "上千筆歷史訂單也能整理嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。工具會分批讀取，預設每輪最多查看 50 筆，達到上限時按「繼續掃描」即可，也可以在進階設定調整或關閉上限。中途停下後，下一輪會從待補明細繼續。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "付款方式或發票號碼是空的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可在「進階設定」使用「重撈已採集訂單」重新讀取。能否補齊取決於蝦皮明細頁是否提供這些資料。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "換電腦後資料還在嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "資料存在原本的瀏覽器裡，不會自動同步。換機前請在「備份與還原」匯出訂單備份與偏好設定兩份 JSON，再到新電腦匯入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支援其他國家的蝦皮或其他瀏覽器嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前只支援蝦皮台灣 shopee.tw，並以 Google Chrome 為正式支援的瀏覽器。其他國家的蝦皮網站與其他瀏覽器尚未支援或測試。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "要付費嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用。蝦皮消費紀錄匯出免費提供，原始碼公開在 GitHub。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="34" height="34">蝦皮消費紀錄匯出</a>
+    <nav class="site-nav" aria-label="主要導覽">
+      <a class="site-nav__link" href="#features">功能</a>
+      <a class="site-nav__link" href="#how">使用方式</a>
+      <a class="site-nav__link" href="#privacy">資料隱私</a>
+      <a class="site-nav__link" href="#faq">常見問題</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="選擇語言"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>繁體中文</span></summary>
+        <ul class="lang-menu__list">
+          <li><a class="lang-menu__link" href="./" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-current="page">繁體中文</a></li>
+          <li><a class="lang-menu__link" href="en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang-menu__link" href="id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a class="lang-menu__link" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a class="lang-menu__link" href="th/" hreflang="th" lang="th">ภาษาไทย</a></li>
+          <li><a class="lang-menu__link" href="ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a class="lang-menu__link" href="ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a class="lang-menu__link" href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">免費安裝</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome 擴充功能・蝦皮台灣買家適用</p>
+        <h1 class="hero__title">每一筆蝦皮扣款，<br>都找得回<span class="hero__highlight">買了什麼</span></h1>
+        <p class="hero__lead">把蝦皮購買紀錄整理成可搜尋的本機帳本。查訂單、看消費趨勢、匯出對帳 CSV，日常記帳和核對信用卡帳單都省下來回翻找的時間。</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>免費安裝</a>
+          <a class="btn btn--ghost" href="#how">看看怎麼用</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>免費、原始碼公開</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>資料只存在你的瀏覽器</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>不需安裝其他程式</li>
+          
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="管理後台示意畫面：總覽統計顯示消費金額、訂單數、每月實付趨勢長條圖及最近訂單">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">蝦皮採集紀錄管理</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">總覽統計</span><span class="mock__tab">訂單明細</span><span class="mock__tab">備份與還原</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>總消費金額</small><strong>$12,486</strong></div>
+              <div class="mock__stat"><small>累計訂單</small><strong>37 筆</strong></div>
+              <div class="mock__stat"><small>商品總件數</small><strong>58 件</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>實付金額趨勢</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months"><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">已完成</span><em>無線藍牙耳機 降噪款</em><strong>$1,290</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">待收貨</span><em>廚房收納架 ×2・抗菌砧板</em><strong>$658</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>對帳 CSV 一鍵下載</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>本機儲存</div>
+        <figcaption class="mock-wrap__caption">示意畫面，金額與商品僅供說明</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">你是不是也這樣？</p>
+        <h2 class="section-head__title" id="problem-title">蝦皮沒有「下載消費紀錄」按鈕</h2>
+        <p class="section-head__lead">蝦皮買家端沒有提供可直接下載的消費紀錄。想記帳或對帳，只能在手機或電腦逐筆開啟訂單。</p>
+      </header>
+      <ul class="pain-points">
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">只能逐筆截圖</h3><p class="pain-points__text">一筆一筆點開訂單、截圖，再把日期、品項和實付金額抄進試算表。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">截圖無法搜尋</h3><p class="pain-points__text">訂單一多，截圖難以搜尋、篩選，也沒辦法加總。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">容易漏單</h3><p class="pain-points__text">幾十頁的購買清單往回滑，很難確定每一筆都記到了。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">同一筆扣款被算好幾次</h3><p class="pain-points__text">一筆訂單有多項商品或多個包裹時，手動記帳很容易重複計算。</p></li>
+        
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="信用卡帳單示意：12/05 蝦皮購物 1,948 元">
+          <div class="statement__row"><span>12/03 全聯福利中心</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>12/05 蝦皮購物</span><span>1,948</span></div>
+          <div class="statement__row"><span>12/06 台灣高鐵</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">帳單上只有一行「蝦皮購物」，這是買了什麼？</h3>
+          <p class="pain__text">用付款日期和實付金額對照帳單，再輸入日期、商品名稱或訂單編號，就能在管理後台找回對應訂單，確認賣場、商品規格和整筆實付金額。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">功能特色</p>
+        <h2 class="section-head__title">記帳、對帳、回顧花費，一個後台搞定</h2>
+        <p class="section-head__lead"><strong>蝦皮消費紀錄匯出</strong>是一款免費、原始碼公開的 Chrome 擴充功能，可把蝦皮台灣（shopee.tw）買家帳號的購買紀錄整理成瀏覽器本機的帳本，並匯出 CSV，讓你在 Excel 或 Google 試算表記帳、核對信用卡帳單與銀行扣款。</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">平常記帳</p>
+          <h3 class="feature__title">下載對帳 CSV，直接放進試算表</h3>
+          <p class="feature__text">每項商品一列，可依日期、賣場或商品整理開銷。同一筆訂單有多項商品時，「實付金額（可加總）」只填一次，加總不會重複計算。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">收到信用卡帳單時</p>
+          <h3 class="feature__title">按期間查詢，點開就能核對</h3>
+          <p class="feature__text">依下單日期、商品或訂單狀態篩選。點訂單編號查看商品規格、包裹費用，以及蝦皮提供的付款方式與發票號碼。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">想了解花費變化</p>
+          <h3 class="feature__title">這個月在蝦皮花了多少？</h3>
+          <p class="feature__text">消費總覽呈現實付金額趨勢、金額最高的月份與訂單。可多選月份，回顧任何一段期間的購物習慣。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">換電腦或重裝瀏覽器</p>
+          <h3 class="feature__title">匯出 JSON 備份，隨時還原</h3>
+          <p class="feature__text">已取得明細的訂單可匯出成 JSON，在新電腦的 Chrome 匯入還原；匯入時依訂單合併，保留較新的紀錄。外觀與掃描偏好也能另外備份。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">算得準，才對得上帳</p>
+          <h2 class="section-head__title" id="accuracy-title">以整單實付為準，每筆訂單只算一次</h2>
+          <p class="section-head__lead">帳單上扣的是整筆訂單的實付金額，所以統計與 CSV 都以這個數字為準，避免多商品、多包裹的訂單被重複加總。</p>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">整單實付只算一次</h3><p class="checklist__text">運費、優惠券與蝦幣用來說明差額，不會再重複加進實付金額。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">以訂單 ID 去除重複</h3><p class="checklist__text">重複掃描或重複匯入備份，都不會讓消費筆數變多；重撈時以新明細更新同一筆訂單。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">沒有資料就留白</h3><p class="checklist__text">只掃到清單、還沒取得明細的訂單會標示「資料不完整」，不會用猜測的金額充數。目前的合計尚未扣除退款。</p></div></li>
+          
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">範例：一筆訂單、兩項商品</figcaption>
+        <div class="calc__row"><span>商品 A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>商品 B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>商品小計</span><span>NT$198</span></div>
+        <div class="calc__row"><span>折抵</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>整單實付（計入統計）</span><span>NT$197</span></div>
+        <p class="calc__note">這筆訂單在統計中算 NT$197 一次，CSV 也只在一列填入實付金額。</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">開始使用</p>
+        <h2 class="section-head__title">三個步驟，把購買紀錄變成帳本</h2>
+        <p class="section-head__lead">登入蝦皮台灣後，從工具列打開擴充功能即可開始。下次整理時，已取得明細的訂單會自動略過。</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 class="step__title">找訂單</h3>
+          <p class="step__text">開啟「我的購買」的「全部」分頁並開始掃描，找到的訂單先存在本機。之後按「找新訂單」就能補上最新購買。</p>
+          <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">補明細</h3>
+          <p class="step__text">依已保存的訂單逐筆讀取明細，取得商品規格、實付金額、付款方式與發票號碼。中途停下或重開瀏覽器，下一輪會從待補明細繼續，不必從清單頂端重滑。</p>
+          <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">查帳與下載</h3>
+          <p class="step__text">開啟管理後台查看總覽統計與訂單明細，需要時一鍵下載對帳 CSV，或匯出 JSON 備份。</p>
+          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">匯出與備份</p>
+        <h2 class="section-head__title">購買紀錄帶進你的記帳表</h2>
+        <p class="section-head__lead">三種檔案各司其職：對帳用 CSV、保存用 JSON，換機也能接著記帳。</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">對帳 CSV</h3>
+          <p class="file-card__text">適合記帳與製作樞紐分析表，Excel 可直接開啟。每項商品一列，前三欄為訂單編號、訂單日期和訂單狀態，實付金額每筆訂單只填一次。</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">訂單明細 → 下載對帳 CSV</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">訂單備份</h3>
+          <p class="file-card__text">保存訂單、商品、識別碼、狀態代碼和包裹費用。匯入時依訂單 ID 合併，保留較新的紀錄，不怕重複。</p>
+          <p class="file-card__where">備份與還原 → 匯出／匯入訂單備份 JSON</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">偏好設定</h3>
+          <p class="file-card__text">保存外觀主題、掃描上限開關與每輪筆數。可以只搬設定，或只還原訂單。</p>
+          <p class="file-card__where">備份與還原 → 匯出／匯入偏好設定 JSON</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">你的購物紀錄，只留在你的電腦</h3>
+        <p class="privacy__text">沒有帳號註冊、沒有雲端同步、沒有外部伺服器。訂單資料存在目前瀏覽器設定檔的 IndexedDB 中。</p>
+        <div class="privacy__perms" aria-label="擴充功能使用的權限">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">隱私與安全</p>
+          <h2 class="section-head__title">安心使用的四個理由</h2>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">只在蝦皮購買頁運作</h3><p class="checklist__text">擴充功能只在 shopee.tw「我的購買」頁面讀取你已登入看得到的資料。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">資料存在本機</h3><p class="checklist__text">訂單以 IndexedDB 保存，偏好設定使用 Chrome 擴充功能的本機儲存。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">匯出檔由你保管</h3><p class="checklist__text">CSV 與 JSON 下載到你的電腦，可能含購買明細與發票號碼，請妥善保存。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">原始碼公開可檢視</h3><p class="checklist__text">程式碼放在 GitHub，任何人都能檢查擴充功能實際做了什麼。</p></div></li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">立即開始</p>
+        <h2 class="section-head__title">一分鐘完成安裝</h2>
+        <p class="section-head__lead">直接載入 Chrome 即可使用，無需安裝 Python 或執行建置指令。</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          <li><div>下載專案原始碼 ZIP 並解壓縮。</div></li>
+          <li><div>在 Chrome 開啟 <code>chrome://extensions/</code>，啟用右上角的「開發人員模式」。</div></li>
+          <li><div>點選「載入未封裝項目」，選擇內含 <code>manifest.json</code> 的 <code>browser-extension</code> 資料夾。</div></li>
+          <li><div>從工具列的擴充功能選單開啟「蝦皮消費紀錄採集」，就能開始掃描。</div></li>
+          
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">免費下載</h3>
+          <p class="install__text">原始碼公開，下載後即可載入使用。也歡迎到 GitHub 查看程式碼、追蹤更新或回報問題。</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下載 ZIP</a>
+            <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            <dt>瀏覽器</dt><dd>Google Chrome（Manifest V3）</dd>
+            <dt>適用網站</dt><dd>蝦皮台灣 shopee.tw 買家帳號</dd>
+            <dt>介面語言</dt><dd>繁體中文</dd>
+            <dt>版本</dt><dd>v0.1.0</dd>
+            
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">換個方式整理</p>
+        <h2 class="section-head__title" id="compare-title">不用再截圖、抄寫、對半天</h2>
+        <p class="section-head__lead">「我的購買」適合查看單筆訂單；要記帳或對帳時，擴充功能省下逐筆翻找與抄寫的時間。</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">手動整理蝦皮訂單與使用蝦皮消費紀錄匯出的比較</caption>
+          <thead>
+            <tr><th scope="col">需求</th><th scope="col">手動截圖抄寫</th><th scope="col" class="compare__ours">蝦皮消費紀錄匯出</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">找出某筆扣款買了什麼</th><td>逐頁往回滑、逐筆點開訂單</td><td class="compare__ours">依日期、商品或訂單編號搜尋</td></tr>
+            <tr><th scope="row">每月在蝦皮花了多少</th><td>自行加總，容易重複或漏算</td><td class="compare__ours">自動計算，同一訂單只算一次</td></tr>
+            <tr><th scope="row">帶進 Excel 記帳</th><td>截圖後手動抄寫</td><td class="compare__ours">一鍵下載對帳 CSV，每項商品一列</td></tr>
+            <tr><th scope="row">付款方式、發票號碼</th><td>逐筆點開明細查看</td><td class="compare__ours">補齊明細後集中在同一表格</td></tr>
+            <tr><th scope="row">換電腦保存紀錄</th><td>保留大量截圖檔</td><td class="compare__ours">匯出 JSON 備份，在新電腦匯入還原</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">還有疑問？</p>
+        <h2 class="section-head__title">常見問題</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__q">蝦皮可以匯出購買紀錄或消費明細嗎？</summary>
+          <p class="faq__a">蝦皮買家端沒有提供可直接下載的消費紀錄。安裝蝦皮消費紀錄匯出後，可把購買紀錄匯出成對帳 CSV（每項商品一列）與訂單備份 JSON。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">匯出的 CSV 可以用 Excel 開啟嗎？</summary>
+          <p class="faq__a">可以。對帳 CSV 以 UTF-8（含 BOM）編碼，Excel 與 Google 試算表都能直接開啟並正確顯示中文，適合製作樞紐分析表。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">怎麼知道一個月在蝦皮花了多少錢？</summary>
+          <p class="faq__a">開啟管理後台的「總覽統計」並選擇月份，就能看到該期間的實付金額合計、訂單數與趨勢圖；可多選月份比較不同期間。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">需要提供蝦皮帳號密碼嗎？</summary>
+          <p class="faq__a">不需要。你在 Chrome 照常登入蝦皮台灣，擴充功能從已登入的「我的購買」頁面讀取資料，不會要求或保存任何帳號密碼。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">消費合計是怎麼計算的？</summary>
+          <p class="faq__a">以整筆訂單的實付金額加總，同一筆訂單即使有多件商品或多個包裹也只算一次。統計預設採用「有效訂單」，涵蓋待出貨、待收貨、已送達及訂單已完成。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">消費合計有扣除退款嗎？</summary>
+          <p class="faq__a">目前沒有。合計是整單實付金額的加總，不代表已扣除退款後的淨支出。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">為什麼有些訂單標示「資料不完整」？</summary>
+          <p class="faq__a">只掃到清單、還沒補齊明細的訂單會有這個標示。按「補齊明細」後，這些訂單就會納入統計與匯出。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">上千筆歷史訂單也能整理嗎？</summary>
+          <p class="faq__a">可以。工具會分批讀取，預設每輪最多查看 50 筆，達到上限時按「繼續掃描」即可，也可以在進階設定調整或關閉上限。中途停下後，下一輪會從待補明細繼續。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">付款方式或發票號碼是空的？</summary>
+          <p class="faq__a">可在「進階設定」使用「重撈已採集訂單」重新讀取。能否補齊取決於蝦皮明細頁是否提供這些資料。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">換電腦後資料還在嗎？</summary>
+          <p class="faq__a">資料存在原本的瀏覽器裡，不會自動同步。換機前請在「備份與還原」匯出訂單備份與偏好設定兩份 JSON，再到新電腦匯入。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">支援其他國家的蝦皮或其他瀏覽器嗎？</summary>
+          <p class="faq__a">目前只支援蝦皮台灣 shopee.tw，並以 Google Chrome 為正式支援的瀏覽器。其他國家的蝦皮網站與其他瀏覽器尚未支援或測試。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">要付費嗎？</summary>
+          <p class="faq__a">不用。蝦皮消費紀錄匯出免費提供，原始碼公開在 GitHub。</p>
+        </details>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">下一張帳單來之前，先把帳整理好</h2>
+        <p class="cta__text">免費、原始碼公開、資料只留在你的瀏覽器。</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>免費安裝</a>
+          <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>查看原始碼</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="site/assets/images/logo.svg" alt="" width="28" height="28">蝦皮消費紀錄匯出</a>
+      <nav class="site-footer__nav" aria-label="頁尾導覽">
+        <a href="#features">功能</a>
+        <a href="#how">使用方式</a>
+        <a href="#privacy">資料隱私</a>
+        <a href="#faq">常見問題</a>
+        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">問題回報</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs"><a href="./" hreflang="zh-Hant-TW" lang="zh-Hant-TW" aria-current="page">繁體中文</a><a href="en/" hreflang="en" lang="en">English</a><a href="id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="th/" hreflang="th" lang="th">ภาษาไทย</a><a href="ja/" hreflang="ja" lang="ja">日本語</a><a href="ko/" hreflang="ko" lang="ko">한국어</a><a href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    <p class="site-footer__legal">本工具為個人開發、原始碼公開的專案，與蝦皮購物（Shopee）無隸屬或合作關係。「蝦皮」「Shopee」為其各自權利人之商標。回報問題時請先遮蔽訂單編號、地址、電話、取件碼等個人資料。</p>
+    <p class="site-footer__updated">最後更新：<time datetime="2026-12-09">2026 年 12 月 9 日</time>・v0.1.0</p>
+  </div>
+</footer>
+</body>
+</html>

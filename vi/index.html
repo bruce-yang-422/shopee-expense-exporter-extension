@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee Expense Exporter | Tiện ích Chrome miễn phí xuất lịch sử mua hàng Shopee Đài Loan ra CSV</title>
+<meta name="description" content="Tiện ích Chrome miễn phí biến lịch sử mua hàng Shopee Đài Loan (shopee.tw) thành sổ ghi chép trên máy của bạn: tìm đơn hàng, xem chi tiêu theo tháng và xuất CSV mở được ngay trong Excel để ghi chép chi tiêu và đối soát sao kê thẻ tín dụng. Dữ liệu chỉ nằm trong trình duyệt của bạn.">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="en" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">
+<link rel="alternate" hreflang="id" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="vi" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="th" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="ja" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">
+<link rel="alternate" hreflang="ko" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shopee Expense Exporter">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<meta property="og:title" content="Shopee Expense Exporter | Ghi chép chi tiêu và đối soát sao kê thẻ">
+<meta property="og:description" content="Sao kê thẻ chỉ ghi “Shopee”? Tìm lại bạn đã mua gì: tra cứu đơn hàng và xuất CSV để đối soát.">
+<meta property="og:image" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="../site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="../site/assets/css/tokens.css">
+<link rel="stylesheet" href="../site/assets/css/base.css">
+<link rel="stylesheet" href="../site/assets/css/layout.css">
+<link rel="stylesheet" href="../site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出",
+      "inLanguage": [
+        "zh-Hant-TW",
+        "en",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#webpage",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/",
+      "name": "Shopee Expense Exporter | Tiện ích Chrome miễn phí xuất lịch sử mua hàng Shopee Đài Loan ra CSV",
+      "description": "Tiện ích Chrome miễn phí biến lịch sử mua hàng Shopee Đài Loan (shopee.tw) thành sổ ghi chép trên máy của bạn: tìm đơn hàng, xem chi tiêu theo tháng và xuất CSV mở được ngay trong Excel để ghi chép chi tiêu và đối soát sao kê thẻ tín dụng. Dữ liệu chỉ nằm trong trình duyệt của bạn.",
+      "inLanguage": "vi",
+      "isPartOf": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website"
+      },
+      "about": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#app"
+      },
+      "primaryImageOfPage": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#app",
+      "name": "Shopee Expense Exporter",
+      "alternateName": [
+        "蝦皮消費紀錄匯出",
+        "Shopee Expense Exporter",
+        "虾皮消费记录导出"
+      ],
+      "description": "Shopee Expense Exporter là tiện ích Chrome miễn phí, mã nguồn công khai, biến lịch sử mua hàng của người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, có tìm kiếm đơn hàng, thống kê chi tiêu, xuất CSV đối soát và sao lưu JSON.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Google Chrome (Manifest V3)",
+      "softwareVersion": "0.1.0",
+      "inLanguage": "zh-Hant-TW",
+      "featureList": [
+        "Quét danh sách mua hàng từ Đơn mua",
+        "Bổ sung chi tiết đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán, số hóa đơn",
+        "Tìm đơn theo ngày, sản phẩm, mã đơn hoặc trạng thái",
+        "Xu hướng chi tiêu theo tháng và các đơn lớn nhất",
+        "Xuất CSV đối soát (UTF-8 có BOM, mở trực tiếp trong Excel)",
+        "Xuất và nhập JSON sao lưu đơn hàng",
+        "Dữ liệu chỉ lưu trong IndexedDB của trình duyệt"
+      ],
+      "image": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/logo.svg",
+      "screenshot": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
+      "installUrl": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#install",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bruce-yang-422",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      "sameAs": [
+        "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#howto",
+      "name": "Cách xuất lịch sử mua hàng Shopee",
+      "description": "Dùng tiện ích Chrome Shopee Expense Exporter để xuất lịch sử mua hàng Shopee Đài Loan thành CSV đối soát.",
+      "inLanguage": "vi",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Google Chrome"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Cài tiện ích",
+          "text": "Tải và giải nén ZIP mã nguồn, bật Chế độ dành cho nhà phát triển tại chrome://extensions/, rồi tải thư mục browser-extension."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Quét danh sách mua hàng",
+          "text": "Đăng nhập Shopee Đài Loan, mở tab Tất cả trong Đơn mua, rồi nhấp Quét danh sách (掃描購買清單) trong tiện ích."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Bổ sung chi tiết",
+          "text": "Nhấp Bổ sung chi tiết (補齊明細) để đọc phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn của từng đơn."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Tải CSV",
+          "text": "Mở bảng điều khiển (開啟管理後台) và nhấp Tải CSV (下載對帳 CSV) ở tab Đơn hàng."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/#faq",
+      "inLanguage": "vi",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Có xuất được lịch sử mua hàng Shopee không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopee không cho người mua tải lịch sử mua hàng. Với Shopee Expense Exporter, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tệp CSV có mở được bằng Excel không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Được. CSV dùng mã hóa UTF-8 có BOM, nên Excel và Google Trang tính mở trực tiếp và hiển thị đúng chữ Trung. Rất hợp để làm bảng tổng hợp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Làm sao biết một tháng đã chi bao nhiêu trên Shopee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mở Tổng quan trong bảng điều khiển và chọn tháng để xem tổng số tiền đã trả, số đơn và biểu đồ xu hướng. Chọn nhiều tháng để so sánh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có cần cung cấp mật khẩu Shopee không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Bạn vẫn đăng nhập Shopee Đài Loan trên Chrome như bình thường, tiện ích đọc từ trang Đơn mua đang đăng nhập. Tiện ích không bao giờ hỏi hay lưu mật khẩu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tổng chi tiêu được tính thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tổng là cộng số tiền đã trả của từng đơn, nên đơn có nhiều sản phẩm hoặc nhiều kiện hàng chỉ tính một lần. Mặc định chỉ tính đơn còn hiệu lực: chờ lấy hàng, chờ giao hàng, đã giao và hoàn thành."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tổng đã trừ tiền hoàn chưa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chưa. Tổng là số tiền đã trả của các đơn, không phải chi tiêu ròng sau hoàn tiền."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vì sao có đơn bị đánh dấu chưa đầy đủ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Đó là các đơn mới tìm thấy trong danh sách nhưng chưa tải chi tiết. Sau khi bổ sung chi tiết, đơn sẽ được tính vào thống kê và tệp xuất."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có xử lý được hàng nghìn đơn cũ không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Được. Tiện ích đọc theo lượt, mặc định tối đa 50 đơn mỗi lượt; khi dừng, nhấp tiếp tục. Có thể đổi hoặc tắt giới hạn trong cài đặt nâng cao. Nếu dừng giữa chừng, lượt sau sẽ tiếp tục từ hàng chờ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Phương thức thanh toán hoặc số hóa đơn bị trống?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dùng chức năng tải lại đơn đã thu thập trong cài đặt nâng cao. Có bổ sung được hay không tùy vào trang chi tiết của Shopee có cung cấp dữ liệu đó không."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Đổi máy thì dữ liệu có theo không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dữ liệu nằm trong trình duyệt cũ và không tự đồng bộ. Trước khi đổi máy, hãy xuất hai tệp JSON sao lưu đơn hàng và tùy chọn từ tab Sao lưu, rồi nhập trên máy mới."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chưa. Hiện chỉ hỗ trợ Shopee Đài Loan (shopee.tw), với Google Chrome là trình duyệt chính thức. Các trang Shopee khác, gồm shopee.vn, và trình duyệt khác chưa được hỗ trợ hay kiểm thử."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có mất phí không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Không. Shopee Expense Exporter miễn phí, và mã nguồn được công khai trên GitHub."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34">Shopee Expense Exporter</a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a class="site-nav__link" href="#features">Tính năng</a>
+      <a class="site-nav__link" href="#how">Cách dùng</a>
+      <a class="site-nav__link" href="#privacy">Quyền riêng tư</a>
+      <a class="site-nav__link" href="#faq">Hỏi đáp</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="Chọn ngôn ngữ"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Tiếng Việt</span></summary>
+        <ul class="lang-menu__list">
+          <li><a class="lang-menu__link" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li>
+          <li><a class="lang-menu__link" href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang-menu__link" href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a class="lang-menu__link" href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a></li>
+          <li><a class="lang-menu__link" href="../th/" hreflang="th" lang="th">ภาษาไทย</a></li>
+          <li><a class="lang-menu__link" href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a class="lang-menu__link" href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a class="lang-menu__link" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">Cài miễn phí</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Tiện ích Chrome · Dành cho người mua Shopee Đài Loan</p>
+        <h1 class="hero__title">Mỗi khoản trừ tiền Shopee,<br>đều biết rõ <span class="hero__highlight">đã mua gì</span></h1>
+        <p class="hero__lead">Biến lịch sử mua hàng Shopee thành sổ ghi chép tra cứu được, lưu ngay trên máy tính của bạn. Tìm đơn hàng, xem xu hướng chi tiêu và xuất CSV để đối soát, giúp việc ghi chép chi tiêu và kiểm tra sao kê thẻ nhanh hơn nhiều.</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Cài miễn phí</a>
+          <a class="btn btn--ghost" href="#how">Xem cách hoạt động</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Miễn phí, mã nguồn công khai</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Dữ liệu chỉ nằm trong trình duyệt</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Không cần cài thêm phần mềm</li>
+          
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="Minh họa bảng điều khiển: tổng chi tiêu, số đơn hàng, biểu đồ cột chi tiêu theo tháng và các đơn gần đây">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">Lịch sử mua hàng Shopee</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">Tổng quan</span><span class="mock__tab">Đơn hàng</span><span class="mock__tab">Sao lưu</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>Tổng chi tiêu</small><strong>NT$12.486</strong></div>
+              <div class="mock__stat"><small>Đơn hàng</small><strong>37</strong></div>
+              <div class="mock__stat"><small>Sản phẩm</small><strong>58</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>Số tiền đã trả theo tháng</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months"><span>T5</span><span>T6</span><span>T7</span><span>T8</span><span>T9</span><span>T10</span><span>T11</span><span>T12</span></div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">Hoàn thành</span><em>Tai nghe không dây chống ồn</em><strong>NT$1.290</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">Chờ giao hàng</span><em>Kệ bếp ×2 · Thớt kháng khuẩn</em><strong>NT$658</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>Xuất CSV một cú nhấp</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>Lưu trên máy</div>
+        <figcaption class="mock-wrap__caption">Hình minh họa với số liệu mẫu. Giao diện tiện ích bằng tiếng Trung phồn thể.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Bạn có gặp cảnh này?</p>
+        <h2 class="section-head__title" id="problem-title">Shopee không có nút “tải lịch sử mua hàng”</h2>
+        <p class="section-head__lead">Người mua trên Shopee không thể tải trực tiếp lịch sử mua hàng. Muốn ghi chép hay đối soát, bạn phải mở từng đơn trên điện thoại hoặc máy tính.</p>
+      </header>
+      <ul class="pain-points">
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Chụp màn hình từng đơn</h3><p class="pain-points__text">Mở từng đơn, chụp màn hình, rồi chép ngày, sản phẩm và số tiền đã trả vào bảng tính.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Ảnh chụp không tìm kiếm được</h3><p class="pain-points__text">Khi đơn nhiều, ảnh chụp khó tìm, khó lọc và không thể cộng tổng.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Dễ sót đơn</h3><p class="pain-points__text">Cuộn ngược hàng chục trang, rất khó chắc rằng mình đã ghi đủ mọi đơn.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Một khoản trừ bị tính nhiều lần</h3><p class="pain-points__text">Đơn có nhiều sản phẩm hoặc nhiều kiện hàng rất dễ bị cộng trùng khi ghi tay.</p></li>
+        
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="Ví dụ sao kê thẻ: 05/12 Shopee NT$1.948">
+          <div class="statement__row"><span>03/12 Siêu thị</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>05/12 Shopee</span><span>1,948</span></div>
+          <div class="statement__row"><span>06/12 Tàu cao tốc</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">Sao kê chỉ ghi “Shopee”. Đó là khoản gì?</h3>
+          <p class="pain__text">Đối chiếu ngày thanh toán và số tiền với sao kê, rồi tìm theo ngày, tên sản phẩm hoặc mã đơn hàng. Bảng điều khiển hiển thị đúng đơn hàng cùng tên shop, phân loại hàng và tổng tiền đã trả.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Tính năng nổi bật</p>
+        <h2 class="section-head__title">Ghi chép, đối soát và xem lại chi tiêu trong một bảng điều khiển</h2>
+        <p class="section-head__lead"><strong>Shopee Expense Exporter</strong> là tiện ích Chrome miễn phí, mã nguồn công khai. Tiện ích biến lịch sử mua hàng của tài khoản người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, và xuất CSV để dùng trong Excel hoặc Google Trang tính khi ghi chép chi tiêu, đối soát sao kê thẻ tín dụng và giao dịch ngân hàng.</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">Ghi chép hằng ngày</p>
+          <h3 class="feature__title">Tải CSV thẳng vào bảng tính</h3>
+          <p class="feature__text">Mỗi sản phẩm một dòng, sẵn sàng nhóm theo ngày, shop hoặc sản phẩm. Đơn có nhiều sản phẩm chỉ điền số tiền đã trả một lần, nên tổng không bị cộng trùng.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">Khi nhận sao kê thẻ</p>
+          <h3 class="feature__title">Lọc theo kỳ, mở đơn, đánh dấu đã khớp</h3>
+          <p class="feature__text">Lọc theo ngày đặt, sản phẩm hoặc trạng thái. Mở đơn để xem phân loại hàng, phí vận chuyển, phương thức thanh toán và số hóa đơn do Shopee cung cấp.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">Theo dõi chi tiêu</p>
+          <h3 class="feature__title">Tháng này bạn đã chi bao nhiêu trên Shopee?</h3>
+          <p class="feature__text">Trang tổng quan cho thấy xu hướng chi tiêu, tháng chi nhiều nhất và đơn lớn nhất. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">Đổi máy hoặc cài lại trình duyệt</p>
+          <h3 class="feature__title">Sao lưu ra JSON, khôi phục bất cứ lúc nào</h3>
+          <p class="feature__text">Xuất các đơn đã có chi tiết ra JSON rồi nhập vào Chrome trên máy khác. Khi nhập, dữ liệu được gộp theo đơn và giữ bản mới hơn. Cài đặt giao diện và quét có thể sao lưu riêng.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">Con số đáng tin cậy</p>
+          <h2 class="section-head__title" id="accuracy-title">Tính theo số tiền đã trả, mỗi đơn chỉ một lần</h2>
+          <p class="section-head__lead">Thẻ của bạn bị trừ đúng số tiền đã trả cho cả đơn, nên thống kê và CSV đều dùng con số đó. Đơn nhiều sản phẩm hay nhiều kiện hàng không bao giờ bị cộng hai lần.</p>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Số tiền đã trả tính một lần</h3><p class="checklist__text">Phí vận chuyển, voucher và Shopee Xu chỉ giải thích phần chênh lệch, không bị cộng thêm.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Loại trùng theo ID đơn hàng</h3><p class="checklist__text">Quét lại hay nhập lại bản sao lưu đều không làm tăng số đơn; khi tải lại, đơn cũ được cập nhật.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Chưa có dữ liệu thì để trống</h3><p class="checklist__text">Đơn chưa có chi tiết được đánh dấu chưa đầy đủ thay vì điền số đoán. Tổng hiện chưa trừ tiền hoàn.</p></div></li>
+          
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">Ví dụ: một đơn, hai sản phẩm</figcaption>
+        <div class="calc__row"><span>Sản phẩm A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>Sản phẩm B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>Tổng tiền hàng</span><span>NT$198</span></div>
+        <div class="calc__row"><span>Giảm giá</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>Số tiền đã trả (được tính)</span><span>NT$197</span></div>
+        <p class="calc__note">Đơn này được tính NT$197 một lần, và CSV chỉ điền số tiền đã trả ở một dòng.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Bắt đầu</p>
+        <h2 class="section-head__title">Ba bước từ lịch sử mua hàng thành sổ ghi chép</h2>
+        <p class="section-head__lead">Đăng nhập Shopee Đài Loan rồi mở tiện ích trên thanh công cụ. Lần sau, các đơn đã có chi tiết sẽ tự động được bỏ qua.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 class="step__title">Tìm đơn hàng</h3>
+          <p class="step__text">Mở tab Tất cả trong Đơn mua (我的購買) và bắt đầu quét. Đơn tìm được sẽ lưu trên máy trước. Lần sau chỉ cần một cú nhấp để thêm đơn mới.</p>
+          <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">Bổ sung chi tiết</h3>
+          <p class="step__text">Tiện ích đọc chi tiết từng đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn. Dừng bất cứ lúc nào, kể cả đóng trình duyệt, lần sau sẽ tiếp tục từ hàng chờ mà không phải cuộn lại từ đầu.</p>
+          <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">Xem và xuất dữ liệu</h3>
+          <p class="step__text">Mở bảng điều khiển để xem tổng quan và danh sách đơn, rồi tải CSV đối soát hoặc bản sao lưu JSON khi cần.</p>
+          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Xuất & sao lưu</p>
+        <h2 class="section-head__title">Đưa lịch sử mua hàng vào sổ chi tiêu của bạn</h2>
+        <p class="section-head__lead">Ba tệp, mỗi tệp một việc: CSV để đối soát, JSON để lưu giữ, đổi máy vẫn ghi chép tiếp được.</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">CSV đối soát</h3>
+          <p class="file-card__text">Dùng cho ghi chép chi tiêu và bảng tổng hợp (PivotTable), mở được ngay trong Excel. Mỗi sản phẩm một dòng; ba cột đầu là mã đơn, ngày đặt và trạng thái; số tiền đã trả chỉ ghi một lần mỗi đơn. Tiêu đề cột bằng tiếng Trung phồn thể.</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">Đơn hàng (訂單明細) → Tải CSV</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">Sao lưu đơn hàng</h3>
+          <p class="file-card__text">Lưu đơn hàng, sản phẩm, mã định danh, mã trạng thái và phí vận chuyển. Khi nhập, dữ liệu gộp theo ID đơn và giữ bản mới hơn, không lo trùng.</p>
+          <p class="file-card__where">Sao lưu (備份與還原) → Xuất / nhập sao lưu đơn hàng</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">Tùy chọn</h3>
+          <p class="file-card__text">Lưu giao diện, giới hạn quét và số đơn mỗi lượt. Có thể chỉ chuyển cài đặt, hoặc chỉ khôi phục đơn hàng.</p>
+          <p class="file-card__where">Sao lưu (備份與還原) → Xuất / nhập tùy chọn</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">Lịch sử mua hàng chỉ nằm trên máy của bạn</h3>
+        <p class="privacy__text">Không đăng ký tài khoản, không đồng bộ đám mây, không máy chủ bên ngoài. Đơn hàng được lưu trong IndexedDB của hồ sơ trình duyệt hiện tại.</p>
+        <div class="privacy__perms" aria-label="Các quyền tiện ích sử dụng">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">Quyền riêng tư & bảo mật</p>
+          <h2 class="section-head__title">Bốn lý do để yên tâm</h2>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Chỉ chạy trên trang mua hàng của Shopee</h3><p class="checklist__text">Tiện ích chỉ đọc những gì bạn vốn đã thấy trên trang Đơn mua của shopee.tw khi đăng nhập.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Lưu trên máy</h3><p class="checklist__text">Đơn hàng nằm trong IndexedDB; tùy chọn dùng bộ nhớ cục bộ của tiện ích Chrome.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Bạn tự giữ tệp xuất</h3><p class="checklist__text">Tệp CSV và JSON được tải về máy, có thể chứa chi tiết mua hàng và số hóa đơn, hãy cất giữ cẩn thận.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Mã nguồn công khai</h3><p class="checklist__text">Mã nguồn có trên GitHub, ai cũng có thể kiểm tra tiện ích thực sự làm gì.</p></div></li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Bắt đầu ngay</p>
+        <h2 class="section-head__title">Cài xong trong khoảng một phút</h2>
+        <p class="section-head__lead">Tải thẳng vào Chrome. Không cần Python, không cần bước build.</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          <li><div>Tải tệp ZIP mã nguồn và giải nén.</div></li>
+          <li><div>Trong Chrome, mở <code>chrome://extensions/</code> và bật Chế độ dành cho nhà phát triển ở góc trên bên phải.</div></li>
+          <li><div>Nhấp Tải tiện ích đã giải nén, rồi chọn thư mục <code>browser-extension</code> có chứa <code>manifest.json</code>.</div></li>
+          <li><div>Mở “蝦皮消費紀錄採集” từ menu tiện ích trên thanh công cụ và bắt đầu quét.</div></li>
+          
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">Tải miễn phí</h3>
+          <p class="install__text">Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Tải ZIP</a>
+            <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            <dt>Trình duyệt</dt><dd>Google Chrome (Manifest V3)</dd>
+            <dt>Trang web hỗ trợ</dt><dd>Tài khoản người mua Shopee Đài Loan (shopee.tw)</dd>
+            <dt>Giao diện</dt><dd>Tiếng Trung phồn thể</dd>
+            <dt>Phiên bản</dt><dd>v0.1.0</dd>
+            
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Cách làm nhẹ nhàng hơn</p>
+        <h2 class="section-head__title" id="compare-title">Không còn chụp màn hình và chép tay</h2>
+        <p class="section-head__lead">Đơn mua phù hợp để xem từng đơn. Khi cần ghi chép hay đối soát, tiện ích giúp bạn khỏi phải cuộn và chép tay.</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">So sánh ghi chép đơn Shopee thủ công với Shopee Expense Exporter</caption>
+          <thead>
+            <tr><th scope="col">Nhu cầu</th><th scope="col">Chụp màn hình thủ công</th><th scope="col" class="compare__ours">Shopee Expense Exporter</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Tìm khoản trừ tiền là mua gì</th><td>Cuộn từng trang, mở từng đơn</td><td class="compare__ours">Tìm theo ngày, sản phẩm hoặc mã đơn</td></tr>
+            <tr><th scope="row">Chi tiêu Shopee mỗi tháng</th><td>Tự cộng; dễ trùng hoặc sót</td><td class="compare__ours">Tự động tính, mỗi đơn một lần</td></tr>
+            <tr><th scope="row">Đưa vào Excel</th><td>Chép tay từ ảnh chụp</td><td class="compare__ours">CSV một cú nhấp, mỗi sản phẩm một dòng</td></tr>
+            <tr><th scope="row">Phương thức thanh toán, số hóa đơn</th><td>Mở chi tiết từng đơn</td><td class="compare__ours">Gom vào một bảng</td></tr>
+            <tr><th scope="row">Giữ dữ liệu khi đổi máy</th><td>Một thư mục đầy ảnh chụp</td><td class="compare__ours">Sao lưu JSON, nhập trên máy mới</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Vẫn còn thắc mắc?</p>
+        <h2 class="section-head__title">Câu hỏi thường gặp</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__q">Có xuất được lịch sử mua hàng Shopee không?</summary>
+          <p class="faq__a">Shopee không cho người mua tải lịch sử mua hàng. Với Shopee Expense Exporter, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Tệp CSV có mở được bằng Excel không?</summary>
+          <p class="faq__a">Được. CSV dùng mã hóa UTF-8 có BOM, nên Excel và Google Trang tính mở trực tiếp và hiển thị đúng chữ Trung. Rất hợp để làm bảng tổng hợp.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Làm sao biết một tháng đã chi bao nhiêu trên Shopee?</summary>
+          <p class="faq__a">Mở Tổng quan trong bảng điều khiển và chọn tháng để xem tổng số tiền đã trả, số đơn và biểu đồ xu hướng. Chọn nhiều tháng để so sánh.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Có cần cung cấp mật khẩu Shopee không?</summary>
+          <p class="faq__a">Không. Bạn vẫn đăng nhập Shopee Đài Loan trên Chrome như bình thường, tiện ích đọc từ trang Đơn mua đang đăng nhập. Tiện ích không bao giờ hỏi hay lưu mật khẩu.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Tổng chi tiêu được tính thế nào?</summary>
+          <p class="faq__a">Tổng là cộng số tiền đã trả của từng đơn, nên đơn có nhiều sản phẩm hoặc nhiều kiện hàng chỉ tính một lần. Mặc định chỉ tính đơn còn hiệu lực: chờ lấy hàng, chờ giao hàng, đã giao và hoàn thành.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Tổng đã trừ tiền hoàn chưa?</summary>
+          <p class="faq__a">Chưa. Tổng là số tiền đã trả của các đơn, không phải chi tiêu ròng sau hoàn tiền.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Vì sao có đơn bị đánh dấu chưa đầy đủ?</summary>
+          <p class="faq__a">Đó là các đơn mới tìm thấy trong danh sách nhưng chưa tải chi tiết. Sau khi bổ sung chi tiết, đơn sẽ được tính vào thống kê và tệp xuất.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Có xử lý được hàng nghìn đơn cũ không?</summary>
+          <p class="faq__a">Được. Tiện ích đọc theo lượt, mặc định tối đa 50 đơn mỗi lượt; khi dừng, nhấp tiếp tục. Có thể đổi hoặc tắt giới hạn trong cài đặt nâng cao. Nếu dừng giữa chừng, lượt sau sẽ tiếp tục từ hàng chờ.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Phương thức thanh toán hoặc số hóa đơn bị trống?</summary>
+          <p class="faq__a">Dùng chức năng tải lại đơn đã thu thập trong cài đặt nâng cao. Có bổ sung được hay không tùy vào trang chi tiết của Shopee có cung cấp dữ liệu đó không.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Đổi máy thì dữ liệu có theo không?</summary>
+          <p class="faq__a">Dữ liệu nằm trong trình duyệt cũ và không tự đồng bộ. Trước khi đổi máy, hãy xuất hai tệp JSON sao lưu đơn hàng và tùy chọn từ tab Sao lưu, rồi nhập trên máy mới.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?</summary>
+          <p class="faq__a">Chưa. Hiện chỉ hỗ trợ Shopee Đài Loan (shopee.tw), với Google Chrome là trình duyệt chính thức. Các trang Shopee khác, gồm shopee.vn, và trình duyệt khác chưa được hỗ trợ hay kiểm thử.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Có mất phí không?</summary>
+          <p class="faq__a">Không. Shopee Expense Exporter miễn phí, và mã nguồn được công khai trên GitHub.</p>
+        </details>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="../site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">Sắp xếp sổ sách trước khi sao kê tiếp theo đến</h2>
+        <p class="cta__text">Miễn phí, mã nguồn công khai, dữ liệu không bao giờ rời khỏi trình duyệt của bạn.</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Cài miễn phí</a>
+          <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Xem mã nguồn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Shopee Expense Exporter</a>
+      <nav class="site-footer__nav" aria-label="Điều hướng chân trang">
+        <a href="#features">Tính năng</a>
+        <a href="#how">Cách dùng</a>
+        <a href="#privacy">Quyền riêng tư</a>
+        <a href="#faq">Hỏi đáp</a>
+        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Báo lỗi</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi" aria-current="page">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    <p class="site-footer__legal">Dự án độc lập có mã nguồn công khai, không liên kết hay được Shopee bảo trợ. “Shopee” và “蝦皮” là nhãn hiệu của chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn hàng, địa chỉ, số điện thoại và mã nhận hàng trước.</p>
+    <p class="site-footer__updated">Cập nhật lần cuối: <time datetime="2026-12-09">ngày 9 tháng 12 năm 2026</time> · v0.1.0</p>
+  </div>
+</footer>
+</body>
+</html>

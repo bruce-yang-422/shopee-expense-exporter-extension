@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopee Expense Exporter | Ekstensi Chrome gratis untuk ekspor riwayat belanja Shopee Taiwan ke CSV</title>
+<meta name="description" content="Ekstensi Chrome gratis yang mengubah riwayat belanja Shopee Taiwan (shopee.tw) menjadi buku catatan di komputer Anda: cari pesanan, lihat pengeluaran bulanan, dan ekspor CSV siap Excel untuk pencatatan keuangan dan pencocokan tagihan kartu kredit. Data tetap di browser Anda.">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="en" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">
+<link rel="alternate" hreflang="id" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="vi" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="th" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="ja" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">
+<link rel="alternate" hreflang="ko" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shopee Expense Exporter">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<meta property="og:title" content="Shopee Expense Exporter | Catat pengeluaran dan cocokkan tagihan kartu">
+<meta property="og:description" content="Di tagihan kartu hanya tertulis “Shopee”? Temukan apa yang Anda beli: cari pesanan dan ekspor CSV untuk rekonsiliasi.">
+<meta property="og:image" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="../site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="../site/assets/css/tokens.css">
+<link rel="stylesheet" href="../site/assets/css/base.css">
+<link rel="stylesheet" href="../site/assets/css/layout.css">
+<link rel="stylesheet" href="../site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出",
+      "inLanguage": [
+        "zh-Hant-TW",
+        "en",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#webpage",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/",
+      "name": "Shopee Expense Exporter | Ekstensi Chrome gratis untuk ekspor riwayat belanja Shopee Taiwan ke CSV",
+      "description": "Ekstensi Chrome gratis yang mengubah riwayat belanja Shopee Taiwan (shopee.tw) menjadi buku catatan di komputer Anda: cari pesanan, lihat pengeluaran bulanan, dan ekspor CSV siap Excel untuk pencatatan keuangan dan pencocokan tagihan kartu kredit. Data tetap di browser Anda.",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website"
+      },
+      "about": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#app"
+      },
+      "primaryImageOfPage": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#app",
+      "name": "Shopee Expense Exporter",
+      "alternateName": [
+        "蝦皮消費紀錄匯出",
+        "Shopee Expense Exporter",
+        "虾皮消费记录导出"
+      ],
+      "description": "Shopee Expense Exporter adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum yang mengubah riwayat belanja pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser, dengan pencarian pesanan, statistik pengeluaran, ekspor CSV rekonsiliasi, dan cadangan JSON.",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Google Chrome (Manifest V3)",
+      "softwareVersion": "0.1.0",
+      "inLanguage": "zh-Hant-TW",
+      "featureList": [
+        "Memindai daftar pembelian dari Pesanan Saya",
+        "Melengkapi detail pesanan: varian, jumlah dibayar, metode pembayaran, nomor faktur",
+        "Mencari pesanan menurut tanggal, produk, nomor pesanan, atau status",
+        "Tren pengeluaran bulanan dan pesanan terbesar",
+        "Ekspor CSV rekonsiliasi (UTF-8 dengan BOM, langsung terbuka di Excel)",
+        "Ekspor dan impor JSON cadangan pesanan",
+        "Data hanya disimpan di IndexedDB browser"
+      ],
+      "image": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/logo.svg",
+      "screenshot": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
+      "installUrl": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#install",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bruce-yang-422",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      "sameAs": [
+        "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#howto",
+      "name": "Cara mengekspor riwayat belanja Shopee",
+      "description": "Gunakan ekstensi Chrome Shopee Expense Exporter untuk mengekspor riwayat belanja Shopee Taiwan menjadi CSV rekonsiliasi.",
+      "inLanguage": "id",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Google Chrome"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Pasang ekstensi",
+          "text": "Unduh dan ekstrak ZIP kode sumber, aktifkan Mode developer di chrome://extensions/, lalu muat folder browser-extension."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pindai daftar pembelian",
+          "text": "Masuk ke Shopee Taiwan, buka tab Semua di Pesanan Saya, lalu klik Pindai daftar pembelian (掃描購買清單) di ekstensi."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Lengkapi detail",
+          "text": "Klik Lengkapi detail (補齊明細) untuk membaca varian, jumlah dibayar, metode pembayaran, dan nomor faktur setiap pesanan."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Unduh CSV",
+          "text": "Buka dasbor (開啟管理後台), lalu klik Unduh CSV (下載對帳 CSV) di tab Pesanan."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/#faq",
+      "inLanguage": "id",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Bisakah riwayat belanja Shopee diekspor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Shopee Expense Exporter, riwayat itu bisa diekspor menjadi CSV rekonsiliasi (satu baris per barang) dan JSON cadangan pesanan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah CSV-nya bisa dibuka di Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. CSV memakai UTF-8 dengan BOM, sehingga Excel dan Google Spreadsheet langsung membukanya dan menampilkan huruf Mandarin dengan benar. Cocok untuk tabel pivot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana melihat total belanja Shopee dalam sebulan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Buka Ringkasan di dasbor dan pilih bulan untuk melihat total jumlah dibayar, jumlah pesanan, dan grafik tren. Pilih beberapa bulan untuk membandingkan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah saya perlu memberikan kata sandi Shopee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Anda tetap login ke Shopee Taiwan di Chrome seperti biasa, dan ekstensi membaca halaman Pesanan Saya yang sudah terbuka. Kata sandi tidak pernah diminta atau disimpan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana total dihitung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Total menjumlahkan jumlah dibayar per pesanan, jadi pesanan dengan beberapa barang atau paket dihitung sekali. Secara bawaan yang dihitung adalah pesanan aktif: dikemas, dikirim, terkirim, dan selesai."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah total sudah dikurangi pengembalian dana?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Belum. Total adalah jumlah dibayar per pesanan dan bukan pengeluaran bersih setelah pengembalian dana."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kenapa ada pesanan bertanda belum lengkap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pesanan yang baru ditemukan di daftar tetapi detailnya belum diambil diberi tanda ini. Setelah detail diambil, pesanan masuk ke total dan ekspor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bisakah menangani ribuan pesanan lama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Ekstensi membaca per putaran, secara bawaan hingga 50 pesanan; saat berhenti, klik lanjutkan. Batasnya bisa diubah atau dimatikan di pengaturan lanjutan. Jika dihentikan di tengah jalan, putaran berikutnya melanjutkan dari antrean."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Metode pembayaran atau nomor faktur kosong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gunakan ambil ulang pesanan di pengaturan lanjutan. Berhasil atau tidaknya tergantung apakah halaman detail Shopee menyediakan data itu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah data ikut pindah ke komputer baru?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data tetap di browser asal dan tidak tersinkron. Sebelum pindah, ekspor JSON cadangan pesanan dan preferensi dari tab Cadangan, lalu impor di komputer baru."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Belum. Saat ini hanya Shopee Taiwan (shopee.tw) yang didukung, dengan Google Chrome sebagai browser resmi. Situs Shopee lain, termasuk shopee.co.id, dan browser lain belum didukung atau diuji."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah berbayar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tidak. Shopee Expense Exporter gratis, dan kode sumbernya terbuka untuk umum di GitHub."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34">Shopee Expense Exporter</a>
+    <nav class="site-nav" aria-label="Navigasi utama">
+      <a class="site-nav__link" href="#features">Fitur</a>
+      <a class="site-nav__link" href="#how">Cara kerja</a>
+      <a class="site-nav__link" href="#privacy">Privasi</a>
+      <a class="site-nav__link" href="#faq">Tanya jawab</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="Pilih bahasa"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Bahasa Indonesia</span></summary>
+        <ul class="lang-menu__list">
+          <li><a class="lang-menu__link" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li>
+          <li><a class="lang-menu__link" href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang-menu__link" href="../id/" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a></li>
+          <li><a class="lang-menu__link" href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a class="lang-menu__link" href="../th/" hreflang="th" lang="th">ภาษาไทย</a></li>
+          <li><a class="lang-menu__link" href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a class="lang-menu__link" href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a class="lang-menu__link" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li>
+          
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">Pasang gratis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Ekstensi Chrome · Untuk pembeli Shopee Taiwan</p>
+        <h1 class="hero__title">Setiap tagihan Shopee,<br>langsung ketahuan <span class="hero__highlight">belanja apa</span></h1>
+        <p class="hero__lead">Ubah riwayat belanja Shopee menjadi buku catatan yang bisa dicari dan tersimpan di komputer Anda. Cari pesanan, lihat tren pengeluaran, dan ekspor CSV untuk rekonsiliasi. Mencatat keuangan dan mencocokkan tagihan kartu kredit jadi jauh lebih cepat.</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Pasang gratis</a>
+          <a class="btn btn--ghost" href="#how">Lihat cara kerjanya</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Gratis, kode sumber terbuka untuk umum</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Data tetap di browser Anda</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Tidak perlu memasang program lain</li>
+          
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="Ilustrasi dasbor: total pengeluaran, jumlah pesanan, grafik batang pengeluaran bulanan, dan pesanan terbaru">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">Catatan belanja Shopee</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">Ringkasan</span><span class="mock__tab">Pesanan</span><span class="mock__tab">Cadangan</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>Total belanja</small><strong>NT$12.486</strong></div>
+              <div class="mock__stat"><small>Pesanan</small><strong>37</strong></div>
+              <div class="mock__stat"><small>Barang</small><strong>58</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>Jumlah dibayar per bulan</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months"><span>Mei</span><span>Jun</span><span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span><span>Des</span></div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">Selesai</span><em>Earbud nirkabel peredam bising</em><strong>NT$1.290</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">Dikirim</span><em>Rak dapur ×2 · Talenan</em><strong>NT$658</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>Ekspor CSV sekali klik</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>Tersimpan lokal</div>
+        <figcaption class="mock-wrap__caption">Ilustrasi dengan angka contoh. Antarmuka ekstensi berbahasa Mandarin Tradisional.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Pernah mengalami ini?</p>
+        <h2 class="section-head__title" id="problem-title">Shopee tidak punya tombol “unduh riwayat belanja”</h2>
+        <p class="section-head__lead">Pembeli Shopee tidak bisa mengunduh riwayat belanja secara langsung. Untuk mencatat atau mencocokkan tagihan, pesanan harus dibuka satu per satu di ponsel atau komputer.</p>
+      </header>
+      <ul class="pain-points">
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Tangkapan layar satu per satu</h3><p class="pain-points__text">Buka setiap pesanan, ambil tangkapan layar, lalu salin tanggal, barang, dan jumlah dibayar ke spreadsheet.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Tangkapan layar tidak bisa dicari</h3><p class="pain-points__text">Kalau pesanannya banyak, tangkapan layar sulit dicari, disaring, apalagi dijumlahkan.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Pesanan mudah terlewat</h3><p class="pain-points__text">Menggulir puluhan halaman ke belakang, sulit memastikan semua pesanan sudah tercatat.</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">Satu tagihan terhitung dua kali</h3><p class="pain-points__text">Pesanan dengan beberapa barang atau paket mudah terhitung lebih dari sekali saat dicatat manual.</p></li>
+        
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="Contoh tagihan kartu: 05/12 Shopee NT$1.948">
+          <div class="statement__row"><span>03/12 Supermarket</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>05/12 Shopee</span><span>1,948</span></div>
+          <div class="statement__row"><span>06/12 Kereta cepat</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">Di tagihan hanya tertulis “Shopee”. Itu belanja apa?</h3>
+          <p class="pain__text">Cocokkan tanggal bayar dan jumlahnya dengan tagihan, lalu cari berdasarkan tanggal, nama produk, atau nomor pesanan. Dasbor menampilkan pesanan yang sesuai beserta toko, varian, dan total yang dibayar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Fitur unggulan</p>
+        <h2 class="section-head__title">Catat, cocokkan, dan tinjau pengeluaran dalam satu dasbor</h2>
+        <p class="section-head__lead"><strong>Shopee Expense Exporter</strong> adalah ekstensi Chrome gratis dengan kode sumber terbuka untuk umum. Ekstensi ini mengubah riwayat belanja akun pembeli Shopee Taiwan (shopee.tw) menjadi buku catatan di browser Anda, lalu mengekspornya ke CSV untuk dipakai di Excel atau Google Spreadsheet saat mencatat keuangan dan mencocokkan tagihan kartu kredit maupun mutasi rekening.</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">Pencatatan harian</p>
+          <h3 class="feature__title">Unduh CSV langsung ke spreadsheet</h3>
+          <p class="feature__text">Satu baris per barang, siap dikelompokkan menurut tanggal, toko, atau produk. Jika satu pesanan berisi beberapa barang, kolom jumlah dibayar hanya diisi sekali sehingga total tidak dobel.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">Saat tagihan kartu datang</p>
+          <h3 class="feature__title">Saring per periode, buka pesanan, cocokkan</h3>
+          <p class="feature__text">Saring berdasarkan tanggal pesanan, produk, atau status. Buka pesanan untuk melihat varian, ongkos kirim, serta metode pembayaran dan nomor faktur dari Shopee.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">Memantau pengeluaran</p>
+          <h3 class="feature__title">Berapa belanja Shopee Anda bulan ini?</h3>
+          <p class="feature__text">Ringkasan menampilkan tren pengeluaran, bulan tertinggi, dan pesanan terbesar. Pilih beberapa bulan untuk meninjau periode mana pun.</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">Ganti komputer atau browser</p>
+          <h3 class="feature__title">Cadangkan ke JSON, pulihkan kapan saja</h3>
+          <p class="feature__text">Ekspor pesanan lengkap ke JSON lalu impor di Chrome komputer lain. Impor digabung per pesanan dan menyimpan data yang lebih baru. Pengaturan tampilan dan pemindaian bisa dicadangkan terpisah.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">Total yang bisa dipercaya</p>
+          <h2 class="section-head__title" id="accuracy-title">Berdasarkan jumlah dibayar, dihitung sekali per pesanan</h2>
+          <p class="section-head__lead">Kartu Anda ditagih sebesar jumlah dibayar untuk seluruh pesanan, jadi statistik dan CSV memakai angka itu. Pesanan dengan beberapa barang atau paket tidak pernah dijumlahkan dua kali.</p>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Jumlah dibayar dihitung sekali</h3><p class="checklist__text">Ongkir, voucher, dan Koin Shopee menjelaskan selisihnya, tetapi tidak ditambahkan lagi.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Duplikat dihapus lewat ID pesanan</h3><p class="checklist__text">Memindai ulang atau mengimpor cadangan lagi tidak menambah jumlah pesanan; pengambilan ulang memperbarui pesanan yang sama.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Yang belum diketahui dibiarkan kosong</h3><p class="checklist__text">Pesanan tanpa detail ditandai belum lengkap, bukan diisi tebakan. Total belum dikurangi pengembalian dana.</p></div></li>
+          
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">Contoh: satu pesanan, dua barang</figcaption>
+        <div class="calc__row"><span>Barang A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>Barang B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>Subtotal produk</span><span>NT$198</span></div>
+        <div class="calc__row"><span>Potongan</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>Jumlah dibayar (dihitung)</span><span>NT$197</span></div>
+        <p class="calc__note">Pesanan ini dihitung NT$197 satu kali, dan CSV hanya mengisi jumlah dibayar di satu baris.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Mulai sekarang</p>
+        <h2 class="section-head__title">Tiga langkah dari riwayat belanja ke buku catatan</h2>
+        <p class="section-head__lead">Masuk ke Shopee Taiwan lalu buka ekstensi dari toolbar. Berikutnya, pesanan yang detailnya sudah ada otomatis dilewati.</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 class="step__title">Cari pesanan</h3>
+          <p class="step__text">Buka tab Semua di Pesanan Saya (我的購買) lalu mulai pemindaian. Pesanan yang ditemukan disimpan di komputer dulu. Nanti, satu klik menambahkan pesanan baru.</p>
+          <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">Lengkapi detail</h3>
+          <p class="step__text">Ekstensi membaca detail setiap pesanan: varian, jumlah dibayar, metode pembayaran, dan nomor faktur. Berhenti kapan saja, bahkan tutup browser, lalu lanjutkan dari antrean tanpa menggulir daftar dari awal.</p>
+          <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">Tinjau dan ekspor</h3>
+          <p class="step__text">Buka dasbor untuk melihat ringkasan dan daftar pesanan, lalu unduh CSV rekonsiliasi atau cadangan JSON kapan pun diperlukan.</p>
+          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Ekspor & cadangan</p>
+        <h2 class="section-head__title">Bawa riwayat belanja ke catatan keuangan Anda</h2>
+        <p class="section-head__lead">Tiga file dengan tugas masing-masing: CSV untuk rekonsiliasi dan JSON untuk disimpan, jadi pencatatan tetap berlanjut setelah ganti komputer.</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">CSV rekonsiliasi</h3>
+          <p class="file-card__text">Cocok untuk pencatatan dan tabel pivot, langsung terbuka di Excel. Satu baris per barang; tiga kolom pertama adalah nomor pesanan, tanggal, dan status; jumlah dibayar muncul sekali per pesanan. Judul kolom berbahasa Mandarin Tradisional.</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">Pesanan (訂單明細) → Unduh CSV</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">Cadangan pesanan</h3>
+          <p class="file-card__text">Menyimpan pesanan, barang, ID, kode status, dan ongkos kirim. Impor digabung per ID pesanan dan menyimpan data yang lebih baru, jadi tidak ada duplikat.</p>
+          <p class="file-card__where">Cadangan (備份與還原) → Ekspor / impor cadangan pesanan</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">Preferensi</h3>
+          <p class="file-card__text">Menyimpan tema, batas pemindaian, dan jumlah per putaran. Pindahkan pengaturannya saja, atau pesanannya saja.</p>
+          <p class="file-card__where">Cadangan (備份與還原) → Ekspor / impor preferensi</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">Riwayat belanja Anda tetap di komputer Anda</h3>
+        <p class="privacy__text">Tanpa daftar akun, tanpa sinkronisasi cloud, tanpa server luar. Pesanan disimpan di IndexedDB pada profil browser Anda.</p>
+        <div class="privacy__perms" aria-label="Izin yang digunakan ekstensi">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">Privasi & keamanan</p>
+          <h2 class="section-head__title">Empat alasan untuk merasa tenang</h2>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Hanya berjalan di halaman pembelian Shopee</h3><p class="checklist__text">Ekstensi hanya membaca apa yang sudah bisa Anda lihat di halaman Pesanan Saya shopee.tw saat login.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Tersimpan lokal</h3><p class="checklist__text">Pesanan disimpan di IndexedDB; preferensi memakai penyimpanan lokal ekstensi Chrome.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">File ekspor Anda yang simpan</h3><p class="checklist__text">File CSV dan JSON diunduh ke komputer Anda dan bisa berisi detail belanja serta nomor faktur. Simpan dengan aman.</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">Kode sumber terbuka untuk umum</h3><p class="checklist__text">Kodenya ada di GitHub, jadi siapa pun bisa memeriksa apa yang dilakukan ekstensi ini.</p></div></li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Mulai pakai</p>
+        <h2 class="section-head__title">Siap dalam sekitar satu menit</h2>
+        <p class="section-head__lead">Muat langsung ke Chrome. Tanpa Python, tanpa proses build.</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          <li><div>Unduh ZIP kode sumber lalu ekstrak.</div></li>
+          <li><div>Di Chrome, buka <code>chrome://extensions/</code> lalu aktifkan Mode developer di kanan atas.</div></li>
+          <li><div>Klik Muat yang belum dibuka, lalu pilih folder <code>browser-extension</code> yang berisi <code>manifest.json</code>.</div></li>
+          <li><div>Buka “蝦皮消費紀錄採集” dari menu ekstensi di toolbar, lalu mulai memindai.</div></li>
+          
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">Unduh gratis</h3>
+          <p class="install__text">Kode sumber terbuka untuk umum dan siap dimuat. Kunjungi GitHub untuk membaca kode, mengikuti pembaruan, atau melaporkan masalah.</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Unduh ZIP</a>
+            <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            <dt>Browser</dt><dd>Google Chrome (Manifest V3)</dd>
+            <dt>Situs</dt><dd>Akun pembeli Shopee Taiwan (shopee.tw)</dd>
+            <dt>Antarmuka</dt><dd>Mandarin Tradisional</dd>
+            <dt>Versi</dt><dd>v0.1.0</dd>
+            
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Cara yang lebih praktis</p>
+        <h2 class="section-head__title" id="compare-title">Tak perlu lagi tangkapan layar dan salin manual</h2>
+        <p class="section-head__lead">Pesanan Saya cocok untuk melihat satu pesanan. Untuk pencatatan dan rekonsiliasi, ekstensi menghemat waktu menggulir dan menyalin.</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">Perbandingan mencatat pesanan Shopee secara manual dengan Shopee Expense Exporter</caption>
+          <thead>
+            <tr><th scope="col">Kebutuhan</th><th scope="col">Tangkapan layar manual</th><th scope="col" class="compare__ours">Shopee Expense Exporter</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Mencari tagihan itu untuk apa</th><td>Gulir halaman demi halaman, buka tiap pesanan</td><td class="compare__ours">Cari menurut tanggal, produk, atau nomor pesanan</td></tr>
+            <tr><th scope="row">Total belanja Shopee per bulan</th><td>Jumlahkan sendiri; mudah dobel atau terlewat</td><td class="compare__ours">Dihitung otomatis, tiap pesanan sekali</td></tr>
+            <tr><th scope="row">Masuk ke Excel</th><td>Salin manual dari tangkapan layar</td><td class="compare__ours">CSV sekali klik, satu baris per barang</td></tr>
+            <tr><th scope="row">Metode pembayaran, nomor faktur</th><td>Buka detail tiap pesanan</td><td class="compare__ours">Terkumpul dalam satu tabel</td></tr>
+            <tr><th scope="row">Menyimpan catatan di komputer baru</th><td>Folder penuh tangkapan layar</td><td class="compare__ours">Cadangan JSON, impor di komputer baru</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">Masih ada pertanyaan?</p>
+        <h2 class="section-head__title">Pertanyaan yang sering diajukan</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__q">Bisakah riwayat belanja Shopee diekspor?</summary>
+          <p class="faq__a">Shopee tidak menyediakan unduhan riwayat belanja untuk pembeli. Dengan Shopee Expense Exporter, riwayat itu bisa diekspor menjadi CSV rekonsiliasi (satu baris per barang) dan JSON cadangan pesanan.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah CSV-nya bisa dibuka di Excel?</summary>
+          <p class="faq__a">Bisa. CSV memakai UTF-8 dengan BOM, sehingga Excel dan Google Spreadsheet langsung membukanya dan menampilkan huruf Mandarin dengan benar. Cocok untuk tabel pivot.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Bagaimana melihat total belanja Shopee dalam sebulan?</summary>
+          <p class="faq__a">Buka Ringkasan di dasbor dan pilih bulan untuk melihat total jumlah dibayar, jumlah pesanan, dan grafik tren. Pilih beberapa bulan untuk membandingkan.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah saya perlu memberikan kata sandi Shopee?</summary>
+          <p class="faq__a">Tidak. Anda tetap login ke Shopee Taiwan di Chrome seperti biasa, dan ekstensi membaca halaman Pesanan Saya yang sudah terbuka. Kata sandi tidak pernah diminta atau disimpan.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Bagaimana total dihitung?</summary>
+          <p class="faq__a">Total menjumlahkan jumlah dibayar per pesanan, jadi pesanan dengan beberapa barang atau paket dihitung sekali. Secara bawaan yang dihitung adalah pesanan aktif: dikemas, dikirim, terkirim, dan selesai.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah total sudah dikurangi pengembalian dana?</summary>
+          <p class="faq__a">Belum. Total adalah jumlah dibayar per pesanan dan bukan pengeluaran bersih setelah pengembalian dana.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Kenapa ada pesanan bertanda belum lengkap?</summary>
+          <p class="faq__a">Pesanan yang baru ditemukan di daftar tetapi detailnya belum diambil diberi tanda ini. Setelah detail diambil, pesanan masuk ke total dan ekspor.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Bisakah menangani ribuan pesanan lama?</summary>
+          <p class="faq__a">Bisa. Ekstensi membaca per putaran, secara bawaan hingga 50 pesanan; saat berhenti, klik lanjutkan. Batasnya bisa diubah atau dimatikan di pengaturan lanjutan. Jika dihentikan di tengah jalan, putaran berikutnya melanjutkan dari antrean.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Metode pembayaran atau nomor faktur kosong?</summary>
+          <p class="faq__a">Gunakan ambil ulang pesanan di pengaturan lanjutan. Berhasil atau tidaknya tergantung apakah halaman detail Shopee menyediakan data itu.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah data ikut pindah ke komputer baru?</summary>
+          <p class="faq__a">Data tetap di browser asal dan tidak tersinkron. Sebelum pindah, ekspor JSON cadangan pesanan dan preferensi dari tab Cadangan, lalu impor di komputer baru.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah mendukung Shopee negara lain, misalnya Shopee Indonesia?</summary>
+          <p class="faq__a">Belum. Saat ini hanya Shopee Taiwan (shopee.tw) yang didukung, dengan Google Chrome sebagai browser resmi. Situs Shopee lain, termasuk shopee.co.id, dan browser lain belum didukung atau diuji.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">Apakah berbayar?</summary>
+          <p class="faq__a">Tidak. Shopee Expense Exporter gratis, dan kode sumbernya terbuka untuk umum di GitHub.</p>
+        </details>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="../site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">Rapikan catatan sebelum tagihan berikutnya datang</h2>
+        <p class="cta__text">Gratis, kode sumber terbuka untuk umum, dan data tidak pernah keluar dari browser Anda.</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Pasang gratis</a>
+          <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Lihat kode sumber</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">Shopee Expense Exporter</a>
+      <nav class="site-footer__nav" aria-label="Navigasi bawah">
+        <a href="#features">Fitur</a>
+        <a href="#how">Cara kerja</a>
+        <a href="#privacy">Privasi</a>
+        <a href="#faq">Tanya jawab</a>
+        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">Laporkan masalah</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id" aria-current="page">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></p>
+    <p class="site-footer__legal">Proyek independen dengan kode sumber terbuka untuk umum, tidak berafiliasi atau didukung oleh Shopee. “Shopee” dan “蝦皮” adalah merek dagang pemiliknya masing-masing. Saat melaporkan masalah, sembunyikan dulu nomor pesanan, alamat, nomor telepon, dan kode pengambilan.</p>
+    <p class="site-footer__updated">Terakhir diperbarui: <time datetime="2026-12-09">9 Desember 2026</time> · v0.1.0</p>
+  </div>
+</footer>
+</body>
+</html>

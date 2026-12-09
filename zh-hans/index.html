@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>虾皮消费记录导出｜免费 Chrome 扩展程序：导出台湾虾皮购物记录 CSV，记账与信用卡对账</title>
+<meta name="description" content="免费的 Chrome 扩展程序，把台湾虾皮（shopee.tw）的购物记录整理成本地账本：搜索订单、统计每月开销，并导出可直接用 Excel 打开的对账 CSV，方便记账和核对信用卡账单。数据只保存在你的浏览器中。">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant-TW" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+<link rel="alternate" hreflang="en" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">
+<link rel="alternate" hreflang="id" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">
+<link rel="alternate" hreflang="vi" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">
+<link rel="alternate" hreflang="th" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">
+<link rel="alternate" hreflang="ja" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">
+<link rel="alternate" hreflang="ko" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="虾皮消费记录导出">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="id_ID">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:url" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">
+<meta property="og:title" content="虾皮消费记录导出｜日常记账・信用卡对账">
+<meta property="og:description" content="账单上只有一笔虾皮扣款？把购物记录整理成本地账本，搜索订单、导出对账 CSV。">
+<meta property="og:image" content="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="../site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="../site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="../site/assets/css/tokens.css">
+<link rel="stylesheet" href="../site/assets/css/base.css">
+<link rel="stylesheet" href="../site/assets/css/layout.css">
+<link rel="stylesheet" href="../site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="../site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/",
+      "name": "蝦皮消費紀錄匯出",
+      "inLanguage": [
+        "zh-Hant-TW",
+        "en",
+        "id",
+        "vi",
+        "th",
+        "ja",
+        "ko",
+        "zh-Hans"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#webpage",
+      "url": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/",
+      "name": "虾皮消费记录导出｜免费 Chrome 扩展程序：导出台湾虾皮购物记录 CSV，记账与信用卡对账",
+      "description": "免费的 Chrome 扩展程序，把台湾虾皮（shopee.tw）的购物记录整理成本地账本：搜索订单、统计每月开销，并导出可直接用 Excel 打开的对账 CSV，方便记账和核对信用卡账单。数据只保存在你的浏览器中。",
+      "inLanguage": "zh-Hans",
+      "isPartOf": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/#website"
+      },
+      "about": {
+        "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#app"
+      },
+      "primaryImageOfPage": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "dateModified": "2026-12-09"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#app",
+      "name": "虾皮消费记录导出",
+      "alternateName": [
+        "蝦皮消費紀錄匯出",
+        "Shopee Expense Exporter"
+      ],
+      "description": "虾皮消费记录导出是一款免费、源代码公开的 Chrome 扩展程序，可以把台湾虾皮（shopee.tw）买家账号的购物记录整理成浏览器本地的账本，提供订单搜索、消费统计，并导出对账 CSV 和 JSON 备份。",
+      "applicationCategory": "FinanceApplication",
+      "applicationSubCategory": "Browser extension",
+      "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+      "browserRequirements": "Google Chrome (Manifest V3)",
+      "softwareVersion": "0.1.0",
+      "inLanguage": "zh-Hant-TW",
+      "featureList": [
+        "从“我的购买”扫描购物清单",
+        "补齐订单明细：商品规格、实付金额、付款方式、发票号码",
+        "按日期、商品、订单编号或状态搜索订单",
+        "每月实付金额趋势和最高金额订单",
+        "导出对账 CSV（带 BOM 的 UTF-8，Excel 可直接打开）",
+        "订单备份 JSON 导出与导入恢复",
+        "数据只保存在浏览器本地 IndexedDB"
+      ],
+      "image": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/logo.svg",
+      "screenshot": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/site/assets/images/og-image.jpg",
+      "downloadUrl": "https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip",
+      "installUrl": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#install",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "bruce-yang-422",
+        "url": "https://github.com/bruce-yang-422"
+      },
+      "sameAs": [
+        "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#howto",
+      "name": "如何导出虾皮消费记录",
+      "description": "使用虾皮消费记录导出 Chrome 扩展程序，把台湾虾皮的购物记录导出为对账 CSV。",
+      "inLanguage": "zh-Hans",
+      "tool": [
+        {
+          "@type": "HowToTool",
+          "name": "Google Chrome"
+        }
+      ],
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "安装扩展程序",
+          "text": "下载源代码 ZIP 并解压，在 chrome://extensions/ 开启开发者模式，加载 browser-extension 文件夹。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "扫描购物清单",
+          "text": "登录台湾虾皮，打开“我的购买”的“全部”标签页，在扩展程序中点击“扫描购物清单”（掃描購買清單）。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "补齐明细",
+          "text": "点击“补齐明细”（補齊明細），逐笔读取订单明细页，获取商品规格、实付金额、付款方式和发票号码。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "下载对账 CSV",
+          "text": "点击“打开管理后台”（開啟管理後台），在“订单明细”中点击“下载对账 CSV”（下載對帳 CSV）。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/#faq",
+      "inLanguage": "zh-Hans",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "虾皮可以导出购物记录或消费明细吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "虾皮买家端不提供可直接下载的消费记录。安装虾皮消费记录导出后，可以把购物记录导出为对账 CSV（每件商品一行）和订单备份 JSON。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "导出的 CSV 能用 Excel 打开吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。对账 CSV 采用带 BOM 的 UTF-8 编码，Excel 和 Google 表格都能直接打开并正确显示中文，适合制作数据透视表。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么知道一个月在虾皮花了多少钱？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "打开管理后台的“概览统计”并选择月份，就能看到该时间段的实付金额合计、订单数和趋势图；可以多选月份进行对比。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要提供虾皮账号密码吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。你在 Chrome 中照常登录台湾虾皮，扩展程序从已登录的“我的购买”页面读取数据，不会索要或保存任何账号密码。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "消费合计是怎么计算的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按整个订单的实付金额加总，同一订单即使有多件商品或多个包裹也只算一次。统计默认采用“有效订单”，包括待发货、待收货、已送达和已完成。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "消费合计扣除退款了吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前没有。合计是各订单实付金额之和，并不代表扣除退款后的净支出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么有些订单标为“数据不完整”？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只扫到清单、还没补齐明细的订单会显示这个标记。点击“补齐明细”后，这些订单就会计入统计和导出。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "上千笔历史订单也能整理吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。工具会分批读取，默认每轮最多查看 50 笔，达到上限后点“继续扫描”即可，也可以在高级设置中调整或关闭上限。中途停止后，下一轮会从待补明细继续。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "付款方式或发票号码是空的怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以在“高级设置”中使用“重新抓取已采集订单”。能否补齐取决于虾皮的订单明细页是否提供这些数据。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "换电脑后数据还在吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "数据保存在原来的浏览器里，不会自动同步。换电脑前请在“备份与恢复”中导出订单备份和偏好设置两个 JSON 文件，再到新电脑导入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持其他国家或地区的虾皮，或其他浏览器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前只支持台湾虾皮 shopee.tw，并以 Google Chrome 为正式支持的浏览器。其他国家或地区的虾皮网站以及其他浏览器暂不支持或未经测试。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "需要付费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。虾皮消费记录导出免费提供，源代码公开在 GitHub 上。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 19h14"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></symbol>
+  <symbol id="trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></symbol>
+  <symbol id="sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+</svg>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="34" height="34">虾皮消费记录导出</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="site-nav__link" href="#features">功能</a>
+      <a class="site-nav__link" href="#how">使用方法</a>
+      <a class="site-nav__link" href="#privacy">数据隐私</a>
+      <a class="site-nav__link" href="#faq">常见问题</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="选择语言"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>简体中文</span></summary>
+        <ul class="lang-menu__list">
+          <li><a class="lang-menu__link" href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a></li>
+          <li><a class="lang-menu__link" href="../en/" hreflang="en" lang="en">English</a></li>
+          <li><a class="lang-menu__link" href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+          <li><a class="lang-menu__link" href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          <li><a class="lang-menu__link" href="../th/" hreflang="th" lang="th">ภาษาไทย</a></li>
+          <li><a class="lang-menu__link" href="../ja/" hreflang="ja" lang="ja">日本語</a></li>
+          <li><a class="lang-menu__link" href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+          <li><a class="lang-menu__link" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></li>
+          
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">免费安装</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>Chrome 扩展程序・适用于台湾虾皮买家</p>
+        <h1 class="hero__title">每一笔虾皮扣款，<br>都能查到<span class="hero__highlight">买了什么</span></h1>
+        <p class="hero__lead">把虾皮购物记录整理成可搜索的本地账本。查订单、看消费趋势、导出对账 CSV，日常记账和核对信用卡账单都不用再来回翻找。</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>免费安装</a>
+          <a class="btn btn--ghost" href="#how">看看怎么用</a>
+        </div>
+        <ul class="hero__notes">
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>免费、源代码公开</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>数据只保存在你的浏览器</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>无需安装其他软件</li>
+          
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="管理后台示意图：概览统计显示消费金额、订单数、每月实付趋势柱状图及最近订单">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">虾皮购物记录管理</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">概览统计</span><span class="mock__tab">订单明细</span><span class="mock__tab">备份与恢复</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>总消费金额</small><strong>NT$12,486</strong></div>
+              <div class="mock__stat"><small>累计订单</small><strong>37 笔</strong></div>
+              <div class="mock__stat"><small>商品总件数</small><strong>58 件</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>实付金额趋势</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months"><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">已完成</span><em>无线蓝牙耳机 降噪款</em><strong>NT$1,290</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">待收货</span><em>厨房置物架 ×2・抗菌砧板</em><strong>NT$658</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>一键下载对账 CSV</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>本地保存</div>
+        <figcaption class="mock-wrap__caption">示意图，金额与商品仅作说明。扩展程序界面为繁体中文。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">你是不是也这样？</p>
+        <h2 class="section-head__title" id="problem-title">虾皮没有“下载消费记录”按钮</h2>
+        <p class="section-head__lead">虾皮买家端不提供可直接下载的消费记录。想记账或对账，只能在手机或电脑上一笔一笔打开订单。</p>
+      </header>
+      <ul class="pain-points">
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">只能逐笔截图</h3><p class="pain-points__text">一笔笔打开订单、截图，再把日期、商品和实付金额抄进电子表格。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">截图无法搜索</h3><p class="pain-points__text">订单一多，截图很难搜索、筛选，也没法求和。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">容易漏单</h3><p class="pain-points__text">往回翻几十页购物清单，很难确定每一笔都记上了。</p></li>
+        <li class="pain-points__item reveal"><h3 class="pain-points__title">同一笔扣款被算好几次</h3><p class="pain-points__text">一个订单有多件商品或多个包裹时，手动记账很容易重复计算。</p></li>
+        
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="信用卡账单示意：12/05 虾皮购物 1,948 元">
+          <div class="statement__row"><span>12/03 全联福利中心</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>12/05 虾皮购物</span><span>1,948</span></div>
+          <div class="statement__row"><span>12/06 台湾高铁</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">账单上只有一行“虾皮购物”，到底买了什么？</h3>
+          <p class="pain__text">用付款日期和实付金额对照账单，再输入日期、商品名称或订单编号，就能在管理后台找到对应订单，确认店铺、商品规格和整单实付金额。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">功能特色</p>
+        <h2 class="section-head__title">记账、对账、回顾开销，一个后台全搞定</h2>
+        <p class="section-head__lead"><strong>虾皮消费记录导出</strong>是一款免费、源代码公开的 Chrome 扩展程序，可以把台湾虾皮（shopee.tw）买家账号的购物记录整理成浏览器本地的账本，并导出 CSV，方便你在 Excel 或 Google 表格中记账、核对信用卡账单和银行扣款。</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">日常记账</p>
+          <h3 class="feature__title">下载对账 CSV，直接放进电子表格</h3>
+          <p class="feature__text">每件商品一行，可按日期、店铺或商品整理开销。一个订单有多件商品时，“实付金额（可加总）”只填一次，求和不会重复计算。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">收到信用卡账单时</p>
+          <h3 class="feature__title">按时间段查询，点开就能核对</h3>
+          <p class="feature__text">按下单日期、商品或订单状态筛选。点击订单编号可查看商品规格、包裹费用，以及虾皮提供的付款方式和发票号码。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">想了解开销变化</p>
+          <h3 class="feature__title">这个月在虾皮花了多少？</h3>
+          <p class="feature__text">消费概览展示实付金额趋势、消费最高的月份和订单。可以多选月份，回顾任意时间段的购物习惯。</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">换电脑或重装浏览器</p>
+          <h3 class="feature__title">导出 JSON 备份，随时恢复</h3>
+          <p class="feature__text">已获取明细的订单可导出为 JSON，在新电脑的 Chrome 中导入恢复；导入时按订单合并，保留较新的记录。外观和扫描偏好也可以单独备份。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">算得准，才对得上账</p>
+          <h2 class="section-head__title" id="accuracy-title">以整单实付为准，每个订单只算一次</h2>
+          <p class="section-head__lead">信用卡扣的是整个订单的实付金额，所以统计和 CSV 都以这个数字为准，避免多商品、多包裹的订单被重复加总。</p>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">整单实付只算一次</h3><p class="checklist__text">运费、优惠券和虾币只用来解释差额，不会再重复加进实付金额。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">按订单 ID 去重</h3><p class="checklist__text">重复扫描或重复导入备份，都不会让订单数变多；重新抓取时用新明细更新同一订单。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">没有数据就留空</h3><p class="checklist__text">只扫到清单、还没获取明细的订单会标为“数据不完整”，不会用猜测的金额充数。目前的合计尚未扣除退款。</p></div></li>
+          
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">示例：一个订单、两件商品</figcaption>
+        <div class="calc__row"><span>商品 A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>商品 B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>商品小计</span><span>NT$198</span></div>
+        <div class="calc__row"><span>抵扣</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>整单实付（计入统计）</span><span>NT$197</span></div>
+        <p class="calc__note">这个订单在统计中只算 NT$197 一次，CSV 也只在一行填写实付金额。</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">开始使用</p>
+        <h2 class="section-head__title">三步把购物记录变成账本</h2>
+        <p class="section-head__lead">登录台湾虾皮后，从工具栏打开扩展程序即可开始。下次整理时，已获取明细的订单会自动跳过。</p>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3 class="step__title">找订单</h3>
+          <p class="step__text">打开“我的购买”（我的購買）的“全部”标签页并开始扫描，找到的订单先保存在本地。之后点“找新订单”就能补上最新购买。</p>
+          <span class="step__pill" lang="zh-Hant-TW">掃描購買清單</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">补明细</h3>
+          <p class="step__text">按已保存的订单逐笔读取明细，获取商品规格、实付金额、付款方式和发票号码。中途停止或重启浏览器，下一轮会从待补明细继续，不必从清单顶部重新翻。</p>
+          <span class="step__pill" lang="zh-Hant-TW">補齊明細</span>
+        </li>
+        <li class="step reveal">
+          <h3 class="step__title">查账与下载</h3>
+          <p class="step__text">打开管理后台查看概览统计和订单明细，需要时一键下载对账 CSV，或导出 JSON 备份。</p>
+          <span class="step__pill" lang="zh-Hant-TW">開啟管理後台</span>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">导出与备份</p>
+        <h2 class="section-head__title">把购物记录带进你的记账表</h2>
+        <p class="section-head__lead">三种文件各有用途：对账用 CSV、保存用 JSON，换电脑也能接着记账。</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">对账 CSV</h3>
+          <p class="file-card__text">适合记账和制作数据透视表，Excel 可直接打开。每件商品一行，前三列为订单编号、订单日期和订单状态，实付金额每个订单只填一次。列名为繁体中文。</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">订单明细（訂單明細）→ 下载对账 CSV</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">订单备份</h3>
+          <p class="file-card__text">保存订单、商品、标识符、状态代码和包裹费用。导入时按订单 ID 合并，保留较新的记录，不用担心重复。</p>
+          <p class="file-card__where">备份与恢复（備份與還原）→ 导出／导入订单备份 JSON</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">偏好设置</h3>
+          <p class="file-card__text">保存外观主题、扫描上限开关和每轮条数。可以只迁移设置，或只恢复订单。</p>
+          <p class="file-card__where">备份与恢复（備份與還原）→ 导出／导入偏好设置 JSON</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">你的购物记录，只留在你的电脑里</h3>
+        <p class="privacy__text">无需注册账号、没有云端同步、没有外部服务器。订单数据保存在当前浏览器配置文件的 IndexedDB 中。</p>
+        <div class="privacy__perms" aria-label="扩展程序使用的权限">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">隐私与安全</p>
+          <h2 class="section-head__title">放心使用的四个理由</h2>
+        </header>
+        <ul class="checklist">
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">只在虾皮购买页运行</h3><p class="checklist__text">扩展程序只在 shopee.tw“我的购买”页面读取你登录后本来就能看到的数据。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">数据保存在本地</h3><p class="checklist__text">订单保存在 IndexedDB，偏好设置使用 Chrome 扩展程序的本地存储。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">导出文件由你保管</h3><p class="checklist__text">CSV 和 JSON 会下载到你的电脑，可能包含购物明细和发票号码，请妥善保存。</p></div></li>
+          <li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">源代码公开可查</h3><p class="checklist__text">代码放在 GitHub 上，任何人都能检查扩展程序实际做了什么。</p></div></li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">立即开始</p>
+        <h2 class="section-head__title">一分钟完成安装</h2>
+        <p class="section-head__lead">直接加载到 Chrome 即可使用，无需安装 Python 或执行构建命令。</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          <li><div>下载项目源代码 ZIP 并解压。</div></li>
+          <li><div>在 Chrome 中打开 <code>chrome://extensions/</code>，开启右上角的“开发者模式”。</div></li>
+          <li><div>点击“加载已解压的扩展程序”，选择包含 <code>manifest.json</code> 的 <code>browser-extension</code> 文件夹。</div></li>
+          <li><div>从工具栏的扩展程序菜单中打开“蝦皮消費紀錄採集”，就可以开始扫描。</div></li>
+          
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">免费下载</h3>
+          <p class="install__text">源代码公开，下载后即可加载使用。也欢迎到 GitHub 查看代码、关注更新或反馈问题。</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>下载 ZIP</a>
+            <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            <dt>浏览器</dt><dd>Google Chrome（Manifest V3）</dd>
+            <dt>适用网站</dt><dd>台湾虾皮 shopee.tw 买家账号</dd>
+            <dt>界面语言</dt><dd>繁体中文</dd>
+            <dt>版本</dt><dd>v0.1.0</dd>
+            
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">换个方式整理</p>
+        <h2 class="section-head__title" id="compare-title">不用再截图、抄写、对半天</h2>
+        <p class="section-head__lead">“我的购买”适合查看单个订单；需要记账或对账时，扩展程序能省去逐笔翻找和抄写的时间。</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">手动整理虾皮订单与使用虾皮消费记录导出的对比</caption>
+          <thead>
+            <tr><th scope="col">需求</th><th scope="col">手动截图抄写</th><th scope="col" class="compare__ours">虾皮消费记录导出</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">查某笔扣款买了什么</th><td>一页页往回翻、逐个打开订单</td><td class="compare__ours">按日期、商品或订单编号搜索</td></tr>
+            <tr><th scope="row">每月在虾皮花了多少</th><td>自己加总，容易重复或漏算</td><td class="compare__ours">自动计算，同一订单只算一次</td></tr>
+            <tr><th scope="row">导入 Excel 记账</th><td>截图后手动抄写</td><td class="compare__ours">一键下载对账 CSV，每件商品一行</td></tr>
+            <tr><th scope="row">付款方式、发票号码</th><td>逐个打开明细查看</td><td class="compare__ours">补齐明细后汇总在同一张表</td></tr>
+            <tr><th scope="row">换电脑保留记录</th><td>保存一大堆截图</td><td class="compare__ours">导出 JSON 备份，在新电脑导入恢复</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">还有疑问？</p>
+        <h2 class="section-head__title">常见问题</h2>
+      </header>
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__q">虾皮可以导出购物记录或消费明细吗？</summary>
+          <p class="faq__a">虾皮买家端不提供可直接下载的消费记录。安装虾皮消费记录导出后，可以把购物记录导出为对账 CSV（每件商品一行）和订单备份 JSON。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">导出的 CSV 能用 Excel 打开吗？</summary>
+          <p class="faq__a">可以。对账 CSV 采用带 BOM 的 UTF-8 编码，Excel 和 Google 表格都能直接打开并正确显示中文，适合制作数据透视表。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">怎么知道一个月在虾皮花了多少钱？</summary>
+          <p class="faq__a">打开管理后台的“概览统计”并选择月份，就能看到该时间段的实付金额合计、订单数和趋势图；可以多选月份进行对比。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">需要提供虾皮账号密码吗？</summary>
+          <p class="faq__a">不需要。你在 Chrome 中照常登录台湾虾皮，扩展程序从已登录的“我的购买”页面读取数据，不会索要或保存任何账号密码。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">消费合计是怎么计算的？</summary>
+          <p class="faq__a">按整个订单的实付金额加总，同一订单即使有多件商品或多个包裹也只算一次。统计默认采用“有效订单”，包括待发货、待收货、已送达和已完成。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">消费合计扣除退款了吗？</summary>
+          <p class="faq__a">目前没有。合计是各订单实付金额之和，并不代表扣除退款后的净支出。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">为什么有些订单标为“数据不完整”？</summary>
+          <p class="faq__a">只扫到清单、还没补齐明细的订单会显示这个标记。点击“补齐明细”后，这些订单就会计入统计和导出。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">上千笔历史订单也能整理吗？</summary>
+          <p class="faq__a">可以。工具会分批读取，默认每轮最多查看 50 笔，达到上限后点“继续扫描”即可，也可以在高级设置中调整或关闭上限。中途停止后，下一轮会从待补明细继续。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">付款方式或发票号码是空的怎么办？</summary>
+          <p class="faq__a">可以在“高级设置”中使用“重新抓取已采集订单”。能否补齐取决于虾皮的订单明细页是否提供这些数据。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">换电脑后数据还在吗？</summary>
+          <p class="faq__a">数据保存在原来的浏览器里，不会自动同步。换电脑前请在“备份与恢复”中导出订单备份和偏好设置两个 JSON 文件，再到新电脑导入。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">支持其他国家或地区的虾皮，或其他浏览器吗？</summary>
+          <p class="faq__a">目前只支持台湾虾皮 shopee.tw，并以 Google Chrome 为正式支持的浏览器。其他国家或地区的虾皮网站以及其他浏览器暂不支持或未经测试。</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__q">需要付费吗？</summary>
+          <p class="faq__a">不需要。虾皮消费记录导出免费提供，源代码公开在 GitHub 上。</p>
+        </details>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="../site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">下一张账单到来之前，先把账理清楚</h2>
+        <p class="cta__text">免费、源代码公开、数据只留在你的浏览器。</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>免费安装</a>
+          <a class="btn btn--ghost" href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>查看源代码</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="../site/assets/images/logo.svg" alt="" width="28" height="28">虾皮消费记录导出</a>
+      <nav class="site-footer__nav" aria-label="页脚导航">
+        <a href="#features">功能</a>
+        <a href="#how">使用方法</a>
+        <a href="#privacy">数据隐私</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension/issues">反馈问题</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs"><a href="../" hreflang="zh-Hant-TW" lang="zh-Hant-TW">繁體中文</a><a href="../en/" hreflang="en" lang="en">English</a><a href="../id/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="../vi/" hreflang="vi" lang="vi">Tiếng Việt</a><a href="../th/" hreflang="th" lang="th">ภาษาไทย</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a></p>
+    <p class="site-footer__legal">本工具为个人开发、源代码公开的项目，与虾皮购物（Shopee）没有隶属或合作关系。“虾皮”“Shopee”为各自权利人的商标。反馈问题时请先遮盖订单编号、地址、电话、取件码等个人信息。</p>
+    <p class="site-footer__updated">最后更新：<time datetime="2026-12-09">2026年12月9日</time>・v0.1.0</p>
+  </div>
+</footer>
+</body>
+</html>

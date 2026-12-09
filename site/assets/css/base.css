@@ -1,0 +1,65 @@
+/* 基礎樣式：重設、排版、按鈕、圖示、捲動淡入與動態偏好。 */
+* { box-sizing: border-box; }
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 12px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.7 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--brand-ink); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.3; letter-spacing: .01em; text-wrap: balance; }
+p { text-wrap: pretty; }
+/* 韓文以詞為單位換行；中日文維持逐字換行 */
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+code { font-family: var(--font-mono); }
+
+:focus-visible { outline: 3px solid var(--indigo); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.skip-link {
+  position: absolute; left: 12px; top: -48px; z-index: 20; padding: 8px 14px;
+  background: var(--text); color: #fff; border-radius: 8px; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* 圖示：引用 site/assets/icons/sprite.svg 的 symbol */
+.icon { width: 20px; height: 20px; flex: none; }
+
+/* 按鈕 */
+.btn {
+  display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px;
+  border: 1.5px solid transparent; border-radius: 14px;
+  font-weight: 700; font-size: 1rem; text-decoration: none;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary { background: var(--brand); color: #fff; box-shadow: 0 8px 20px #ee4d2d40; }
+.btn--primary:hover { background: var(--brand-hover); }
+.btn--ghost { background: var(--surface); color: var(--text); border-color: var(--line); }
+.btn--ghost:hover { border-color: var(--brand-light); }
+.btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 捲動淡入：只有 JS 可用時才先隱藏 */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

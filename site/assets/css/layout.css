@@ -1,0 +1,67 @@
+/* 版面骨架：頂部導覽、區塊間距、區塊標題、頁尾。 */
+
+/* 頂部導覽 */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
+
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+.brand img { width: 34px; height: 34px; }
+
+.site-nav { display: flex; align-items: center; gap: 26px; }
+.site-nav__link { color: var(--muted); font-size: .95rem; text-decoration: none; }
+.site-nav__link:hover { color: var(--brand); }
+.site-nav .btn { padding: 8px 16px; font-size: .92rem; box-shadow: none; }
+
+/* 語系選單：原生 details，不需 JS 也能使用 */
+.lang-menu { position: relative; }
+.lang-menu__toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; list-style: none; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .85rem;
+}
+.lang-menu__toggle::-webkit-details-marker { display: none; }
+.lang-menu__toggle:hover, .lang-menu[open] .lang-menu__toggle { color: var(--brand); border-color: var(--brand-light); }
+.lang-menu__toggle .icon { width: 16px; height: 16px; }
+.lang-menu__list {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 190px; margin: 0; padding: 6px; list-style: none;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-lift);
+}
+.lang-menu__link { display: block; padding: 8px 12px; border-radius: 9px; color: var(--text); font-size: .92rem; text-decoration: none; }
+.lang-menu__link:hover { background: var(--surface-muted); color: var(--brand); }
+.lang-menu__link[aria-current="page"] { background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; }
+
+/* 區塊 */
+.section { padding: 88px 0; }
+.section--alt { background: var(--bg-alt); }
+.section--tight { padding: 40px 0; }
+
+.section-head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+.section-head--start { margin: 0 0 30px; text-align: start; }
+.section-head__kicker { color: var(--brand); font-weight: 800; font-size: .95rem; letter-spacing: .03em; }
+.section-head__title { margin-top: 8px; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 900; }
+.section-head__lead { margin-top: 14px; color: var(--muted); font-size: 1.05rem; }
+
+/* 頁尾 */
+.site-footer { padding: 48px 0 56px; color: var(--muted); font-size: .88rem; }
+.site-footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.site-footer .brand { font-size: .95rem; }
+.site-footer .brand img { width: 28px; height: 28px; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.site-footer__nav a { color: var(--muted); text-decoration: none; }
+.site-footer__nav a:hover { color: var(--brand); }
+.site-footer__langs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 22px 0 0; }
+.site-footer__langs a { color: var(--muted); text-decoration: none; }
+.site-footer__langs a:hover { color: var(--brand); }
+.site-footer__langs a[aria-current="page"] { color: var(--text); font-weight: 700; }
+.site-footer__updated { margin-top: 8px; font-size: .8rem; }
+.site-footer__legal { max-width: 760px; margin-top: 20px; font-size: .8rem; }
+
+@media (max-width: 720px) {
+  .site-nav__link { display: none; }
+  .section { padding: 64px 0; }
+}

@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "lang": "vi",
+    "hreflang": "vi",
+    "og_locale": "vi_VN",
+    "path": "vi/",
+    "native_name": "Tiếng Việt",
+    "title": "Shopee Expense Exporter | Tiện ích Chrome miễn phí xuất lịch sử mua hàng Shopee Đài Loan ra CSV",
+    "description": "Tiện ích Chrome miễn phí biến lịch sử mua hàng Shopee Đài Loan (shopee.tw) thành sổ ghi chép trên máy của bạn: tìm đơn hàng, xem chi tiêu theo tháng và xuất CSV mở được ngay trong Excel để ghi chép chi tiêu và đối soát sao kê thẻ tín dụng. Dữ liệu chỉ nằm trong trình duyệt của bạn.",
+    "og_title": "Shopee Expense Exporter | Ghi chép chi tiêu và đối soát sao kê thẻ",
+    "og_description": "Sao kê thẻ chỉ ghi “Shopee”? Tìm lại bạn đã mua gì: tra cứu đơn hàng và xuất CSV để đối soát.",
+    "skip": "Bỏ qua đến nội dung chính"
+  },
+  "brand": {
+    "name": "Shopee Expense Exporter"
+  },
+  "nav": {
+    "label": "Điều hướng chính",
+    "features": "Tính năng",
+    "how": "Cách dùng",
+    "privacy": "Quyền riêng tư",
+    "faq": "Hỏi đáp",
+    "language": "Chọn ngôn ngữ",
+    "install": "Cài miễn phí"
+  },
+  "hero": {
+    "eyebrow": "Tiện ích Chrome · Dành cho người mua Shopee Đài Loan",
+    "title": "Mỗi khoản trừ tiền Shopee,<br>đều biết rõ <span class=\"hero__highlight\">đã mua gì</span>",
+    "lead": "Biến lịch sử mua hàng Shopee thành sổ ghi chép tra cứu được, lưu ngay trên máy tính của bạn. Tìm đơn hàng, xem xu hướng chi tiêu và xuất CSV để đối soát, giúp việc ghi chép chi tiêu và kiểm tra sao kê thẻ nhanh hơn nhiều.",
+    "cta_primary": "Cài miễn phí",
+    "cta_secondary": "Xem cách hoạt động",
+    "notes": [
+      "Miễn phí, mã nguồn công khai",
+      "Dữ liệu chỉ nằm trong trình duyệt",
+      "Không cần cài thêm phần mềm"
+    ]
+  },
+  "mock": {
+    "aria": "Minh họa bảng điều khiển: tổng chi tiêu, số đơn hàng, biểu đồ cột chi tiêu theo tháng và các đơn gần đây",
+    "window": "Lịch sử mua hàng Shopee",
+    "tabs": [
+      "Tổng quan",
+      "Đơn hàng",
+      "Sao lưu"
+    ],
+    "stats": [
+      {
+        "label": "Tổng chi tiêu",
+        "value": "NT$12.486"
+      },
+      {
+        "label": "Đơn hàng",
+        "value": "37"
+      },
+      {
+        "label": "Sản phẩm",
+        "value": "58"
+      }
+    ],
+    "chart": "Số tiền đã trả theo tháng",
+    "months": [
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9",
+      "T10",
+      "T11",
+      "T12"
+    ],
+    "rows": [
+      {
+        "status": "Hoàn thành",
+        "item": "Tai nghe không dây chống ồn",
+        "amount": "NT$1.290"
+      },
+      {
+        "status": "Chờ giao hàng",
+        "item": "Kệ bếp ×2 · Thớt kháng khuẩn",
+        "amount": "NT$658"
+      }
+    ],
+    "chip_csv": "Xuất CSV một cú nhấp",
+    "chip_local": "Lưu trên máy",
+    "caption": "Hình minh họa với số liệu mẫu. Giao diện tiện ích bằng tiếng Trung phồn thể."
+  },
+  "pain": {
+    "kicker": "Bạn có gặp cảnh này?",
+    "heading": "Shopee không có nút “tải lịch sử mua hàng”",
+    "lead": "Người mua trên Shopee không thể tải trực tiếp lịch sử mua hàng. Muốn ghi chép hay đối soát, bạn phải mở từng đơn trên điện thoại hoặc máy tính.",
+    "points": [
+      {
+        "title": "Chụp màn hình từng đơn",
+        "text": "Mở từng đơn, chụp màn hình, rồi chép ngày, sản phẩm và số tiền đã trả vào bảng tính."
+      },
+      {
+        "title": "Ảnh chụp không tìm kiếm được",
+        "text": "Khi đơn nhiều, ảnh chụp khó tìm, khó lọc và không thể cộng tổng."
+      },
+      {
+        "title": "Dễ sót đơn",
+        "text": "Cuộn ngược hàng chục trang, rất khó chắc rằng mình đã ghi đủ mọi đơn."
+      },
+      {
+        "title": "Một khoản trừ bị tính nhiều lần",
+        "text": "Đơn có nhiều sản phẩm hoặc nhiều kiện hàng rất dễ bị cộng trùng khi ghi tay."
+      }
+    ],
+    "aria": "Ví dụ sao kê thẻ: 05/12 Shopee NT$1.948",
+    "rows": [
+      "03/12 Siêu thị",
+      "05/12 Shopee",
+      "06/12 Tàu cao tốc"
+    ],
+    "title": "Sao kê chỉ ghi “Shopee”. Đó là khoản gì?",
+    "text": "Đối chiếu ngày thanh toán và số tiền với sao kê, rồi tìm theo ngày, tên sản phẩm hoặc mã đơn hàng. Bảng điều khiển hiển thị đúng đơn hàng cùng tên shop, phân loại hàng và tổng tiền đã trả."
+  },
+  "features": {
+    "kicker": "Tính năng nổi bật",
+    "title": "Ghi chép, đối soát và xem lại chi tiêu trong một bảng điều khiển",
+    "lead": "<strong>Shopee Expense Exporter</strong> là tiện ích Chrome miễn phí, mã nguồn công khai. Tiện ích biến lịch sử mua hàng của tài khoản người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, và xuất CSV để dùng trong Excel hoặc Google Trang tính khi ghi chép chi tiêu, đối soát sao kê thẻ tín dụng và giao dịch ngân hàng.",
+    "items": [
+      {
+        "when": "Ghi chép hằng ngày",
+        "title": "Tải CSV thẳng vào bảng tính",
+        "text": "Mỗi sản phẩm một dòng, sẵn sàng nhóm theo ngày, shop hoặc sản phẩm. Đơn có nhiều sản phẩm chỉ điền số tiền đã trả một lần, nên tổng không bị cộng trùng."
+      },
+      {
+        "when": "Khi nhận sao kê thẻ",
+        "title": "Lọc theo kỳ, mở đơn, đánh dấu đã khớp",
+        "text": "Lọc theo ngày đặt, sản phẩm hoặc trạng thái. Mở đơn để xem phân loại hàng, phí vận chuyển, phương thức thanh toán và số hóa đơn do Shopee cung cấp."
+      },
+      {
+        "when": "Theo dõi chi tiêu",
+        "title": "Tháng này bạn đã chi bao nhiêu trên Shopee?",
+        "text": "Trang tổng quan cho thấy xu hướng chi tiêu, tháng chi nhiều nhất và đơn lớn nhất. Chọn nhiều tháng để xem lại bất kỳ giai đoạn nào."
+      },
+      {
+        "when": "Đổi máy hoặc cài lại trình duyệt",
+        "title": "Sao lưu ra JSON, khôi phục bất cứ lúc nào",
+        "text": "Xuất các đơn đã có chi tiết ra JSON rồi nhập vào Chrome trên máy khác. Khi nhập, dữ liệu được gộp theo đơn và giữ bản mới hơn. Cài đặt giao diện và quét có thể sao lưu riêng."
+      }
+    ]
+  },
+  "accuracy": {
+    "kicker": "Con số đáng tin cậy",
+    "title": "Tính theo số tiền đã trả, mỗi đơn chỉ một lần",
+    "lead": "Thẻ của bạn bị trừ đúng số tiền đã trả cho cả đơn, nên thống kê và CSV đều dùng con số đó. Đơn nhiều sản phẩm hay nhiều kiện hàng không bao giờ bị cộng hai lần.",
+    "items": [
+      {
+        "title": "Số tiền đã trả tính một lần",
+        "text": "Phí vận chuyển, voucher và Shopee Xu chỉ giải thích phần chênh lệch, không bị cộng thêm."
+      },
+      {
+        "title": "Loại trùng theo ID đơn hàng",
+        "text": "Quét lại hay nhập lại bản sao lưu đều không làm tăng số đơn; khi tải lại, đơn cũ được cập nhật."
+      },
+      {
+        "title": "Chưa có dữ liệu thì để trống",
+        "text": "Đơn chưa có chi tiết được đánh dấu chưa đầy đủ thay vì điền số đoán. Tổng hiện chưa trừ tiền hoàn."
+      }
+    ],
+    "calc": {
+      "title": "Ví dụ: một đơn, hai sản phẩm",
+      "item": "Sản phẩm",
+      "subtotal": "Tổng tiền hàng",
+      "discount": "Giảm giá",
+      "total": "Số tiền đã trả (được tính)",
+      "note": "Đơn này được tính NT$197 một lần, và CSV chỉ điền số tiền đã trả ở một dòng."
+    }
+  },
+  "how": {
+    "kicker": "Bắt đầu",
+    "title": "Ba bước từ lịch sử mua hàng thành sổ ghi chép",
+    "lead": "Đăng nhập Shopee Đài Loan rồi mở tiện ích trên thanh công cụ. Lần sau, các đơn đã có chi tiết sẽ tự động được bỏ qua.",
+    "steps": [
+      {
+        "title": "Tìm đơn hàng",
+        "text": "Mở tab Tất cả trong Đơn mua (我的購買) và bắt đầu quét. Đơn tìm được sẽ lưu trên máy trước. Lần sau chỉ cần một cú nhấp để thêm đơn mới.",
+        "button": "掃描購買清單"
+      },
+      {
+        "title": "Bổ sung chi tiết",
+        "text": "Tiện ích đọc chi tiết từng đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn. Dừng bất cứ lúc nào, kể cả đóng trình duyệt, lần sau sẽ tiếp tục từ hàng chờ mà không phải cuộn lại từ đầu.",
+        "button": "補齊明細"
+      },
+      {
+        "title": "Xem và xuất dữ liệu",
+        "text": "Mở bảng điều khiển để xem tổng quan và danh sách đơn, rồi tải CSV đối soát hoặc bản sao lưu JSON khi cần.",
+        "button": "開啟管理後台"
+      }
+    ]
+  },
+  "exports": {
+    "kicker": "Xuất & sao lưu",
+    "title": "Đưa lịch sử mua hàng vào sổ chi tiêu của bạn",
+    "lead": "Ba tệp, mỗi tệp một việc: CSV để đối soát, JSON để lưu giữ, đổi máy vẫn ghi chép tiếp được.",
+    "files": [
+      {
+        "title": "CSV đối soát",
+        "text": "Dùng cho ghi chép chi tiêu và bảng tổng hợp (PivotTable), mở được ngay trong Excel. Mỗi sản phẩm một dòng; ba cột đầu là mã đơn, ngày đặt và trạng thái; số tiền đã trả chỉ ghi một lần mỗi đơn. Tiêu đề cột bằng tiếng Trung phồn thể.",
+        "where": "Đơn hàng (訂單明細) → Tải CSV"
+      },
+      {
+        "title": "Sao lưu đơn hàng",
+        "text": "Lưu đơn hàng, sản phẩm, mã định danh, mã trạng thái và phí vận chuyển. Khi nhập, dữ liệu gộp theo ID đơn và giữ bản mới hơn, không lo trùng.",
+        "where": "Sao lưu (備份與還原) → Xuất / nhập sao lưu đơn hàng"
+      },
+      {
+        "title": "Tùy chọn",
+        "text": "Lưu giao diện, giới hạn quét và số đơn mỗi lượt. Có thể chỉ chuyển cài đặt, hoặc chỉ khôi phục đơn hàng.",
+        "where": "Sao lưu (備份與還原) → Xuất / nhập tùy chọn"
+      }
+    ]
+  },
+  "privacy": {
+    "panel_title": "Lịch sử mua hàng chỉ nằm trên máy của bạn",
+    "panel_text": "Không đăng ký tài khoản, không đồng bộ đám mây, không máy chủ bên ngoài. Đơn hàng được lưu trong IndexedDB của hồ sơ trình duyệt hiện tại.",
+    "perms_label": "Các quyền tiện ích sử dụng",
+    "kicker": "Quyền riêng tư & bảo mật",
+    "title": "Bốn lý do để yên tâm",
+    "items": [
+      {
+        "title": "Chỉ chạy trên trang mua hàng của Shopee",
+        "text": "Tiện ích chỉ đọc những gì bạn vốn đã thấy trên trang Đơn mua của shopee.tw khi đăng nhập."
+      },
+      {
+        "title": "Lưu trên máy",
+        "text": "Đơn hàng nằm trong IndexedDB; tùy chọn dùng bộ nhớ cục bộ của tiện ích Chrome."
+      },
+      {
+        "title": "Bạn tự giữ tệp xuất",
+        "text": "Tệp CSV và JSON được tải về máy, có thể chứa chi tiết mua hàng và số hóa đơn, hãy cất giữ cẩn thận."
+      },
+      {
+        "title": "Mã nguồn công khai",
+        "text": "Mã nguồn có trên GitHub, ai cũng có thể kiểm tra tiện ích thực sự làm gì."
+      }
+    ]
+  },
+  "install": {
+    "kicker": "Bắt đầu ngay",
+    "title": "Cài xong trong khoảng một phút",
+    "lead": "Tải thẳng vào Chrome. Không cần Python, không cần bước build.",
+    "steps": [
+      "Tải tệp ZIP mã nguồn và giải nén.",
+      "Trong Chrome, mở <code>chrome://extensions/</code> và bật Chế độ dành cho nhà phát triển ở góc trên bên phải.",
+      "Nhấp Tải tiện ích đã giải nén, rồi chọn thư mục <code>browser-extension</code> có chứa <code>manifest.json</code>.",
+      "Mở “蝦皮消費紀錄採集” từ menu tiện ích trên thanh công cụ và bắt đầu quét."
+    ],
+    "card_title": "Tải miễn phí",
+    "card_text": "Mã nguồn công khai, tải về là dùng được. Ghé GitHub để xem mã, theo dõi cập nhật hoặc báo lỗi.",
+    "download": "Tải ZIP",
+    "meta": [
+      {
+        "term": "Trình duyệt",
+        "desc": "Google Chrome (Manifest V3)"
+      },
+      {
+        "term": "Trang web hỗ trợ",
+        "desc": "Tài khoản người mua Shopee Đài Loan (shopee.tw)"
+      },
+      {
+        "term": "Giao diện",
+        "desc": "Tiếng Trung phồn thể"
+      },
+      {
+        "term": "Phiên bản",
+        "desc": "v{version}"
+      }
+    ]
+  },
+  "compare": {
+    "kicker": "Cách làm nhẹ nhàng hơn",
+    "title": "Không còn chụp màn hình và chép tay",
+    "lead": "Đơn mua phù hợp để xem từng đơn. Khi cần ghi chép hay đối soát, tiện ích giúp bạn khỏi phải cuộn và chép tay.",
+    "caption": "So sánh ghi chép đơn Shopee thủ công với Shopee Expense Exporter",
+    "head": [
+      "Nhu cầu",
+      "Chụp màn hình thủ công",
+      "Shopee Expense Exporter"
+    ],
+    "rows": [
+      {
+        "task": "Tìm khoản trừ tiền là mua gì",
+        "manual": "Cuộn từng trang, mở từng đơn",
+        "ours": "Tìm theo ngày, sản phẩm hoặc mã đơn"
+      },
+      {
+        "task": "Chi tiêu Shopee mỗi tháng",
+        "manual": "Tự cộng; dễ trùng hoặc sót",
+        "ours": "Tự động tính, mỗi đơn một lần"
+      },
+      {
+        "task": "Đưa vào Excel",
+        "manual": "Chép tay từ ảnh chụp",
+        "ours": "CSV một cú nhấp, mỗi sản phẩm một dòng"
+      },
+      {
+        "task": "Phương thức thanh toán, số hóa đơn",
+        "manual": "Mở chi tiết từng đơn",
+        "ours": "Gom vào một bảng"
+      },
+      {
+        "task": "Giữ dữ liệu khi đổi máy",
+        "manual": "Một thư mục đầy ảnh chụp",
+        "ours": "Sao lưu JSON, nhập trên máy mới"
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "Vẫn còn thắc mắc?",
+    "title": "Câu hỏi thường gặp",
+    "items": [
+      {
+        "q": "Có xuất được lịch sử mua hàng Shopee không?",
+        "a": "Shopee không cho người mua tải lịch sử mua hàng. Với Shopee Expense Exporter, bạn có thể xuất lịch sử đó thành CSV đối soát (mỗi sản phẩm một dòng) và JSON sao lưu đơn hàng."
+      },
+      {
+        "q": "Tệp CSV có mở được bằng Excel không?",
+        "a": "Được. CSV dùng mã hóa UTF-8 có BOM, nên Excel và Google Trang tính mở trực tiếp và hiển thị đúng chữ Trung. Rất hợp để làm bảng tổng hợp."
+      },
+      {
+        "q": "Làm sao biết một tháng đã chi bao nhiêu trên Shopee?",
+        "a": "Mở Tổng quan trong bảng điều khiển và chọn tháng để xem tổng số tiền đã trả, số đơn và biểu đồ xu hướng. Chọn nhiều tháng để so sánh."
+      },
+      {
+        "q": "Có cần cung cấp mật khẩu Shopee không?",
+        "a": "Không. Bạn vẫn đăng nhập Shopee Đài Loan trên Chrome như bình thường, tiện ích đọc từ trang Đơn mua đang đăng nhập. Tiện ích không bao giờ hỏi hay lưu mật khẩu."
+      },
+      {
+        "q": "Tổng chi tiêu được tính thế nào?",
+        "a": "Tổng là cộng số tiền đã trả của từng đơn, nên đơn có nhiều sản phẩm hoặc nhiều kiện hàng chỉ tính một lần. Mặc định chỉ tính đơn còn hiệu lực: chờ lấy hàng, chờ giao hàng, đã giao và hoàn thành."
+      },
+      {
+        "q": "Tổng đã trừ tiền hoàn chưa?",
+        "a": "Chưa. Tổng là số tiền đã trả của các đơn, không phải chi tiêu ròng sau hoàn tiền."
+      },
+      {
+        "q": "Vì sao có đơn bị đánh dấu chưa đầy đủ?",
+        "a": "Đó là các đơn mới tìm thấy trong danh sách nhưng chưa tải chi tiết. Sau khi bổ sung chi tiết, đơn sẽ được tính vào thống kê và tệp xuất."
+      },
+      {
+        "q": "Có xử lý được hàng nghìn đơn cũ không?",
+        "a": "Được. Tiện ích đọc theo lượt, mặc định tối đa 50 đơn mỗi lượt; khi dừng, nhấp tiếp tục. Có thể đổi hoặc tắt giới hạn trong cài đặt nâng cao. Nếu dừng giữa chừng, lượt sau sẽ tiếp tục từ hàng chờ."
+      },
+      {
+        "q": "Phương thức thanh toán hoặc số hóa đơn bị trống?",
+        "a": "Dùng chức năng tải lại đơn đã thu thập trong cài đặt nâng cao. Có bổ sung được hay không tùy vào trang chi tiết của Shopee có cung cấp dữ liệu đó không."
+      },
+      {
+        "q": "Đổi máy thì dữ liệu có theo không?",
+        "a": "Dữ liệu nằm trong trình duyệt cũ và không tự đồng bộ. Trước khi đổi máy, hãy xuất hai tệp JSON sao lưu đơn hàng và tùy chọn từ tab Sao lưu, rồi nhập trên máy mới."
+      },
+      {
+        "q": "Có hỗ trợ Shopee Việt Nam hay trình duyệt khác không?",
+        "a": "Chưa. Hiện chỉ hỗ trợ Shopee Đài Loan (shopee.tw), với Google Chrome là trình duyệt chính thức. Các trang Shopee khác, gồm shopee.vn, và trình duyệt khác chưa được hỗ trợ hay kiểm thử."
+      },
+      {
+        "q": "Có mất phí không?",
+        "a": "Không. Shopee Expense Exporter miễn phí, và mã nguồn được công khai trên GitHub."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Sắp xếp sổ sách trước khi sao kê tiếp theo đến",
+    "text": "Miễn phí, mã nguồn công khai, dữ liệu không bao giờ rời khỏi trình duyệt của bạn.",
+    "source": "Xem mã nguồn"
+  },
+  "footer": {
+    "label": "Điều hướng chân trang",
+    "issues": "Báo lỗi",
+    "legal": "Dự án độc lập có mã nguồn công khai, không liên kết hay được Shopee bảo trợ. “Shopee” và “蝦皮” là nhãn hiệu của chủ sở hữu tương ứng. Khi báo lỗi, vui lòng che mã đơn hàng, địa chỉ, số điện thoại và mã nhận hàng trước.",
+    "updated": "Cập nhật lần cuối: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
+  },
+  "app": {
+    "description": "Shopee Expense Exporter là tiện ích Chrome miễn phí, mã nguồn công khai, biến lịch sử mua hàng của người mua Shopee Đài Loan (shopee.tw) thành sổ ghi chép lưu trong trình duyệt, có tìm kiếm đơn hàng, thống kê chi tiêu, xuất CSV đối soát và sao lưu JSON.",
+    "features": [
+      "Quét danh sách mua hàng từ Đơn mua",
+      "Bổ sung chi tiết đơn: phân loại hàng, số tiền đã trả, phương thức thanh toán, số hóa đơn",
+      "Tìm đơn theo ngày, sản phẩm, mã đơn hoặc trạng thái",
+      "Xu hướng chi tiêu theo tháng và các đơn lớn nhất",
+      "Xuất CSV đối soát (UTF-8 có BOM, mở trực tiếp trong Excel)",
+      "Xuất và nhập JSON sao lưu đơn hàng",
+      "Dữ liệu chỉ lưu trong IndexedDB của trình duyệt"
+    ]
+  },
+  "howto": {
+    "name": "Cách xuất lịch sử mua hàng Shopee",
+    "description": "Dùng tiện ích Chrome Shopee Expense Exporter để xuất lịch sử mua hàng Shopee Đài Loan thành CSV đối soát.",
+    "steps": [
+      {
+        "name": "Cài tiện ích",
+        "text": "Tải và giải nén ZIP mã nguồn, bật Chế độ dành cho nhà phát triển tại chrome://extensions/, rồi tải thư mục browser-extension."
+      },
+      {
+        "name": "Quét danh sách mua hàng",
+        "text": "Đăng nhập Shopee Đài Loan, mở tab Tất cả trong Đơn mua, rồi nhấp Quét danh sách (掃描購買清單) trong tiện ích."
+      },
+      {
+        "name": "Bổ sung chi tiết",
+        "text": "Nhấp Bổ sung chi tiết (補齊明細) để đọc phân loại hàng, số tiền đã trả, phương thức thanh toán và số hóa đơn của từng đơn."
+      },
+      {
+        "name": "Tải CSV",
+        "text": "Mở bảng điều khiển (開啟管理後台) và nhấp Tải CSV (下載對帳 CSV) ở tab Đơn hàng."
+      }
+    ]
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "meta": {
+    "lang": "en",
+    "hreflang": "en",
+    "og_locale": "en_US",
+    "path": "en/",
+    "native_name": "English",
+    "title": "Shopee Expense Exporter | Free Chrome extension to export Shopee Taiwan purchase history to CSV",
+    "description": "Free Chrome extension that turns your Shopee Taiwan (shopee.tw) purchase history into a local ledger: search orders, see monthly spending and export an Excel-ready CSV for budgeting and checking credit card statements. Your data stays in your browser.",
+    "og_title": "Shopee Expense Exporter | Budgeting and card reconciliation",
+    "og_description": "One line on your card statement says “Shopee”. Find out what you bought: search orders and export a reconciliation CSV.",
+    "skip": "Skip to content"
+  },
+  "brand": {
+    "name": "Shopee Expense Exporter"
+  },
+  "nav": {
+    "label": "Main",
+    "features": "Features",
+    "how": "How it works",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "language": "Choose language",
+    "install": "Get it free"
+  },
+  "hero": {
+    "eyebrow": "Chrome extension · For Shopee Taiwan buyers",
+    "title": "Every Shopee charge,<br>matched to <span class=\"hero__highlight\">what you bought</span>",
+    "lead": "Turn your Shopee purchase history into a searchable ledger that stays on your computer. Look up orders, see spending trends and export a reconciliation CSV, so budgeting and checking card statements take minutes, not an evening of scrolling.",
+    "cta_primary": "Get it free",
+    "cta_secondary": "See how it works",
+    "notes": [
+      "Free, with public source code",
+      "Data stays in your browser",
+      "Nothing else to install"
+    ]
+  },
+  "mock": {
+    "aria": "Illustration of the dashboard: total spend, order count, a monthly spending bar chart and recent orders",
+    "window": "Shopee purchase records",
+    "tabs": [
+      "Overview",
+      "Orders",
+      "Backup"
+    ],
+    "stats": [
+      {
+        "label": "Total spent",
+        "value": "NT$12,486"
+      },
+      {
+        "label": "Orders",
+        "value": "37"
+      },
+      {
+        "label": "Items",
+        "value": "58"
+      }
+    ],
+    "chart": "Amount paid by month",
+    "months": [
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rows": [
+      {
+        "status": "Completed",
+        "item": "Wireless earbuds, noise cancelling",
+        "amount": "NT$1,290"
+      },
+      {
+        "status": "To receive",
+        "item": "Kitchen rack ×2 · Cutting board",
+        "amount": "NT$658"
+      }
+    ],
+    "chip_csv": "One-click CSV export",
+    "chip_local": "Stored locally",
+    "caption": "Illustration with sample figures. The extension’s interface is in Traditional Chinese."
+  },
+  "pain": {
+    "kicker": "Sound familiar?",
+    "heading": "Shopee has no “download my purchases” button",
+    "lead": "Shopee doesn’t let buyers download their purchase history. To budget or reconcile, you have to open orders one by one on your phone or computer.",
+    "points": [
+      {
+        "title": "Screenshot after screenshot",
+        "text": "Open each order, take a screenshot, then copy the date, items and amount paid into a spreadsheet."
+      },
+      {
+        "title": "Screenshots can’t be searched",
+        "text": "With many orders, screenshots are hard to search or filter, and impossible to add up."
+      },
+      {
+        "title": "Easy to miss orders",
+        "text": "Scrolling back through dozens of pages, it’s hard to be sure you got every one."
+      },
+      {
+        "title": "One charge counted twice",
+        "text": "When an order has several items or parcels, manual tallies easily count it more than once."
+      }
+    ],
+    "aria": "Sample card statement: 12/05 Shopee NT$1,948",
+    "rows": [
+      "12/03 Supermarket",
+      "12/05 Shopee",
+      "12/06 High-speed rail"
+    ],
+    "title": "Your statement just says “Shopee”. What was it?",
+    "text": "Match the payment date and amount to your statement, then search by date, product name or order number. The dashboard brings up the matching order with its shop, item options and total paid."
+  },
+  "features": {
+    "kicker": "Features",
+    "title": "Budgeting, reconciling and reviewing, in one dashboard",
+    "lead": "<strong>Shopee Expense Exporter</strong> is a free Chrome extension with public source code. It turns the purchase history of a Shopee Taiwan (shopee.tw) buyer account into a ledger stored in your browser, and exports a CSV you can use in Excel or Google Sheets for budgeting and checking credit card and bank statements.",
+    "items": [
+      {
+        "when": "Everyday budgeting",
+        "title": "Download a CSV straight into your spreadsheet",
+        "text": "One row per item, ready to group by date, shop or product. When an order has several items, the amount-paid column is filled once per order, so totals never double count."
+      },
+      {
+        "when": "When the card bill arrives",
+        "title": "Filter by period, open an order, check it off",
+        "text": "Filter by order date, product or status. Open any order to see item options, shipping fees, and the payment method and invoice number Shopee provides."
+      },
+      {
+        "when": "Tracking your spending",
+        "title": "How much did you spend on Shopee this month?",
+        "text": "The overview shows your spending trend, your highest month and your largest order. Select several months to look back over any period."
+      },
+      {
+        "when": "New computer or fresh browser",
+        "title": "Back up to JSON, restore any time",
+        "text": "Export your detailed orders to JSON and import them into Chrome on another computer. Imports merge by order and keep the newer record. Appearance and scan settings can be backed up separately."
+      }
+    ]
+  },
+  "accuracy": {
+    "kicker": "Totals you can trust",
+    "title": "Based on the amount paid, counted once per order",
+    "lead": "Your card is charged the amount paid for the whole order, so statistics and the CSV use that figure. Orders with several items or parcels are never added up twice.",
+    "items": [
+      {
+        "title": "Each order’s amount paid counts once",
+        "text": "Shipping, vouchers and Shopee Coins explain the difference but are never added on top."
+      },
+      {
+        "title": "Duplicates removed by order ID",
+        "text": "Scanning again or re-importing a backup never inflates your order count; re-fetching updates the same order."
+      },
+      {
+        "title": "Unknown stays blank",
+        "text": "Orders without details are marked incomplete instead of being filled with a guess. Totals do not yet subtract refunds."
+      }
+    ],
+    "calc": {
+      "title": "Example: one order, two items",
+      "item": "Item",
+      "subtotal": "Merchandise subtotal",
+      "discount": "Discount",
+      "total": "Amount paid (counted)",
+      "note": "This order counts as NT$197 once, and the CSV fills the amount paid on one row only."
+    }
+  },
+  "how": {
+    "kicker": "Getting started",
+    "title": "Three steps from purchase history to ledger",
+    "lead": "Sign in to Shopee Taiwan and open the extension from the toolbar. Next time, orders you already have details for are skipped automatically.",
+    "steps": [
+      {
+        "title": "Find orders",
+        "text": "Open the All tab of My Purchase (我的購買) and start a scan. Orders found are saved locally first. Later, one click picks up new orders.",
+        "button": "掃描購買清單"
+      },
+      {
+        "title": "Fill in details",
+        "text": "It reads each saved order’s details: item options, amount paid, payment method and invoice number. Stop at any point, even close the browser, and the next run continues from the queue without scrolling the list from the top.",
+        "button": "補齊明細"
+      },
+      {
+        "title": "Review and export",
+        "text": "Open the dashboard for the overview and order list, then download the reconciliation CSV or a JSON backup whenever you need one.",
+        "button": "開啟管理後台"
+      }
+    ]
+  },
+  "exports": {
+    "kicker": "Export & backup",
+    "title": "Bring your purchases into your own books",
+    "lead": "Three files, each with one job: a CSV for reconciling and JSON for keeping, so you can carry on after switching computers.",
+    "files": [
+      {
+        "title": "Reconciliation CSV",
+        "text": "Built for budgeting and pivot tables, and opens directly in Excel. One row per item; the first three columns are order number, order date and status; the amount paid appears once per order. Column headers are in Traditional Chinese.",
+        "where": "Orders (訂單明細) → Download CSV"
+      },
+      {
+        "title": "Order backup",
+        "text": "Keeps orders, items, identifiers, status codes and shipping fees. Imports merge by order ID and keep the newer record, so nothing is duplicated.",
+        "where": "Backup (備份與還原) → Export / import order backup"
+      },
+      {
+        "title": "Preferences",
+        "text": "Keeps your theme, scan limit setting and batch size. Move just your settings, or just your orders.",
+        "where": "Backup (備份與還原) → Export / import preferences"
+      }
+    ]
+  },
+  "privacy": {
+    "panel_title": "Your purchase history stays on your computer",
+    "panel_text": "No sign-up, no cloud sync, no outside server. Orders are stored in IndexedDB in your current browser profile.",
+    "perms_label": "Permissions the extension uses",
+    "kicker": "Privacy & security",
+    "title": "Four reasons to feel at ease",
+    "items": [
+      {
+        "title": "Runs only on Shopee purchase pages",
+        "text": "It reads only what you can already see on shopee.tw’s My Purchase pages while signed in."
+      },
+      {
+        "title": "Stored locally",
+        "text": "Orders live in IndexedDB; preferences use Chrome’s local extension storage."
+      },
+      {
+        "title": "You keep the exports",
+        "text": "CSV and JSON files download to your computer. They may include purchase details and invoice numbers, so store them safely."
+      },
+      {
+        "title": "Public source code",
+        "text": "The code is on GitHub, so anyone can check exactly what the extension does."
+      }
+    ]
+  },
+  "install": {
+    "kicker": "Get started",
+    "title": "Set up in about a minute",
+    "lead": "Load it straight into Chrome. No Python, no build step.",
+    "steps": [
+      "Download the source ZIP and unzip it.",
+      "In Chrome, open <code>chrome://extensions/</code> and turn on Developer mode (top right).",
+      "Click Load unpacked and choose the <code>browser-extension</code> folder that contains <code>manifest.json</code>.",
+      "Open “蝦皮消費紀錄採集” from the extensions menu in the toolbar and start scanning."
+    ],
+    "card_title": "Free download",
+    "card_text": "Public source code, ready to load. Visit GitHub to read the code, follow updates or report an issue.",
+    "download": "Download ZIP",
+    "meta": [
+      {
+        "term": "Browser",
+        "desc": "Google Chrome (Manifest V3)"
+      },
+      {
+        "term": "Works on",
+        "desc": "Shopee Taiwan (shopee.tw) buyer accounts"
+      },
+      {
+        "term": "Interface",
+        "desc": "Traditional Chinese"
+      },
+      {
+        "term": "Version",
+        "desc": "v{version}"
+      }
+    ]
+  },
+  "compare": {
+    "kicker": "A better way",
+    "title": "Skip the screenshots and copying",
+    "lead": "My Purchase works for looking at one order. For budgeting and reconciling, the extension saves the scrolling and copying.",
+    "caption": "Tracking Shopee orders by hand compared with Shopee Expense Exporter",
+    "head": [
+      "Task",
+      "Screenshots by hand",
+      "Shopee Expense Exporter"
+    ],
+    "rows": [
+      {
+        "task": "Find what a charge was for",
+        "manual": "Scroll back page by page, open each order",
+        "ours": "Search by date, product or order number"
+      },
+      {
+        "task": "Monthly Shopee spending",
+        "manual": "Add it up yourself; easy to double count or miss",
+        "ours": "Calculated automatically, each order counted once"
+      },
+      {
+        "task": "Get it into Excel",
+        "manual": "Copy from screenshots by hand",
+        "ours": "One-click CSV, one row per item"
+      },
+      {
+        "task": "Payment method, invoice number",
+        "manual": "Open each order’s details",
+        "ours": "Collected into one table"
+      },
+      {
+        "task": "Keep records on a new computer",
+        "manual": "A folder full of screenshots",
+        "ours": "JSON backup, import on the new computer"
+      }
+    ]
+  },
+  "faq": {
+    "kicker": "Still have questions?",
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Can I export my Shopee purchase history?",
+        "a": "Shopee doesn’t offer buyers a download of their purchase history. With Shopee Expense Exporter you can export it as a reconciliation CSV (one row per item) and an order backup JSON."
+      },
+      {
+        "q": "Does the CSV open in Excel?",
+        "a": "Yes. The CSV is UTF-8 with a BOM, so Excel and Google Sheets open it directly and show Chinese text correctly. It works well with pivot tables."
+      },
+      {
+        "q": "How do I see how much I spent on Shopee in a month?",
+        "a": "Open the dashboard’s Overview and pick a month to see total amount paid, number of orders and the trend chart. Select several months to compare periods."
+      },
+      {
+        "q": "Do I need to give it my Shopee password?",
+        "a": "No. You sign in to Shopee Taiwan in Chrome as usual, and the extension reads from the My Purchase pages you are already signed in to. It never asks for or stores your password."
+      },
+      {
+        "q": "How are totals calculated?",
+        "a": "Totals add up the amount paid per order, so an order with several items or parcels counts once. By default they include active orders: to ship, to receive, delivered and completed."
+      },
+      {
+        "q": "Do totals subtract refunds?",
+        "a": "Not yet. Totals are the sum of each order’s amount paid and do not represent net spending after refunds."
+      },
+      {
+        "q": "Why are some orders marked as incomplete?",
+        "a": "Orders found in the list whose details haven’t been fetched yet are marked this way. Fetch their details and they are included in totals and exports."
+      },
+      {
+        "q": "Can it handle thousands of past orders?",
+        "a": "Yes. It reads in batches of up to 50 orders by default; when a batch ends, click continue. You can change or turn off the limit in the advanced settings. If you stop midway, the next run picks up from the queue."
+      },
+      {
+        "q": "The payment method or invoice number is blank.",
+        "a": "Use re-fetch collected orders in the advanced settings. Whether the fields fill in depends on whether Shopee’s order page provides them."
+      },
+      {
+        "q": "Will my data move with me to a new computer?",
+        "a": "Data stays in the original browser and doesn’t sync. Before switching, export the order backup and preferences JSON files from the Backup tab, then import them on the new computer."
+      },
+      {
+        "q": "Does it work with other Shopee countries or browsers?",
+        "a": "It currently supports Shopee Taiwan (shopee.tw) only, with Google Chrome as the supported browser. Other Shopee sites and other browsers are not supported or tested."
+      },
+      {
+        "q": "Is it free?",
+        "a": "Yes. Shopee Expense Exporter is free, and its source code is public on GitHub."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Get your books in order before the next bill",
+    "text": "Free, public source code, and your data never leaves your browser.",
+    "source": "View source"
+  },
+  "footer": {
+    "label": "Footer",
+    "issues": "Report an issue",
+    "legal": "An independent project with public source code, not affiliated with or endorsed by Shopee. “Shopee” and “蝦皮” are trademarks of their respective owners. When reporting an issue, please hide order numbers, addresses, phone numbers and pickup codes first.",
+    "updated": "Last updated: <time datetime=\"{iso_date}\">{date}</time> · v{version}"
+  },
+  "app": {
+    "description": "Shopee Expense Exporter is a free Chrome extension with public source code that turns a Shopee Taiwan (shopee.tw) buyer’s purchase history into a ledger stored in the browser, with order search, spending statistics, a reconciliation CSV export and JSON backup.",
+    "features": [
+      "Scan the purchase list from My Purchase",
+      "Fetch order details: item options, amount paid, payment method, invoice number",
+      "Search orders by date, product, order number or status",
+      "Monthly spending trend and largest orders",
+      "Reconciliation CSV export (UTF-8 with BOM, opens directly in Excel)",
+      "Order backup JSON export and import",
+      "Data stored only in the browser’s IndexedDB"
+    ]
+  },
+  "howto": {
+    "name": "How to export your Shopee purchase history",
+    "description": "Use the Shopee Expense Exporter Chrome extension to export Shopee Taiwan purchase history to a reconciliation CSV.",
+    "steps": [
+      {
+        "name": "Install the extension",
+        "text": "Download and unzip the source ZIP, turn on Developer mode at chrome://extensions/, and load the browser-extension folder."
+      },
+      {
+        "name": "Scan the purchase list",
+        "text": "Sign in to Shopee Taiwan, open the All tab of My Purchase, and click Scan purchase list (掃描購買清單) in the extension."
+      },
+      {
+        "name": "Fetch order details",
+        "text": "Click Fetch details (補齊明細) to read each order page for item options, amount paid, payment method and invoice number."
+      },
+      {
+        "name": "Download the CSV",
+        "text": "Open the dashboard (開啟管理後台) and click Download CSV (下載對帳 CSV) on the Orders tab."
+      }
+    ]
+  }
+}

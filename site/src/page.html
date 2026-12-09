@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<!-- 由 scripts/build_site.py 依 site/src/page.html 與 site/src/locales/*.json 產生，請勿直接編輯輸出的 index.html。 -->
+<html lang="{{meta.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{meta.title|attr}}</title>
+<meta name="description" content="{{meta.description|attr}}">
+<meta name="author" content="bruce-yang-422">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#ee4d2d">
+
+<link rel="canonical" href="{{page_url}}">
+{{#alternates}}<link rel="alternate" hreflang="{{hreflang}}" href="{{href}}">
+{{/alternates}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{brand.name|attr}}">
+<meta property="og:locale" content="{{meta.og_locale}}">
+{{#og_alternates}}<meta property="og:locale:alternate" content="{{.}}">
+{{/og_alternates}}<meta property="og:url" content="{{page_url}}">
+<meta property="og:title" content="{{meta.og_title|attr}}">
+<meta property="og:description" content="{{meta.og_description|attr}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/svg+xml" href="{{root}}site/assets/images/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="{{root}}site/assets/images/favicon-32.png">
+<link rel="apple-touch-icon" href="{{root}}site/assets/images/apple-touch-icon.png">
+
+<link rel="stylesheet" href="{{root}}site/assets/css/tokens.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/base.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/layout.css">
+<link rel="stylesheet" href="{{root}}site/assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="{{root}}site/assets/js/main.js" defer></script>
+<script type="application/ld+json">
+{{jsonld}}
+</script>
+</head>
+<body>
+{{sprite}}
+<a class="skip-link" href="#main">{{meta.skip}}</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="34" height="34">{{brand.name}}</a>
+    <nav class="site-nav" aria-label="{{nav.label|attr}}">
+      <a class="site-nav__link" href="#features">{{nav.features}}</a>
+      <a class="site-nav__link" href="#how">{{nav.how}}</a>
+      <a class="site-nav__link" href="#privacy">{{nav.privacy}}</a>
+      <a class="site-nav__link" href="#faq">{{nav.faq}}</a>
+      <details class="lang-menu">
+        <summary class="lang-menu__toggle" aria-label="{{nav.language|attr}}"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>{{meta.native_name}}</span></summary>
+        <ul class="lang-menu__list">
+          {{#languages}}<li><a class="lang-menu__link" href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a></li>
+          {{/languages}}
+        </ul>
+      </details>
+      <a class="btn btn--primary" href="#install">{{nav.install}}</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__eyebrow"><span class="hero__dot"></span>{{hero.eyebrow}}</p>
+        <h1 class="hero__title">{{hero.title}}</h1>
+        <p class="hero__lead">{{hero.lead}}</p>
+        <div class="btn-group hero__cta">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>{{hero.cta_primary}}</a>
+          <a class="btn btn--ghost" href="#how">{{hero.cta_secondary}}</a>
+        </div>
+        <ul class="hero__notes">
+          {{#hero.notes}}<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>{{.}}</li>
+          {{/hero.notes}}
+        </ul>
+      </div>
+
+      <figure class="mock-wrap">
+        <div class="mock" role="img" aria-label="{{mock.aria|attr}}">
+          <div class="mock__bar"><i class="mock__light"></i><i class="mock__light"></i><i class="mock__light"></i><span class="mock__url">{{mock.window}}</span></div>
+          <div class="mock__body">
+            <div class="mock__tabs"><span class="mock__tab mock__tab--active">{{mock.tabs.0}}</span><span class="mock__tab">{{mock.tabs.1}}</span><span class="mock__tab">{{mock.tabs.2}}</span></div>
+            <div class="mock__stats">
+              <div class="mock__stat mock__stat--featured"><small>{{mock.stats.0.label}}</small><strong>{{mock.stats.0.value}}</strong></div>
+              <div class="mock__stat"><small>{{mock.stats.1.label}}</small><strong>{{mock.stats.1.value}}</strong></div>
+              <div class="mock__stat"><small>{{mock.stats.2.label}}</small><strong>{{mock.stats.2.value}}</strong></div>
+            </div>
+            <div class="mock__chart">
+              <small>{{mock.chart}}</small>
+              <div class="mock__bars">
+                <span style="--h:38%;--i:0"></span><span style="--h:55%;--i:1"></span><span style="--h:44%;--i:2"></span><span style="--h:70%;--i:3"></span>
+                <span style="--h:48%;--i:4"></span><span class="is-peak" style="--h:94%;--i:5"></span><span style="--h:62%;--i:6"></span><span style="--h:52%;--i:7"></span>
+              </div>
+              <div class="mock__months">{{#mock.months}}<span>{{.}}</span>{{/mock.months}}</div>
+            </div>
+            <div class="mock__rows">
+              <div class="mock__row"><span class="tag">{{mock.rows.0.status}}</span><em>{{mock.rows.0.item}}</em><strong>{{mock.rows.0.amount}}</strong></div>
+              <div class="mock__row"><span class="tag tag--shipping">{{mock.rows.1.status}}</span><em>{{mock.rows.1.item}}</em><strong>{{mock.rows.1.amount}}</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="float-chip float-chip--csv" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#table"/></svg></span>{{mock.chip_csv}}</div>
+        <div class="float-chip float-chip--local" aria-hidden="true"><span class="float-chip__icon"><svg class="icon"><use href="#lock"/></svg></span>{{mock.chip_local}}</div>
+        <figcaption class="mock-wrap__caption">{{mock.caption}}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 痛點 -->
+  <section class="section section--tight" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{pain.kicker}}</p>
+        <h2 class="section-head__title" id="problem-title">{{pain.heading}}</h2>
+        <p class="section-head__lead">{{pain.lead}}</p>
+      </header>
+      <ul class="pain-points">
+        {{#pain.points}}<li class="pain-points__item reveal"><h3 class="pain-points__title">{{title}}</h3><p class="pain-points__text">{{text}}</p></li>
+        {{/pain.points}}
+      </ul>
+      <div class="pain__card reveal">
+        <div class="statement" role="img" aria-label="{{pain.aria|attr}}">
+          <div class="statement__row"><span>{{pain.rows.0}}</span><span>386</span></div>
+          <div class="statement__row statement__row--hit"><span>{{pain.rows.1}}</span><span>1,948</span></div>
+          <div class="statement__row"><span>{{pain.rows.2}}</span><span>1,490</span></div>
+        </div>
+        <div>
+          <h3 class="pain__title">{{pain.title}}</h3>
+          <p class="pain__text">{{pain.text}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{features.kicker}}</p>
+        <h2 class="section-head__title">{{features.title}}</h2>
+        <p class="section-head__lead">{{features.lead}}</p>
+      </header>
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <div class="feature__icon tone-green"><svg class="icon" aria-hidden="true"><use href="#table"/></svg></div>
+          <p class="feature__when">{{features.items.0.when}}</p>
+          <h3 class="feature__title">{{features.items.0.title}}</h3>
+          <p class="feature__text">{{features.items.0.text}}</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-orange"><svg class="icon" aria-hidden="true"><use href="#card"/></svg></div>
+          <p class="feature__when">{{features.items.1.when}}</p>
+          <h3 class="feature__title">{{features.items.1.title}}</h3>
+          <p class="feature__text">{{features.items.1.text}}</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#trend"/></svg></div>
+          <p class="feature__when">{{features.items.2.when}}</p>
+          <h3 class="feature__title">{{features.items.2.title}}</h3>
+          <p class="feature__text">{{features.items.2.text}}</p>
+        </article>
+        <article class="feature reveal">
+          <div class="feature__icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#sync"/></svg></div>
+          <p class="feature__when">{{features.items.3.when}}</p>
+          <h3 class="feature__title">{{features.items.3.title}}</h3>
+          <p class="feature__text">{{features.items.3.text}}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金額怎麼算：對帳原則 -->
+  <section class="section section--alt" id="accuracy" aria-labelledby="accuracy-title">
+    <div class="wrap accuracy">
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">{{accuracy.kicker}}</p>
+          <h2 class="section-head__title" id="accuracy-title">{{accuracy.title}}</h2>
+          <p class="section-head__lead">{{accuracy.lead}}</p>
+        </header>
+        <ul class="checklist">
+          {{#accuracy.items}}<li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">{{title}}</h3><p class="checklist__text">{{text}}</p></div></li>
+          {{/accuracy.items}}
+        </ul>
+      </div>
+      <figure class="calc reveal">
+        <figcaption class="calc__title">{{accuracy.calc.title}}</figcaption>
+        <div class="calc__row"><span>{{accuracy.calc.item}} A</span><span>NT$99</span></div>
+        <div class="calc__row"><span>{{accuracy.calc.item}} B</span><span>NT$99</span></div>
+        <div class="calc__row calc__row--sub"><span>{{accuracy.calc.subtotal}}</span><span>NT$198</span></div>
+        <div class="calc__row"><span>{{accuracy.calc.discount}}</span><span>−NT$1</span></div>
+        <div class="calc__row calc__row--total"><span>{{accuracy.calc.total}}</span><span>NT$197</span></div>
+        <p class="calc__note">{{accuracy.calc.note}}</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{how.kicker}}</p>
+        <h2 class="section-head__title">{{how.title}}</h2>
+        <p class="section-head__lead">{{how.lead}}</p>
+      </header>
+      <ol class="steps">
+        {{#how.steps}}<li class="step reveal">
+          <h3 class="step__title">{{title}}</h3>
+          <p class="step__text">{{text}}</p>
+          <span class="step__pill" lang="zh-Hant-TW">{{button}}</span>
+        </li>
+        {{/how.steps}}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 匯出與備份 -->
+  <section class="section section--alt" id="exports">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{exports.kicker}}</p>
+        <h2 class="section-head__title">{{exports.title}}</h2>
+        <p class="section-head__lead">{{exports.lead}}</p>
+      </header>
+      <div class="file-grid">
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-green">.CSV</span>
+          <h3 class="file-card__title">{{exports.files.0.title}}</h3>
+          <p class="file-card__text">{{exports.files.0.text}}</p>
+<pre class="csv-preview" lang="zh-Hant-TW">訂單編號,訂單日期,訂單狀態,…,實付金額（可加總）
+2412…A1,2026-12-05,訂單已完成,…,1290
+2412…A1,2026-12-05,訂單已完成,…,
+2412…B7,2026-12-02,待收貨,…,658</pre>
+          <p class="file-card__where">{{exports.files.0.where}}</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-orange">.JSON</span>
+          <h3 class="file-card__title">{{exports.files.1.title}}</h3>
+          <p class="file-card__text">{{exports.files.1.text}}</p>
+          <p class="file-card__where">{{exports.files.1.where}}</p>
+        </article>
+        <article class="file-card reveal">
+          <span class="file-card__ext tone-indigo">.JSON</span>
+          <h3 class="file-card__title">{{exports.files.2.title}}</h3>
+          <p class="file-card__text">{{exports.files.2.text}}</p>
+          <p class="file-card__where">{{exports.files.2.where}}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資料隱私 -->
+  <section class="section" id="privacy">
+    <div class="wrap privacy">
+      <div class="privacy__panel reveal">
+        <div class="privacy__lock"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></div>
+        <h3 class="privacy__title">{{privacy.panel_title}}</h3>
+        <p class="privacy__text">{{privacy.panel_text}}</p>
+        <div class="privacy__perms" aria-label="{{privacy.perms_label|attr}}">
+          <code>activeTab</code><code>scripting</code><code>storage</code><code>downloads</code>
+        </div>
+      </div>
+      <div>
+        <header class="section-head section-head--start reveal">
+          <p class="section-head__kicker">{{privacy.kicker}}</p>
+          <h2 class="section-head__title">{{privacy.title}}</h2>
+        </header>
+        <ul class="checklist">
+          {{#privacy.items}}<li class="checklist__item reveal"><span class="checklist__mark"><svg class="icon" aria-hidden="true"><use href="#check"/></svg></span><div><h3 class="checklist__title">{{title}}</h3><p class="checklist__text">{{text}}</p></div></li>
+          {{/privacy.items}}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安裝 -->
+  <section class="section section--alt" id="install">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{install.kicker}}</p>
+        <h2 class="section-head__title">{{install.title}}</h2>
+        <p class="section-head__lead">{{install.lead}}</p>
+      </header>
+      <div class="install">
+        <ol class="install__steps reveal">
+          {{#install.steps}}<li><div>{{.}}</div></li>
+          {{/install.steps}}
+        </ol>
+        <aside class="install__card reveal">
+          <h3 class="install__title">{{install.card_title}}</h3>
+          <p class="install__text">{{install.card_text}}</p>
+          <div class="btn-group">
+            <a class="btn btn--primary" href="{{zip_url}}"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>{{install.download}}</a>
+            <a class="btn btn--ghost" href="{{repo_url}}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          </div>
+          <dl class="install__meta">
+            {{#install.meta}}<dt>{{term}}</dt><dd>{{desc}}</dd>
+            {{/install.meta}}
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 比較：手動整理與使用擴充功能 -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{compare.kicker}}</p>
+        <h2 class="section-head__title" id="compare-title">{{compare.title}}</h2>
+        <p class="section-head__lead">{{compare.lead}}</p>
+      </header>
+      <div class="compare reveal">
+        <table class="compare__table">
+          <caption class="visually-hidden">{{compare.caption}}</caption>
+          <thead>
+            <tr><th scope="col">{{compare.head.0}}</th><th scope="col">{{compare.head.1}}</th><th scope="col" class="compare__ours">{{compare.head.2}}</th></tr>
+          </thead>
+          <tbody>
+            {{#compare.rows}}<tr><th scope="row">{{task}}</th><td>{{manual}}</td><td class="compare__ours">{{ours}}</td></tr>
+            {{/compare.rows}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常見問題 -->
+  <section class="section section--alt" id="faq">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="section-head__kicker">{{faq.kicker}}</p>
+        <h2 class="section-head__title">{{faq.title}}</h2>
+      </header>
+      <div class="faq">
+        {{#faq.items}}<details class="faq__item reveal">
+          <summary class="faq__q">{{q}}</summary>
+          <p class="faq__a">{{a}}</p>
+        </details>
+        {{/faq.items}}
+      </div>
+    </div>
+  </section>
+
+  <!-- 行動呼籲 -->
+  <section class="section">
+    <div class="wrap">
+      <div class="cta reveal">
+        <img class="cta__logo" src="{{root}}site/assets/images/logo.svg" alt="" width="76" height="76">
+        <h2 class="cta__title">{{cta.title}}</h2>
+        <p class="cta__text">{{cta.text}}</p>
+        <div class="btn-group">
+          <a class="btn btn--primary" href="#install"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>{{nav.install}}</a>
+          <a class="btn btn--ghost" href="{{repo_url}}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>{{cta.source}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <a class="brand" href="#top"><img src="{{root}}site/assets/images/logo.svg" alt="" width="28" height="28">{{brand.name}}</a>
+      <nav class="site-footer__nav" aria-label="{{footer.label|attr}}">
+        <a href="#features">{{nav.features}}</a>
+        <a href="#how">{{nav.how}}</a>
+        <a href="#privacy">{{nav.privacy}}</a>
+        <a href="#faq">{{nav.faq}}</a>
+        <a href="{{repo_url}}/issues">{{footer.issues}}</a>
+      </nav>
+    </div>
+    <p class="site-footer__langs">{{#languages}}<a href="{{href}}" hreflang="{{hreflang}}" lang="{{lang}}"{{current}}>{{name}}</a>{{/languages}}</p>
+    <p class="site-footer__legal">{{footer.legal}}</p>
+    <p class="site-footer__updated">{{footer.updated}}</p>
+  </div>
+</footer>
+</body>
+</html>
