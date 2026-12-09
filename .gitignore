@@ -31,6 +31,8 @@ htmlcov/
 node_modules/
 /build/
 /dist/
+/browser-extension/dist/
+/browser-extension/release/*.zip
 /coverage/
 
 # Chrome 擴充功能封裝與私鑰
