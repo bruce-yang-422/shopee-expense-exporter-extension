@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/brand/logo.svg" width="144" height="144" alt="購物袋、發票與匯出箭頭組成的專案標誌">
+  <img src="./browser-extension/assets/brand/logo.svg" width="144" height="144" alt="購物袋、發票與匯出箭頭組成的專案標誌">
 </p>
 
 # 蝦皮消費紀錄匯出小工具
@@ -16,10 +16,10 @@
 
 1. 下載此專案原始碼並解壓縮。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的「開發人員模式」。
-3. 點選「載入未封裝項目」，選擇包含 `manifest.json` 的專案資料夾。若依開發規格另外準備了 `dist/`，也可選該資料夾。
+3. 點選「載入未封裝項目」，選擇 `browser-extension/`。若依開發規格另外準備了 `browser-extension/dist/`，也可選該資料夾。
 4. 從 Chrome 工具列的擴充功能選單開啟「蝦皮消費紀錄採集」。
 
-擴充功能可直接載入。Python 腳本供開發時離線檢查採集資料，日常使用只需 Chrome。
+擴充功能可直接載入。離線診斷腳本位於 `scripts/`，日常使用只需 Chrome。
 
 ## 開始使用
 

@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
   "name": "蝦皮消費紀錄採集",
+  "description": "整理蝦皮台灣購買紀錄，在本機查詢訂單、匯出對帳 CSV 與備份 JSON，方便日常記帳及核對帳單。",
   "version": "0.1.0",
   "permissions": ["activeTab", "scripting", "storage", "downloads"],
   "background": {"service_worker": "src/background.js"},
