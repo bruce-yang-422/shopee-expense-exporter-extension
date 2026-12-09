@@ -5,7 +5,7 @@
 <h1 align="center">蝦皮消費紀錄匯出小工具</h1>
 
 <p align="center">
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
+  <a href="https://shopee-expense.stack-base.com/"><img src="https://img.shields.io/badge/官網-Website-EE4D2D?style=flat-square&logo=googlechrome&logoColor=white" alt="官網"></a>
   <a href="https://github.com/bruce-yang-422/shopee-expense-exporter-extension"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=flat-square&logo=github" alt="GitHub"></a>
   <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square&logo=googlechrome&logoColor=white" alt="Chrome Extension">
   <img src="https://img.shields.io/badge/Manifest-V3-EE4D2D?style=flat-square" alt="Manifest V3">
@@ -17,14 +17,14 @@
 
 <p align="center">
   <b>官網</b>：
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/">繁體中文</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/">English</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/">Bahasa Indonesia</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/">Tiếng Việt</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/">ภาษาไทย</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/">日本語</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/">한국어</a> ｜
-  <a href="https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/">简体中文</a>
+  <a href="https://shopee-expense.stack-base.com/">繁體中文</a> ｜
+  <a href="https://shopee-expense.stack-base.com/en/">English</a> ｜
+  <a href="https://shopee-expense.stack-base.com/id/">Bahasa Indonesia</a> ｜
+  <a href="https://shopee-expense.stack-base.com/vi/">Tiếng Việt</a> ｜
+  <a href="https://shopee-expense.stack-base.com/th/">ภาษาไทย</a> ｜
+  <a href="https://shopee-expense.stack-base.com/ja/">日本語</a> ｜
+  <a href="https://shopee-expense.stack-base.com/ko/">한국어</a> ｜
+  <a href="https://shopee-expense.stack-base.com/zh-hans/">简体中文</a>
 </p>
 
 ## 安裝

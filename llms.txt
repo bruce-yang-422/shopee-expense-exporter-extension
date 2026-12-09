@@ -27,14 +27,14 @@
 
 ## 官網 Website
 
-- [繁體中文](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/)
-- [English](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/en/)
-- [Bahasa Indonesia](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/id/)
-- [Tiếng Việt](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/vi/)
-- [ภาษาไทย](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/th/)
-- [日本語](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ja/)
-- [한국어](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/ko/)
-- [简体中文](https://bruce-yang-422.github.io/shopee-expense-exporter-extension/zh-hans/)
+- [繁體中文](https://shopee-expense.stack-base.com/)
+- [English](https://shopee-expense.stack-base.com/en/)
+- [Bahasa Indonesia](https://shopee-expense.stack-base.com/id/)
+- [Tiếng Việt](https://shopee-expense.stack-base.com/vi/)
+- [ภาษาไทย](https://shopee-expense.stack-base.com/th/)
+- [日本語](https://shopee-expense.stack-base.com/ja/)
+- [한국어](https://shopee-expense.stack-base.com/ko/)
+- [简体中文](https://shopee-expense.stack-base.com/zh-hans/)
 
 ## 文件 Docs
 

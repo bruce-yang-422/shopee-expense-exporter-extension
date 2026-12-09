@@ -17,4 +17,4 @@ User-agent: Bingbot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://bruce-yang-422.github.io/shopee-expense-exporter-extension/sitemap.xml
+Sitemap: https://shopee-expense.stack-base.com/sitemap.xml

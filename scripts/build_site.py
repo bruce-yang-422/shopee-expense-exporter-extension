@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site" / "src"
-BASE_URL = "https://bruce-yang-422.github.io/shopee-expense-exporter-extension/"
+BASE_URL = "https://shopee-expense.stack-base.com/"
 REPO_URL = "https://github.com/bruce-yang-422/shopee-expense-exporter-extension"
 ZIP_URL = REPO_URL + "/archive/refs/heads/main.zip"
 OG_IMAGE = BASE_URL + "site/assets/images/og-image.jpg"
