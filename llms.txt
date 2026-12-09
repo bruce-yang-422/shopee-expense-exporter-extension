@@ -20,7 +20,7 @@
 
 ## 使用步驟 How it works
 
-1. 安裝：下載原始碼 ZIP、解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。
+1. 安裝：下載 Release 的擴充功能 ZIP、解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入含 manifest.json 的資料夾。
 2. 找訂單：登入蝦皮台灣，在「我的購買」的「全部」分頁按「掃描購買清單」。
 3. 補明細：按「補齊明細」，取得商品規格、實付金額、付款方式與發票號碼。
 4. 查帳與下載：按「開啟管理後台」，在「訂單明細」按「下載對帳 CSV」。
@@ -45,4 +45,4 @@
 ## 原始碼 Source
 
 - [GitHub repository](https://github.com/bruce-yang-422/shopee-expense-exporter-extension)
-- [Download ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/archive/refs/heads/main.zip)
+- [Download ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip)

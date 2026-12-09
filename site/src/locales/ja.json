@@ -243,9 +243,9 @@
     "title": "1分ほどで導入完了",
     "lead": "Chromeにそのまま読み込むだけ。Pythonもビルドも不要です。",
     "steps": [
-      "ソースコードのZIPをダウンロードして展開します。",
+      "拡張機能のZIPをダウンロードして展開します。",
       "Chromeで <code>chrome://extensions/</code> を開き、右上の「デベロッパー モード」をオンにします。",
-      "「パッケージ化されていない拡張機能を読み込む」をクリックし、<code>manifest.json</code> を含む <code>browser-extension</code> フォルダを選びます。",
+      "「パッケージ化されていない拡張機能を読み込む」をクリックし、<code>manifest.json</code> を含むフォルダを選びます。",
       "ツールバーの拡張機能メニューから「蝦皮消費紀錄採集」を開き、スキャンを始めます。"
     ],
     "card_title": "無料ダウンロード",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "拡張機能を導入",
-        "text": "ソースコードのZIPをダウンロードして展開し、chrome://extensions/ でデベロッパー モードをオンにして browser-extension フォルダを読み込みます。"
+        "text": "拡張機能のZIPをダウンロードして展開し、chrome://extensions/ でデベロッパー モードをオンにして manifest.json を含むフォルダを読み込みます。"
       },
       {
         "name": "購入一覧をスキャン",

@@ -243,9 +243,9 @@
     "title": "Siap dalam sekitar satu menit",
     "lead": "Muat langsung ke Chrome. Tanpa Python, tanpa proses build.",
     "steps": [
-      "Unduh ZIP kode sumber lalu ekstrak.",
+      "Unduh ZIP ekstensi lalu ekstrak.",
       "Di Chrome, buka <code>chrome://extensions/</code> lalu aktifkan Mode developer di kanan atas.",
-      "Klik Muat yang belum dibuka, lalu pilih folder <code>browser-extension</code> yang berisi <code>manifest.json</code>.",
+      "Klik Muat yang belum dibuka, lalu pilih folder yang berisi <code>manifest.json</code>.",
       "Buka “蝦皮消費紀錄採集” dari menu ekstensi di toolbar, lalu mulai memindai."
     ],
     "card_title": "Unduh gratis",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "Pasang ekstensi",
-        "text": "Unduh dan ekstrak ZIP kode sumber, aktifkan Mode developer di chrome://extensions/, lalu muat folder browser-extension."
+        "text": "Unduh dan ekstrak ZIP ekstensi, aktifkan Mode developer di chrome://extensions/, lalu muat folder yang berisi manifest.json."
       },
       {
         "name": "Pindai daftar pembelian",

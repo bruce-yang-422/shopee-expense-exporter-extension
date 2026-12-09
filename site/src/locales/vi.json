@@ -243,9 +243,9 @@
     "title": "Cài xong trong khoảng một phút",
     "lead": "Tải thẳng vào Chrome. Không cần Python, không cần bước build.",
     "steps": [
-      "Tải tệp ZIP mã nguồn và giải nén.",
+      "Tải tệp ZIP tiện ích và giải nén.",
       "Trong Chrome, mở <code>chrome://extensions/</code> và bật Chế độ dành cho nhà phát triển ở góc trên bên phải.",
-      "Nhấp Tải tiện ích đã giải nén, rồi chọn thư mục <code>browser-extension</code> có chứa <code>manifest.json</code>.",
+      "Nhấp Tải tiện ích đã giải nén, rồi chọn thư mục có chứa <code>manifest.json</code>.",
       "Mở “蝦皮消費紀錄採集” từ menu tiện ích trên thanh công cụ và bắt đầu quét."
     ],
     "card_title": "Tải miễn phí",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "Cài tiện ích",
-        "text": "Tải và giải nén ZIP mã nguồn, bật Chế độ dành cho nhà phát triển tại chrome://extensions/, rồi tải thư mục browser-extension."
+        "text": "Tải và giải nén ZIP tiện ích, bật Chế độ dành cho nhà phát triển tại chrome://extensions/, rồi tải thư mục chứa manifest.json."
       },
       {
         "name": "Quét danh sách mua hàng",

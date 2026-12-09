@@ -243,9 +243,9 @@
     "title": "Set up in about a minute",
     "lead": "Load it straight into Chrome. No Python, no build step.",
     "steps": [
-      "Download the source ZIP and unzip it.",
+      "Download the extension ZIP and unzip it.",
       "In Chrome, open <code>chrome://extensions/</code> and turn on Developer mode (top right).",
-      "Click Load unpacked and choose the <code>browser-extension</code> folder that contains <code>manifest.json</code>.",
+      "Click Load unpacked and choose the folder that contains <code>manifest.json</code>.",
       "Open “蝦皮消費紀錄採集” from the extensions menu in the toolbar and start scanning."
     ],
     "card_title": "Free download",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "Install the extension",
-        "text": "Download and unzip the source ZIP, turn on Developer mode at chrome://extensions/, and load the browser-extension folder."
+        "text": "Download and unzip the extension ZIP, turn on Developer mode at chrome://extensions/, and load the folder containing manifest.json."
       },
       {
         "name": "Scan the purchase list",

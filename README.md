@@ -29,9 +29,9 @@
 
 ## 安裝
 
-1. 下載或複製此專案原始碼。若下載的是原始碼 ZIP，請先解壓縮。
+1. [下載 v0.1.0 擴充功能 ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip)並解壓縮。
 2. 在 Chrome 開啟 `chrome://extensions/`，啟用右上角的「開發人員模式」。
-3. 點選「載入未封裝項目」，選擇內含 `manifest.json` 的 [browser-extension/](./browser-extension/) 資料夾。
+3. 點選「載入未封裝項目」，選擇解壓後內含 `manifest.json` 的資料夾。若使用 Git 複製原始碼，請選擇 [browser-extension/](./browser-extension/)。
 4. 從 Chrome 工具列的擴充功能選單開啟「蝦皮消費紀錄採集」。
 
 擴充功能可直接載入，無需安裝 Python 或執行建置指令。

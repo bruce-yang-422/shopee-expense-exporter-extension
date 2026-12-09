@@ -243,9 +243,9 @@
     "title": "1분이면 설치 완료",
     "lead": "크롬에 바로 로드하면 됩니다. Python도, 빌드도 필요 없습니다.",
     "steps": [
-      "소스 코드 ZIP을 내려받아 압축을 풉니다.",
+      "확장 프로그램 ZIP을 내려받아 압축을 풉니다.",
       "크롬에서 <code>chrome://extensions/</code>를 열고 오른쪽 위의 ‘개발자 모드’를 켭니다.",
-      "‘압축해제된 확장 프로그램을 로드합니다’를 클릭하고 <code>manifest.json</code>이 들어 있는 <code>browser-extension</code> 폴더를 선택합니다.",
+      "‘압축해제된 확장 프로그램을 로드합니다’를 클릭하고 <code>manifest.json</code>이 들어 있는 폴더를 선택합니다.",
       "도구 모음의 확장 프로그램 메뉴에서 ‘蝦皮消費紀錄採集’를 열고 스캔을 시작합니다."
     ],
     "card_title": "무료 다운로드",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "확장 프로그램 설치",
-        "text": "소스 코드 ZIP을 내려받아 압축을 풀고, chrome://extensions/에서 개발자 모드를 켠 뒤 browser-extension 폴더를 로드합니다."
+        "text": "확장 프로그램 ZIP을 내려받아 압축을 풀고, chrome://extensions/에서 개발자 모드를 켠 뒤 manifest.json 파일이 있는 폴더를 로드합니다."
       },
       {
         "name": "구매 목록 스캔",

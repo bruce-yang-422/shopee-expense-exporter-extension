@@ -243,9 +243,9 @@
     "title": "一分鐘完成安裝",
     "lead": "直接載入 Chrome 即可使用，無需安裝 Python 或執行建置指令。",
     "steps": [
-      "下載專案原始碼 ZIP 並解壓縮。",
+      "下載擴充功能 ZIP 並解壓縮。",
       "在 Chrome 開啟 <code>chrome://extensions/</code>，啟用右上角的「開發人員模式」。",
-      "點選「載入未封裝項目」，選擇內含 <code>manifest.json</code> 的 <code>browser-extension</code> 資料夾。",
+      "點選「載入未封裝項目」，選擇內含 <code>manifest.json</code> 的資料夾。",
       "從工具列的擴充功能選單開啟「蝦皮消費紀錄採集」，就能開始掃描。"
     ],
     "card_title": "免費下載",
@@ -391,7 +391,7 @@
     "steps": [
       {
         "name": "安裝擴充功能",
-        "text": "下載原始碼 ZIP 並解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入 browser-extension 資料夾。"
+        "text": "下載擴充功能 ZIP 並解壓縮，在 chrome://extensions/ 啟用開發人員模式，載入含 manifest.json 的資料夾。"
       },
       {
         "name": "掃描購買清單",
