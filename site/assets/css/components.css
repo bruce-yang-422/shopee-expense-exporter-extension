@@ -250,6 +250,12 @@
   .pain-points { grid-template-columns: 1fr 1fr; }
   .file-grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 560px) {
+  .hero__eyebrow { border-radius: 14px; font-size: .82rem; }
+  .hero__title { font-size: 1.95rem; }
+  :lang(en) .hero__title, :lang(id) .hero__title, :lang(vi) .hero__title { font-size: 1.8rem; }
+  .hero__lead { font-size: 1.05rem; }
+}
 @media (max-width: 720px) {
   .feature-grid { grid-template-columns: 1fr; }
   .pain__card { grid-template-columns: 1fr; padding: 24px; }

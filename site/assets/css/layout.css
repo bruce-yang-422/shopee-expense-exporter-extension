@@ -11,18 +11,20 @@
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav-h); }
 
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 800; font-size: 1.05rem; text-decoration: none; }
-.brand img { width: 34px; height: 34px; }
+.brand img { width: 34px; height: 34px; flex: none; }
+.brand__name { white-space: nowrap; }
 
 .site-nav { display: flex; align-items: center; gap: 26px; }
 .site-nav__link { color: var(--muted); font-size: .95rem; text-decoration: none; }
 .site-nav__link:hover { color: var(--brand); }
-.site-nav .btn { padding: 8px 16px; font-size: .92rem; box-shadow: none; }
+.site-nav .btn { padding: 8px 16px; font-size: .92rem; white-space: nowrap; box-shadow: none; }
 
 /* 語系選單：原生 details，不需 JS 也能使用 */
 .lang-menu { position: relative; }
 .lang-menu__toggle {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; list-style: none; cursor: pointer;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .85rem;
+  white-space: nowrap;
 }
 .lang-menu__toggle::-webkit-details-marker { display: none; }
 .lang-menu__toggle:hover, .lang-menu[open] .lang-menu__toggle { color: var(--brand); border-color: var(--brand-light); }
@@ -64,4 +66,14 @@
 @media (max-width: 720px) {
   .site-nav__link { display: none; }
   .section { padding: 64px 0; }
+}
+
+/* 手機：導覽列只留品牌、語系圖示；安裝按鈕在首屏已有 */
+@media (max-width: 560px) {
+  .site-header__inner { gap: 10px; }
+  .site-nav { gap: 10px; }
+  .site-nav__cta { display: none; }
+  .lang-menu__toggle { padding: 8px; }
+  .lang-menu__current { display: none; }
+  .lang-menu__toggle .icon { width: 18px; height: 18px; }
 }
