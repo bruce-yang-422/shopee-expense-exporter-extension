@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant" class="extension-ui">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮消費紀錄採集</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="popup.css">
+<header>
+  <h1 class="brand-title"><img src="../../assets/icons/icon-32.png" width="32" height="32" alt="">蝦皮消費紀錄</h1>
+  <span id="run-badge" class="badge">待命</span>
+</header>
+<section class="card capture-card" aria-labelledby="capture-title">
+  <h2 id="capture-title">採集進度</h2>
+  <div class="capture-body">
+    <div id="capture-dial" class="capture-dial" aria-hidden="true" hidden><span id="capture-percent">—</span></div>
+    <div class="metrics">
+      <p>已處理 <strong class="number" id="order-count">0</strong> 筆訂單</p>
+      <p id="duplicate-count" class="muted">跳過 0 筆重複訂單</p>
+    </div>
+  </div>
+  <div class="feedback">
+    <p id="status" class="muted" role="status">正在檢查目前頁面…</p>
+    <p id="auto-status" role="status"></p>
+    <progress id="run-progress" aria-label="採集進度" hidden></progress>
+  </div>
+</section>
+<ol class="flow-steps" aria-label="採集流程">
+  <li>
+    <div><strong>找訂單</strong><p class="muted" id="scan-state">正在讀取清單紀錄…</p></div>
+    <button id="scan-list" class="primary" type="button" hidden>掃描購買清單</button>
+  </li>
+  <li>
+    <div><strong>補明細</strong><p class="muted" id="fill-state">正在讀取待補佇列…</p></div>
+    <button id="fill-details" class="primary" type="button" hidden>補齊明細</button>
+  </li>
+  <li>
+    <div><strong>下載 CSV</strong><p class="muted">在管理後台下載全部歷史紀錄。</p></div>
+    <a class="button" href="../records/records.html" target="_blank">開啟管理後台</a>
+  </li>
+</ol>
+<button id="stop-capture" type="button" hidden>停止採集</button>
+<section class="capture-activity" aria-labelledby="activity-title">
+  <div class="activity-header">
+    <h2 id="activity-title">採集動態</h2>
+  </div>
+  <ul id="activity-list"><li class="muted">開始採集後會顯示進度。</li></ul>
+</section>
+<details class="advanced">
+  <summary>進階設定</summary>
+  <div class="scan-setting">
+    <label><input id="scan-limit-enabled" type="checkbox" checked> 限制單次掃描筆數</label>
+    <label id="scan-limit-choice">每輪上限
+      <select id="scan-limit">
+        <option value="25">25 筆</option>
+        <option value="50" selected>50 筆</option>
+        <option value="100">100 筆</option>
+        <option value="150">150 筆</option>
+      </select>
+    </label>
+    <p class="muted">以查看筆數計算，包含已知訂單。預設 50 筆，設定於下次掃描生效。</p>
+  </div>
+  <div class="actions">
+    <button id="scan-full" disabled>從頭重掃清單</button>
+    <button id="clear-capture" disabled>清除本次暫存</button>
+    <button id="refill-details" disabled>重撈已採集訂單</button>
+  </div>
+</details>
+<footer class="appearance"><span class="muted">外觀</span><div class="theme-control" data-expense-theme-control role="group" aria-label="選擇外觀主題"></div></footer>
+<script src="../theme.js" defer></script>
+<script src="../buyer-labels.js" defer></script>
+<script src="../history.js" defer></script>
+<script src="popup.js" defer></script>
+</html>

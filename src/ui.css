@@ -1,0 +1,59 @@
+:root.extension-ui {
+  color-scheme: light dark;
+  --bg: light-dark(#f2f4fa, #1a1a1f);
+  --surface: light-dark(#fff, #25252d);
+  --subtle: light-dark(#f6f7fa, #2b2b33);
+  --text: light-dark(#202026, #f8f7fa);
+  --muted: light-dark(#4b4c58, #d6d3df);
+  --line: light-dark(#d9dce5, #474751);
+  --control-line: light-dark(#777985, #858494);
+  --accent: light-dark(#9c3015, #ffad88);
+  --accent-soft: light-dark(#ffe3d1, #492b23);
+  --brand: #ff7a45;
+  --brand-strong: #ff6535;
+  --brand-ink: #26130d;
+  --focus: light-dark(#4b32b8, #bcabff);
+  --badge-text: light-dark(#4329a5, #d7ceff);
+  --badge-bg: light-dark(#eee9ff, #392c62);
+  --success-text: light-dark(#155c3d, #a4ebc9);
+  --success-bg: light-dark(#dcf4e7, #1e4135);
+  --pending-text: light-dark(#783817, #ffcca7);
+  --pending-bg: light-dark(#ffebd8, #51352a);
+  --shadow: 0 5px 18px light-dark(#2020260d, #0004);
+  font: 14px/1.55 system-ui, "Microsoft JhengHei", sans-serif;
+}
+:root.extension-ui[data-expense-theme="light"] { color-scheme: light; }
+:root.extension-ui[data-expense-theme="dark"] { color-scheme: dark; }
+.extension-ui * { box-sizing: border-box; }
+.extension-ui body { margin: 0; background: var(--bg); color: var(--text); }
+.extension-ui :is(h1, h2, p) { margin: 0; }
+.extension-ui :is(button, input, a.button) { font: inherit; }
+.extension-ui :is(button, a.button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 13px; border: 1px solid var(--control-line); border-radius: 11px;
+  background: var(--surface); color: var(--text); text-decoration: none; cursor: pointer;
+  transition: background 150ms, transform 150ms;
+}
+.extension-ui :is(button:not(:disabled), a.button):hover { background: var(--subtle); }
+.extension-ui :is(button:not(:disabled), a.button):active { transform: scale(.97); }
+.extension-ui button:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); cursor: default; }
+.extension-ui button.primary { color: var(--brand-ink); background: var(--brand); border-color: var(--accent); font-weight: 700; }
+.extension-ui button.primary:hover:not(:disabled) { text-decoration: underline; background: var(--brand-strong); }
+.extension-ui button.primary:disabled { color: var(--muted); background: var(--subtle); border-color: var(--line); }
+.extension-ui input::placeholder { color: var(--muted); opacity: 1; }
+.extension-ui :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.extension-ui .card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.extension-ui .card.featured { background: linear-gradient(135deg, var(--surface), var(--accent-soft)); }
+.extension-ui .muted { color: var(--muted); }
+.extension-ui .number { font-variant-numeric: tabular-nums; }
+.extension-ui .brand-title { display: flex; align-items: center; gap: 8px; }
+.extension-ui .brand-title img { flex: none; display: block; }
+.extension-ui .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; color: var(--badge-text); background: var(--badge-bg); font-size: 12px; }
+.extension-ui .badge.success { color: var(--success-text); background: var(--success-bg); }
+.extension-ui .badge.pending { color: var(--pending-text); background: var(--pending-bg); }
+.extension-ui .theme-control { display: inline-flex; align-items: center; gap: 3px; padding: 3px; background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; }
+.extension-ui .theme-control button { min-width: 30px; min-height: 30px; padding: 4px; color: var(--muted); border: 1px solid transparent; background: transparent; border-radius: 7px; }
+.extension-ui .theme-control button[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .extension-ui * { transition: none !important; }
+}

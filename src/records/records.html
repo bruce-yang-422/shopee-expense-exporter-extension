@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant" class="extension-ui">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蝦皮採集紀錄管理</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="records.css">
+<div class="dashboard">
+  <nav class="card side-nav" aria-label="管理後台">
+    <div class="brand-title"><img src="../../assets/brand/logo.svg" width="36" height="36" alt="">蝦皮消費紀錄</div>
+    <a href="#view-overview" aria-current="page">總覽統計</a>
+    <a href="#view-orders">訂單明細</a>
+    <a href="#view-backup">備份與還原</a>
+  </nav>
+  <main class="dashboard-content">
+    <header class="dashboard-heading">
+      <h1 id="view-title">總覽統計</h1>
+      <div class="theme-control" data-expense-theme-control role="group" aria-label="選擇外觀主題"></div>
+    </header>
+  <div class="card toolbar" id="report-filters">
+    <div class="filters">
+      <label>搜尋 <input id="query" type="search" placeholder="蝦皮訂單編號、日期或商品"></label>
+      <label>下單日期起 <input id="date-from" type="date"></label>
+      <label>下單日期迄 <input id="date-to" type="date"></label>
+      <label>訂單狀態 <select id="filter-status">
+        <option value="">全部狀態</option>
+        <option value="effective">有效訂單</option>
+        <option>待付款</option>
+        <option>待出貨</option>
+        <option>待收貨</option>
+        <option>已送達</option>
+        <option>訂單已完成</option>
+        <option>訂單不成立</option>
+        <option>退貨／退款</option>
+        <option value="unknown">狀態未取得</option>
+      </select></label>
+      <label>採集狀態 <select id="filter-capture-stage">
+        <option value="">全部採集狀態</option>
+        <option value="list">清單已取得（待補明細）</option>
+        <option value="retry">明細待重試</option>
+        <option value="detail">明細已取得</option>
+        <option value="index">僅舊版索引</option>
+      </select></label>
+    </div>
+    <div class="month-filters">
+      <label for="filter-year">年份 <select id="filter-year"></select></label>
+      <div id="month-buttons" class="month-buttons" role="group" aria-label="依月份篩選，可多選"></div>
+    </div>
+    <p id="month-scope" class="muted"></p>
+  </div>
+  <section id="overview" aria-label="總覽統計">
+    <div class="bento">
+      <article class="card hero">
+        <span class="muted">總消費金額</span><strong id="total-paid" class="number">—</strong>
+      </article>
+      <article class="card">
+        <span class="muted">累計訂單</span>
+        <strong id="history-count" class="number">—</strong>
+        <p id="order-breakdown" class="metric-note muted"></p>
+      </article>
+      <article class="card">
+        <span class="muted">商品總件數</span><strong id="item-count" class="number">—</strong>
+      </article>
+      <article class="card storage-card">
+        <span class="muted">儲存空間狀態</span><strong id="storage-size" class="number">—</strong>
+        <progress id="storage-meter" aria-label="本機設定與索引使用量" hidden></progress>
+        <p class="metric-note muted">本機設定與訂單索引</p>
+        <p id="history-storage" class="metric-note muted" hidden></p>
+      </article>
+    </div>
+    <article class="card analysis-card trend-card">
+      <h2>實付金額趨勢</h2>
+      <p id="month-comparison" class="metric-note muted"></p>
+      <div id="trend-plot" class="trend-plot" hidden>
+        <div id="trend-values" class="trend-values muted number" aria-hidden="true"></div>
+        <svg id="spending-trend" class="spending-trend" viewBox="-2 0 244 44" preserveAspectRatio="none" role="img" aria-labelledby="trend-description">
+          <title id="trend-description">實付金額趨勢</title>
+          <polygon class="trend-area"></polygon><polyline class="trend-line"></polyline>
+        </svg>
+        <div id="trend-dates" class="trend-dates muted number" aria-hidden="true"></div>
+      </div>
+    </article>
+    <div class="highlights">
+      <article class="card analysis-card"><h2>金額最高訂單</h2><div id="highest-orders"></div></article>
+      <article class="card analysis-card"><h2>金額最高月份</h2><div id="highest-months"></div></article>
+    </div>
+  </section>
+  <section id="backup" class="card backup-panel" aria-label="備份與還原" hidden>
+    <div class="backup-actions">
+      <div>
+        <h2>訂單資料</h2>
+        <p class="muted">備份所有已取得明細的訂單。還原時依訂單 ID 合併，保留較新的紀錄。</p>
+        <button id="export-orders" type="button">匯出訂單備份 JSON</button>
+        <button id="import-orders" type="button">匯入訂單備份 JSON</button>
+        <input id="orders-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div>
+        <h2>偏好設定</h2>
+        <p class="muted">備份外觀與掃描上限，還原時套用檔案內的設定。</p>
+        <button id="export-preferences" type="button">匯出偏好設定 JSON</button>
+        <button id="import-preferences" type="button">匯入偏好設定 JSON</button>
+        <input id="preferences-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <p id="backup-status" class="muted" role="status" hidden></p>
+  </section>
+  <section id="orders" class="card orders" aria-label="訂單明細" hidden>
+  <div class="toolbar">
+    <div class="orders-heading">
+      <p id="summary" class="muted" role="status">正在載入紀錄…</p>
+      <button id="download-all" class="primary" type="button" disabled>下載對帳 CSV</button>
+    </div>
+    <p id="queue-status" class="muted" role="status"></p>
+    <p id="download-status" class="muted" role="status" hidden></p>
+    <p class="filtered-total">符合條件的訂單總計 <strong id="filtered-total" class="number">—</strong></p>
+  </div>
+  <div id="records" class="order-list"></div>
+  <div class="pager"><button id="previous" type="button">上一頁</button>
+    <span id="page"></span>
+    <button id="next" type="button">下一頁</button></div>
+  </section>
+</main>
+</div>
+<dialog id="order-drawer" aria-labelledby="drawer-title">
+  <header class="drawer-top">
+    <div class="drawer-identity"><h2 id="drawer-title">訂單明細</h2><span id="drawer-status" class="badge"></span></div>
+    <div class="drawer-paid"><span class="muted">實付金額</span><strong id="drawer-paid" class="number">—</strong></div>
+    <form method="dialog"><button autofocus>關閉</button></form>
+  </header>
+  <div id="drawer-items" class="dialog-content"></div>
+  <footer id="drawer-footer" class="drawer-footer" hidden></footer>
+</dialog>
+<script src="../theme.js" defer></script>
+<script src="../history.js" defer></script>
+<script src="../buyer-labels.js" defer></script>
+<script src="../popup/purchases.js" defer></script>
+<script src="records.js" defer></script>
+<script src="backup.js" defer></script>
+</html>

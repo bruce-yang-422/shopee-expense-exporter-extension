@@ -1,0 +1,52 @@
+# 作業系統、編輯器及本機暫存
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*.tmp
+*.log
+
+# 本機環境設定
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python 虛擬環境、快取及測試產物
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# JavaScript 依賴及建置產物
+node_modules/
+/build/
+/dist/
+/coverage/
+
+# Chrome 擴充功能封裝與私鑰
+*.crx
+*.pem
+
+# 蝦皮訂單匯出、原始回應與可能含個資的截圖
+/*.csv
+shopee-expenses*.csv
+shopee-orders*.csv
+shopee-orders*.json
+shopee-preferences*.json
+shopee-purchase*.json
+*.har
+FireShot Capture *.png
+/exports/
+/backups/
+/captures/
+/screenshots/
