@@ -17,12 +17,14 @@
 .site-nav { display: flex; align-items: center; gap: 26px; }
 .site-nav__link { color: var(--muted); font-size: .95rem; text-decoration: none; }
 .site-nav__link:hover { color: var(--brand); }
-.site-nav .btn { padding: 8px 16px; font-size: .92rem; white-space: nowrap; box-shadow: none; }
+.site-nav .site-nav__cta { padding: 0 16px; font-size: .92rem; white-space: nowrap; box-shadow: none; }
+.site-nav__cta:hover { transform: none; }
+.site-nav__cta, .lang-menu__toggle { block-size: 2.2rem; }
 
 /* 語系選單：原生 details，不需 JS 也能使用 */
 .lang-menu { position: relative; }
 .lang-menu__toggle {
-  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; list-style: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; list-style: none; cursor: pointer;
   border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .85rem;
   white-space: nowrap;
 }
