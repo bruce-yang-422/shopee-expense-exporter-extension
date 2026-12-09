@@ -45,4 +45,4 @@
 ## 原始碼 Source
 
 - [GitHub repository](https://github.com/bruce-yang-422/shopee-expense-exporter-extension)
-- [Download ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip)
+- [Download ZIP](https://github.com/bruce-yang-422/shopee-expense-exporter-extension/releases/download/v0.1.0/shopee-expense-exporter-extension-v0.1.0.zip?download=1)
