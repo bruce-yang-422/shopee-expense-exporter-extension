@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">蝦皮消費紀錄匯出小工具</title>
+  <desc id="desc">橘色購物袋、收據和青綠色匯出箭頭，搭配日常記帳與信用卡對帳的文字。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff9f0"/>
+      <stop offset="1" stop-color="#ffe6d4"/>
+    </linearGradient>
+    <linearGradient id="bag" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff8b58"/>
+      <stop offset="1" stop-color="#db421d"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#f89565" stroke-opacity=".28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#paper)"/>
+  <path d="M689 0h511v630H575c148-85 221-157 216-276C788 212 704 113 689 0Z" fill="#ffccaa"/>
+  <path d="M689 0h511v630H575c148-85 221-157 216-276C788 212 704 113 689 0Z" fill="url(#grid)"/>
+  <path d="M0 570c166-46 282-37 425 8 70 22 140 41 218 52H0Z" fill="#ffe0cb"/>
+
+  <g font-family="'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif">
+    <rect x="74" y="103" width="56" height="8" rx="4" fill="#d74b24"/>
+    <text x="73" y="225" fill="#262126" font-size="69" font-weight="800">蝦皮消費紀錄</text>
+    <text x="73" y="310" fill="#ab3219" font-size="69" font-weight="800">匯出小工具</text>
+    <text x="77" y="376" fill="#47404a" font-family="Inter,'Segoe UI',sans-serif" font-size="29" font-weight="600">Shopee Expense Exporter</text>
+    <path d="M77 416h449" stroke="#d5a78c" stroke-width="1"/>
+    <text x="77" y="469" fill="#504650" font-size="26" font-weight="600">日常記帳・信用卡對帳・訂單備份</text>
+  </g>
+
+  <g transform="translate(680 83)">
+    <ellipse cx="250" cy="444" rx="207" ry="28" fill="#9b402e" opacity=".14"/>
+    <circle cx="227" cy="219" r="191" fill="#fff4e8" stroke="#f5b28f" stroke-width="2"/>
+    <path d="M133 139v-38a58 58 0 0 1 116 0v39" fill="none" stroke="#a63c25" stroke-width="13" stroke-linecap="round"/>
+    <path d="M107 139h210l41 240a20 20 0 0 1-19 24H79a20 20 0 0 1-20-24l27-222a20 20 0 0 1 21-18Z" fill="url(#bag)" stroke="#b33b20" stroke-width="4"/>
+    <path d="M313 142h24l33 221c3 26-9 40-31 40h-41l21-37Z" fill="#b93e25"/>
+    <path d="M164 174v-51a54 54 0 0 1 108 0v51" fill="none" stroke="#fff0d9" stroke-width="15" stroke-linecap="round"/>
+    <path d="M182 218h138" fill="none" stroke="#9b311e" stroke-width="14" stroke-linecap="round"/>
+    <path d="M190 218h133a30 30 0 0 1 30 30v144l-16-12-17 12-18-12-18 12-18-12-18 12-18-12-17 12V248c0-14-7-23-23-30Z" fill="#fff9ef" stroke="#934932" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M237 264h84m-84 24h74m-74 24h84m-84 24h44" fill="none" stroke="#a06d58" stroke-width="7" stroke-linecap="round"/>
+    <path d="M289 352c16-51 47-87 98-92v-29a5 5 0 0 1 8-4l74 62a6 6 0 0 1 0 9l-74 62a5 5 0 0 1-8-4v-29c-37 2-67 9-93 30a4 4 0 0 1-5-5Z" fill="#b8f2e4" stroke="#23695d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M313 326c18-36 48-54 86-56v-23" fill="none" stroke="#eefff9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
