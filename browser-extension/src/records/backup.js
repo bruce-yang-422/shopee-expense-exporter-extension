@@ -26,6 +26,8 @@ function restoreOrderBackup(source) {
         (order.updatedAt && !Number.isFinite(Date.parse(order.updatedAt))) ||
         (order.currency && (typeof order.currency !== 'string' || !/^[A-Z]{3}$/.test(order.currency))) ||
         ![order.paidTotal, order.checkoutTotal].every(validMoney) ||
+        ((order.refundTotal != null || order.refundUpdatedAt != null) && (!Number.isFinite(order.refundTotal) || order.refundTotal < 0 ||
+          !Number.isFinite(Date.parse(order.refundUpdatedAt)))) ||
         (order.invoiceNumbers != null && (!Array.isArray(order.invoiceNumbers) ||
           !order.invoiceNumbers.every(number => typeof number === 'string'))) ||
         (order.csvRows != null && (!Array.isArray(order.csvRows) ||

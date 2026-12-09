@@ -40,10 +40,21 @@
           current.onsuccess = () => {
             const previous = current.result;
             const oldTime = previous?.updatedAt;
+            const incomingRefundIsNewer = order.refundUpdatedAt &&
+              order.refundUpdatedAt > (previous?.refundUpdatedAt || '');
             if ((oldTime && (!order.updatedAt || oldTime > order.updatedAt)) ||
                 (restoring && previous && (!order.updatedAt || oldTime === order.updatedAt))) {
+              if (incomingRefundIsNewer) {
+                orders.put({...previous, refundTotal: order.refundTotal, refundUpdatedAt: order.refundUpdatedAt});
+                counts.updated++;
+                return;
+              }
               counts.skipped++;
               return;
+            }
+            if (previous?.refundUpdatedAt && !incomingRefundIsNewer) {
+              order.refundTotal = previous.refundTotal;
+              order.refundUpdatedAt = previous.refundUpdatedAt;
             }
             counts[previous ? 'updated' : 'inserted']++;
             orders.put(order);
@@ -66,6 +77,33 @@
         }
       });
       return counts;
+    } finally {
+      database.close();
+    }
+  }
+
+  async function saveRefund(id, value) {
+    const database = await openHistory();
+    try {
+      return await new Promise((resolve, reject) => {
+        const tx = database.transaction('orders', 'readwrite');
+        const store = tx.objectStore('orders');
+        let saved;
+        tx.oncomplete = () => saved ? resolve(saved) : reject(new Error('找不到可更新的訂單。'));
+        tx.onabort = () => reject(tx.error);
+        const request = store.get(id);
+        request.onsuccess = () => {
+          const order = request.result;
+          if (!order) return;
+          if (!Number.isFinite(value) || value < 0 ||
+              (value > 0 && (!Number.isFinite(Number(order.paidTotal)) || value > Number(order.paidTotal)))) {
+            reject(new Error('退款金額須介於 0 與原始實付金額之間。'));
+            return;
+          }
+          saved = {refundTotal: value, refundUpdatedAt: new Date().toISOString()};
+          store.put({...order, ...saved});
+        };
+      });
     } finally {
       database.close();
     }
@@ -179,5 +217,5 @@
     }
   }
 
-  globalThis.expenseHistory = {writeHistory, readHistory, readOrderIds, writeQueue, readQueue};
+  globalThis.expenseHistory = {writeHistory, saveRefund, readHistory, readOrderIds, writeQueue, readQueue};
 })();

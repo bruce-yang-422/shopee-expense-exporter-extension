@@ -144,10 +144,22 @@ function purchaseCsv(responses, exported = new Set()) {
   return {count: orders.size, csv: encodePurchaseRows(rows), completedRecords, rows};
 }
 
+function orderNetPaid(order) {
+  if (order.paidTotal === '' || order.paidTotal == null) return null;
+  const paid = Number(order.paidTotal);
+  if (!Number.isFinite(paid)) return null;
+  return order.refundTotal > 0 ? Math.max(0, Number((paid - order.refundTotal).toFixed(2))) : paid;
+}
+
+function orderStatusLabel(order) {
+  if (order.refundTotal > 0) return orderNetPaid(order) === 0 ? '退貨／退款已完成' : '已部分退款';
+  return buyerLabels.status(order.status);
+}
+
 function historyPurchaseCsv(orders) {
   const rows = [['訂單編號', '訂單日期', '訂單狀態', '實付金額（可加總）', '幣別',
     '付款時間', '付款方式', '賣場', '發票號碼', '商品名稱', '規格', '購買數量',
-    '購買單價', '單項商品小計']];
+    '購買單價', '單項商品小計', '已確認退款金額（可加總）', '淨支出（可加總）']];
   const sorted = [...orders].sort((a, b) => (b.orderedAt || '').localeCompare(a.orderedAt || ''));
   for (const order of sorted) {
     const products = order.products?.length ? order.products : [{}];
@@ -162,10 +174,12 @@ function historyPurchaseCsv(orders) {
     });
     for (const [index, line] of lines.entries()) {
       rows.push([
-        order.orderNumber, order.orderedAt, buyerLabels.status(order.status) || line[1],
+        order.orderNumber, order.orderedAt, orderStatusLabel(order) || line[1],
         index === 0 ? order.paidTotal : '', order.currency || 'TWD', line[19],
         order.paymentMethod || line[25], line[16], order.invoiceNumbers?.join('、') || line[26],
-        line[5], line[7], line[12], line[11], line[13]
+        line[5], line[7], line[12], line[11], line[13],
+        index === 0 && order.refundTotal > 0 ? order.refundTotal : '',
+        index === 0 ? orderNetPaid(order) : ''
       ]);
     }
   }

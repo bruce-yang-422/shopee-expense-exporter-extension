@@ -51,7 +51,8 @@
   <section id="overview" aria-label="總覽統計">
     <div class="bento">
       <article class="card hero">
-        <span class="muted">總消費金額</span><strong id="total-paid" class="number">—</strong>
+        <span class="muted">淨支出</span><strong id="total-paid" class="number">—</strong>
+        <p class="metric-note muted">實付扣除已確認退款</p>
       </article>
       <article class="card">
         <span class="muted">累計訂單</span>
@@ -68,21 +69,38 @@
         <p id="history-storage" class="metric-note muted" hidden></p>
       </article>
     </div>
+    <div class="highlights">
+      <article class="card analysis-card ranking-card"><h2>支出最高的 3 筆訂單</h2><div id="highest-orders"></div></article>
+      <article class="card analysis-card"><h2 id="highest-period-title">金額最高日期</h2><div id="highest-period"></div></article>
+      <article class="card analysis-card" id="average-period-card" hidden>
+        <h2 id="average-period-title">期間平均花費</h2><div id="average-period"></div>
+      </article>
+      <article class="card analysis-card"><h2>日均花費</h2><div id="average-day"></div></article>
+    </div>
     <article class="card analysis-card trend-card">
-      <h2>實付金額趨勢</h2>
+      <div class="trend-heading">
+        <h2>淨支出趨勢</h2>
+        <div class="trend-toggle" role="group" aria-label="圖表類型">
+          <button type="button" data-trend-type="line" aria-pressed="true">折線圖</button>
+          <button type="button" data-trend-type="bar" aria-pressed="false">長條圖</button>
+        </div>
+      </div>
       <p id="month-comparison" class="metric-note muted"></p>
       <div id="trend-plot" class="trend-plot" hidden>
         <div id="trend-values" class="trend-values muted number" aria-hidden="true"></div>
         <svg id="spending-trend" class="spending-trend" viewBox="-2 0 244 44" preserveAspectRatio="none" role="img" aria-labelledby="trend-description">
           <title id="trend-description">實付金額趨勢</title>
           <polygon class="trend-area"></polygon><polyline class="trend-line"></polyline>
+          <g class="trend-bars"></g>
         </svg>
         <div id="trend-dates" class="trend-dates muted number" aria-hidden="true"></div>
+        <div id="trend-bar-dates" class="trend-bar-dates muted number" aria-hidden="true"></div>
       </div>
     </article>
-    <div class="highlights">
-      <article class="card analysis-card"><h2>金額最高訂單</h2><div id="highest-orders"></div></article>
-      <article class="card analysis-card"><h2>金額最高月份</h2><div id="highest-months"></div></article>
+    <div class="spending-breakdowns">
+      <article class="card analysis-card"><h2>消費最多的賣場</h2><div id="merchant-spending"></div></article>
+      <article class="card analysis-card"><h2>付款方式分布</h2><div id="payment-spending"></div></article>
+      <article class="card analysis-card"><h2>星期幾最常下單</h2><div id="weekday-orders"></div></article>
     </div>
   </section>
   <section id="backup" class="card backup-panel" aria-label="備份與還原" hidden>
@@ -108,11 +126,12 @@
   <div class="toolbar">
     <div class="orders-heading">
       <p id="summary" class="muted" role="status">正在載入紀錄…</p>
+      <a class="button" href="https://shopee.tw/user/purchase/?type=12" target="_blank" rel="noopener noreferrer">查看蝦皮退貨／退款</a>
       <button id="download-all" class="primary" type="button" disabled>下載對帳 CSV</button>
     </div>
     <p id="queue-status" class="muted" role="status"></p>
     <p id="download-status" class="muted" role="status" hidden></p>
-    <p class="filtered-total">符合條件的訂單總計 <strong id="filtered-total" class="number">—</strong></p>
+    <p class="filtered-total">符合條件的淨支出 <strong id="filtered-total" class="number">—</strong></p>
   </div>
   <div id="records" class="order-list"></div>
   <div class="pager"><button id="previous" type="button">上一頁</button>
@@ -124,7 +143,7 @@
 <dialog id="order-drawer" aria-labelledby="drawer-title">
   <header class="drawer-top">
     <div class="drawer-identity"><h2 id="drawer-title">訂單明細</h2><span id="drawer-status" class="badge"></span></div>
-    <div class="drawer-paid"><span class="muted">實付金額</span><strong id="drawer-paid" class="number">—</strong></div>
+    <div class="drawer-paid"><span id="drawer-paid-label" class="muted">實付金額</span><strong id="drawer-paid" class="number">—</strong></div>
     <form method="dialog"><button autofocus>關閉</button></form>
   </header>
   <div id="drawer-items" class="dialog-content"></div>
